@@ -2,6 +2,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from persim import plot_diagrams
 from ripser import ripser
 
 from sampler import sample_shape
@@ -12,27 +13,40 @@ OUT.mkdir(exist_ok=True)
 rng = np.random.default_rng(0)
 
 
-def betti_numbers(points, rng, n_sub=500):
+def betti_numbers(points, rng, n_sub=500, scale_factor=2.5):
     """Estimate b0, b1, b2 by counting long-lived bars in the persistence diagram."""
-    sub = points[rng.choice(len(points), n_sub, replace=False)]
-    dgms = ripser(sub, maxdim=2)["dgms"]
+    dgms = ripser(points, maxdim=2, n_perm=n_sub)["dgms"]
 
-    b = []
-    for dg in dgms:
+    # Estimate typical point spacing from finite H0 bars
+    h0_lifetimes = dgms[0][:, 1] - dgms[0][:, 0]
+    h0_finite = h0_lifetimes[np.isfinite(h0_lifetimes)]
+    noise_level = np.median(h0_finite) * scale_factor
+
+    # Compute b0: count infinite bars + finite bars way larger than point spacing
+    n_inf = np.sum(~np.isfinite(h0_lifetimes))
+    b0 = int(n_inf + np.sum(h0_finite > noise_level))
+
+    # Compute b1, b2: require bars to exceed the noise level and large gaps
+    b = [b0]
+    for dg in dgms[1:]:
         lifetimes = np.sort(dg[:, 1] - dg[:, 0])
-        if len(lifetimes) == 0:
-            b.append(0)
-            continue
-        if len(lifetimes) == 1:
-            b.append(1)
+        # Keep only bars that exceed the noise level
+        cands = lifetimes[lifetimes > noise_level]
+
+        if len(cands) <= 1:
+            b.append(len(cands))
             continue
 
-        idx_max_diff = np.argmax(lifetimes[1:] - lifetimes[:-1]) + 1
-        if lifetimes[idx_max_diff] / lifetimes[idx_max_diff - 1] > 3:
-            b.append(len(lifetimes) - idx_max_diff)
+        # Optional: if multiple significant bars exist, check if there is a large gap
+        diffs = cands[1:] - cands[:-1]
+        idx_max = np.argmax(diffs) + 1
+
+        if cands[idx_max] / cands[idx_max - 1] > 3:
+            b.append(len(cands) - idx_max)
         else:
-            b.append(0)
-    return b
+            b.append(len(cands))
+
+    return b, dgms
 
 
 shapes = {
@@ -43,7 +57,7 @@ shapes = {
     "sphere": {"radius": 1.5},
     "cube": {"side_length": 3.0},
     "potato": {"radius": 1.5, "elongation": 2.0},
-    "torus": {"R": 2.0, "r": 0.5},
+    "torus": {"R": 3.0, "r": 1.5},
     "annulus": {"R": 2.0, "r": 0.5},
     "pyramid": {"apex": [1, 1, 2], "base": [[0, 0, 0], [2, 0, 0], [1, 2, 0]]},
     "ellipsoid": {"equatorial_radius": 1.5, "polar_radius": 3.0},
@@ -56,16 +70,24 @@ shapes = {
 for name, params in shapes.items():
     print(name)
     p = sample_shape(name, N, params, rng)
-    b0, b1, b2 = betti_numbers(p, rng)
+    (b0, b1, b2), dgms = betti_numbers(p, rng)
 
     extent = np.ptp(p, axis=0)
-    fig = plt.figure(figsize=(5, 5))
-    ax = fig.add_subplot(projection="3d")
-    ax.scatter(*p.T, s=2)
-    ax.set_box_aspect(extent + 1e-9)
+    fig = plt.figure(figsize=(10, 5))
+
+    # Left subplot: 3D point cloud
+    ax1 = fig.add_subplot(1, 2, 1, projection="3d")
+    ax1.scatter(*p.T, s=2)
+    ax1.set_box_aspect(extent + 1e-9)
     for axis, size in zip("xyz", extent):
         if size < 1e-9:  # zero-sized axis: drop its ticks and tick labels
-            getattr(ax, f"set_{axis}ticks")([])
-    ax.set_title(f"{name}\nb0={b0}, b1={b1}, b2={b2}")
+            getattr(ax1, f"set_{axis}ticks")([])
+    ax1.set_title(f"{name}\nb0={b0}, b1={b1}, b2={b2}")
+
+    # Right subplot: Persistence diagram
+    ax2 = fig.add_subplot(1, 2, 2)
+    plot_diagrams(dgms, ax=ax2, title="Persistence Diagram")
+
+    fig.tight_layout()
     fig.savefig(OUT / f"{name}.png", dpi=150)
     plt.close(fig)
