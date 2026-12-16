@@ -13,42 +13,6 @@ OUT.mkdir(exist_ok=True)
 rng = np.random.default_rng(0)
 
 
-def betti_numbers(points, rng, n_sub=500, scale_factor=2.5):
-    """Estimate b0, b1, b2 by counting long-lived bars in the persistence diagram."""
-    dgms = ripser(points, maxdim=2, n_perm=n_sub)["dgms"]
-
-    # Estimate typical point spacing from finite H0 bars
-    h0_lifetimes = dgms[0][:, 1] - dgms[0][:, 0]
-    h0_finite = h0_lifetimes[np.isfinite(h0_lifetimes)]
-    noise_level = np.median(h0_finite) * scale_factor
-
-    # Compute b0: count infinite bars + finite bars way larger than point spacing
-    n_inf = np.sum(~np.isfinite(h0_lifetimes))
-    b0 = int(n_inf + np.sum(h0_finite > noise_level))
-
-    # Compute b1, b2: require bars to exceed the noise level and large gaps
-    b = [b0]
-    for dg in dgms[1:]:
-        lifetimes = np.sort(dg[:, 1] - dg[:, 0])
-        # Keep only bars that exceed the noise level
-        cands = lifetimes[lifetimes > noise_level]
-
-        if len(cands) <= 1:
-            b.append(len(cands))
-            continue
-
-        # Optional: if multiple significant bars exist, check if there is a large gap
-        diffs = cands[1:] - cands[:-1]
-        idx_max = np.argmax(diffs) + 1
-
-        if cands[idx_max] / cands[idx_max - 1] > 3:
-            b.append(len(cands) - idx_max)
-        else:
-            b.append(len(cands))
-
-    return b, dgms
-
-
 shapes = {
     "line": {"length": 2.0},
     "circle": {"radius": 1.5},
@@ -70,7 +34,7 @@ shapes = {
 for name, params in shapes.items():
     print(name)
     p = sample_shape(name, N, params, rng)
-    (b0, b1, b2), dgms = betti_numbers(p, rng)
+    dgms = ripser(p, maxdim=2, n_perm=500)["dgms"]
 
     extent = np.ptp(p, axis=0)
     fig = plt.figure(figsize=(10, 5))
@@ -82,7 +46,7 @@ for name, params in shapes.items():
     for axis, size in zip("xyz", extent):
         if size < 1e-9:  # zero-sized axis: drop its ticks and tick labels
             getattr(ax1, f"set_{axis}ticks")([])
-    ax1.set_title(f"{name}\nb0={b0}, b1={b1}, b2={b2}")
+    ax1.set_title(f"{name}")
 
     # Right subplot: Persistence diagram
     ax2 = fig.add_subplot(1, 2, 2)
