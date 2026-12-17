@@ -322,8 +322,8 @@ SAMPLERS = {
 }
 
 
-def sample_shape(shape, n_points, shape_params, rng):
-    """Generate a uniformly sampled point cloud in R^3.
+def sample_shape(shape, n_points, shape_params, rng, noise_std=0.0):
+    """Generate a uniformly sampled point cloud in R^3, optionally with Gaussian noise.
 
     Parameters
     ----------
@@ -335,6 +335,8 @@ def sample_shape(shape, n_points, shape_params, rng):
         Geometric parameters defining the shape.
     rng : np.random.Generator
         Random number generator used for sampling.
+    noise_std: float
+        Noise relative to the RMS distance of the points from their centroid.
 
     Returns
     -------
@@ -343,9 +345,14 @@ def sample_shape(shape, n_points, shape_params, rng):
 
     Notes
     -----
-    Sampling is uniform with respect to the intrinsic geometric
-    measure (length, area or volume).
+    Sampling is uniform with respect to the intrinsic geometric measure (length, area or volume).
 
-    No rotation, translation or noise is applied.
+    No rotation or translation (for now).
     """
-    return SAMPLERS[shape](n_points, shape_params, rng)
+    points = SAMPLERS[shape](n_points, shape_params, rng)
+
+    if noise_std > 0:
+        rms = np.sqrt(np.mean(np.sum((points - points.mean(axis=0)) ** 2, axis=1)))
+        points = points + rng.normal(0, noise_std * rms, points.shape)
+
+    return points
