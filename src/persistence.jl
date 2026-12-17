@@ -9,7 +9,6 @@ Persistence of a point cloud with Ripserer.
 dim_max   = highest homology dimension (2 = also look for cavities).
 threshold = largest r to compute. Bars still alive at r = threshold get death = Inf.
             Smaller threshold = much faster. `nothing` = no limit.
-Coefficients are Z2 (Ripserer's default), like in our hand calculations.
 """
 function rips_persistence(pts; dim_max=2, threshold=0.6)
     diagrams = threshold === nothing ? ripserer(pts; dim_max=dim_max) :
@@ -21,17 +20,73 @@ function rips_persistence(pts; dim_max=2, threshold=0.6)
     return bars
 end
 
-
 """
 Betti numbers of the SHAPE = number of long bars per dimension. Short bars are noise.
 min_persistence = cutoff per dimension [H0, H1, H2].
-The defaults were tested on our shapes (size about 2, 1000 points, threshold 0.6), where
+The defaults were tested on my shapes (size about 2, 1000 points, threshold 0.6), where
 noise bars stayed below 0.22 / 0.30 / 0.11 and real bars were longer than 0.47 / 0.26 in H1 / H2.
 Re-check them if you change the size or the number of points (e.g. for the 4D data).
 """
 function betti_numbers(bars; min_persistence=[0.3, 0.4, 0.2])
     dims = sort(collect(keys(bars)))
     return [count(bar -> bar[2] - bar[1] >= min_persistence[k + 1], bars[k]) for k in dims]
+end
+
+
+"Move the centre of the cloud to 0 and scale it so the farthest point is at distance 1."
+function normalize_cloud(pts)
+    P = [collect(Float64, p) for p in pts]
+    c = sum(P) ./ length(P)
+    Q = [p .- c for p in P]
+    s = maximum(norm.(Q))
+    return [Tuple(q ./ s) for q in Q]
+end
+
+"""
+Farthest-point sampling: keep n_sub evenly spread points (the same greedy method as
+ripser's n_perm in Python). Start with point 1, then repeatedly add the point that is
+farthest from everything chosen so far.
+Returns (chosen points, r_cover), where r_cover = largest distance from any original point
+to the chosen ones. It measures how dense the sampling is, i.e. the size of the noise.
+"""
+function farthest_point_sample(pts, n_sub)
+    n = length(pts)
+    P = [collect(Float64, p) for p in pts]
+    m = min(n_sub, n)
+    chosen = [1]
+    dist = [norm(P[j] .- P[1]) for j in 1:n]      # distance to the nearest chosen point
+    for _ in 2:m
+        i = argmax(dist)
+        push!(chosen, i)
+        dist .= min.(dist, [norm(P[j] .- P[i]) for j in 1:n])
+    end
+    return pts[chosen], maximum(dist)
+end
+
+"""
+Counting rule of the combined method.
+b0: the largest jump in the sorted H0 deaths (Inf counted as thresh). A real gap between
+    pieces was always at least 4x longer than the next bar; noise jumps stayed below 3.3x.
+b1: H1 bars longer than k[1] * r_cover.     b2: H2 bars longer than k[2] * r_cover.
+(Longest noise / shortest real bar in units of r_cover: H1 2.9 / 4.7, H2 1.3 / 2.4.)
+"""
+function betti_combined(bars, r_cover; k=(3.7, 1.6), thresh=1.0, top=10)
+    d0 = sort([min(d, thresh) for (b, d) in bars[0]]; rev=true)
+    d0 = d0[1:min(top, length(d0))]
+    b0 = length(d0) <= 1 ? length(d0) : argmax([d0[i] / max(d0[i+1], 1e-12) for i in 1:length(d0)-1])
+    b1 = count(bar -> bar[2] - bar[1] > k[1] * r_cover, get(bars, 1, Tuple{Float64,Float64}[]))
+    b2 = count(bar -> bar[2] - bar[1] > k[2] * r_cover, get(bars, 2, Tuple{Float64,Float64}[]))
+    return [b0, b1, b2]
+end
+
+"""
+Robust Betti numbers: rescale, thin to n_sub even points, persistence up to r = thresh, count.
+Returns (betti, bars, r_cover). The bars belong to the rescaled, thinned cloud.
+"""
+function betti_robust(pts; n_sub=500, thresh=1.0)
+    sub, r_cover = farthest_point_sample(normalize_cloud(pts), n_sub)
+    bars = rips_persistence(sub; dim_max=2, threshold=thresh)
+    return betti_combined(bars, r_cover; thresh=thresh), bars, r_cover
 end
 
 "Betti numbers of the Rips complex at ONE scale r = bars alive at r."
@@ -105,14 +160,15 @@ if abspath(PROGRAM_FILE) == @__FILE__
              ("cube surface",  sample_cube(1000; solid=false, rng=rng),   [1, 0, 1]),
              ("torus surface", sample_torus(1000; rng=rng),               [1, 2, 1]),
              ("solid torus",   sample_torus(1000; solid=true, rng=rng),   [1, 1, 0])]
-    outdir = joinpath(@__DIR__, "..", "shape_plots", "julia")
-    # repo/shape_plots/julia
+    outdir = joinpath(@__DIR__, "..", "shape_plots", "julia")   # repo/shape_plots/julia
     mkpath(outdir)
+    println("   ", rpad("shape", 15), rpad("fixed cutoffs", 16), rpad("combined rule", 16), "expected")
     for (name, pts, expected) in tests
-        bars = rips_persistence(pts)
-        b = betti_numbers(bars)
-        println("   ", rpad(name, 15), "Betti = ", b, "   expected ", expected, b == expected ? "   OK" : "   CHECK")
-        savefig(plot_persistence(bars; title=name),
+        b_fixed = betti_numbers(rips_persistence(pts))
+        b, bars, r_cover = betti_robust(pts)
+        println("   ", rpad(name, 15), rpad(string(b_fixed), 16), rpad(string(b), 16), expected,
+                b == expected ? "   OK" : "   CHECK")
+        savefig(plot_persistence(bars; title="$name (rescaled)", r_max=1.0),
                 joinpath(outdir, "persistence_$(replace(name, " " => "_")).png"))
     end
     println("\nPictures saved in shape_plots/julia/")

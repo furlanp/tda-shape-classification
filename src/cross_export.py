@@ -1,4 +1,4 @@
-"""cross_export.py: save his 15 shapes as CSV files for the Julia pipeline.
+"""cross_export.py: save furlans 15 shapes as CSV files for the Julia pipeline.
 
 Run from the repo root:  python src/cross_export.py
 Writes data/python/<shape>.csv, one point per line: x,y,z
