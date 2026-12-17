@@ -1,2 +1,6 @@
 .venv
 venv
+
+shape_plots
+datasets
+missclassified

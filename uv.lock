@@ -746,6 +746,8 @@ dependencies = [
     { name = "numpy" },
     { name = "pyqt6" },
     { name = "ripser" },
+    { name = "scikit-learn" },
+    { name = "scipy" },
 ]
 
 [package.metadata]
@@ -754,6 +756,8 @@ requires-dist = [
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "pyqt6", specifier = ">=6.12.1" },
     { name = "ripser", specifier = ">=0.6.16" },
+    { name = "scikit-learn", specifier = ">=1.10.0" },
+    { name = "scipy", specifier = ">=1.18.1" },
 ]
 
 [[package]]
