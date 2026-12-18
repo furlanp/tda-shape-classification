@@ -2,6 +2,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from gudhi import AlphaComplex
 from persim import plot_diagrams
 from ripser import ripser
 
@@ -42,14 +43,19 @@ shapes = {
 for name, params in shapes.items():
     print(name)
     p = sample_shape(name, N, params, rng, NOISE_STD)
-    dgms = ripser(p, maxdim=2, n_perm=500)["dgms"]
+    rips_dgms = ripser(p, maxdim=2, n_perm=500)["dgms"]
+
+    alpha_complex = AlphaComplex(points=p)
+    st = alpha_complex.create_simplex_tree()
+    st.compute_persistence()
+    alpha_dgms = [np.sqrt(np.maximum(st.persistence_intervals_in_dimension(d), 0)) for d in range(3)]
 
     extent = np.ptp(p, axis=0)
     max_extent = extent.max()
-    fig = plt.figure(figsize=(10, 5))
+    fig = plt.figure(figsize=(15, 5))
 
     # Left subplot: 3D point cloud
-    ax1 = fig.add_subplot(1, 2, 1, projection="3d")
+    ax1 = fig.add_subplot(1, 3, 1, projection="3d")
     ax1.scatter(*p.T, s=2)
     ax1.set_box_aspect(extent + 1e-9)
     for axis, size in zip([ax1.xaxis, ax1.yaxis, ax1.zaxis], extent):
@@ -57,9 +63,13 @@ for name, params in shapes.items():
             axis.set_ticks([])  # Degenerate dimension
     ax1.set_title(name)
 
-    # Right subplot: Persistence diagram
-    ax2 = fig.add_subplot(1, 2, 2)
-    plot_diagrams(dgms, ax=ax2, title="Persistence Diagram")
+    # Middle subplot: Persistence diagram (Rips)
+    ax2 = fig.add_subplot(1, 3, 2)
+    plot_diagrams(rips_dgms, ax=ax2, title="Persistence Diagram (Rips)")
+
+    # Right subplot: Persistence diagram (Alpha)
+    ax3 = fig.add_subplot(1, 3, 3)
+    plot_diagrams(alpha_dgms, ax=ax3, title="Persistence Diagram (Alpha)")
 
     fig.tight_layout()
     fig.savefig(OUT / f"{name}.png", dpi=150)

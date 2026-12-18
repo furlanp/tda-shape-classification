@@ -39,6 +39,9 @@ def plot_misclassified(path, pred, rows=3, cols=3):
     wrong = wrong[np.lexsort((pred[wrong], y[wrong]))]  # group similar mistakes
     print(f"\n{len(wrong)} of {len(y)} examples misclassified")
 
+    for i in wrong:
+        print(i, classes[y[i]], "->", classes[pred[i]], data["params"][i])
+
     per_page = rows * cols
 
     for page, start in enumerate(range(0, len(wrong), per_page), 1):
