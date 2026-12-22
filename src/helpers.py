@@ -1,0 +1,72 @@
+from pathlib import Path
+from typing import NamedTuple
+
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+
+
+class Dataset(NamedTuple):
+    X: np.ndarray
+    y: np.ndarray
+    classes: np.ndarray
+    noise: np.ndarray
+    params: np.ndarray
+
+
+def load_dataset(path: Path) -> Dataset:
+    data = np.load(path, allow_pickle=True)  # allow_pickle only for params
+    return Dataset(*(data[name] for name in Dataset._fields))
+
+
+def print_report(out_file, y, pred, classes, split):
+    labels = np.arange(len(classes))  # keeps names aligned even if a class is absent
+
+    out_file = Path(out_file)
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+
+    with out_file.open("w", encoding="utf-8") as f:
+        print(f"{split.capitalize()} accuracy: {accuracy_score(y, pred):.3f}\n", file=f)
+        print(classification_report(y, pred, labels=labels, target_names=classes, digits=3), file=f)
+        print("Confusion matrix (rows = true, columns = predicted):", file=f)
+        for name, row in zip(classes, confusion_matrix(y, pred, labels=labels)):
+            print(f"{name:>14} " + " ".join(f"{v:3d}" for v in row), file=f)
+
+
+def plot_misclassified(out_dir, out_file, dataset, pred, rows=3, cols=3):
+    """Plot every misclassified cloud, save as PNG."""
+    X, y, classes, noise, params = dataset
+    out_dir.mkdir(exist_ok=True, parents=True)
+    for old_page in out_dir.glob("page_*.png"):  # drop pages from earlier runs
+        old_page.unlink()
+
+    out_file = Path(out_file)
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+
+    wrong = np.flatnonzero(pred != y)
+    wrong = wrong[np.lexsort((pred[wrong], y[wrong]))]  # group similar mistakes
+
+    with out_file.open("a", encoding="utf-8") as f:
+        print(f"\n{len(wrong)} of {len(y)} examples misclassified", file=f)
+        for i in wrong:
+            print(i, classes[y[i]], "->", classes[pred[i]], "   params: ", params[i], file=f)
+
+    per_page = rows * cols
+
+    for page, start in enumerate(range(0, len(wrong), per_page), 1):
+        fig = plt.figure(figsize=(3.2 * cols, 3.4 * rows))
+
+        for k, i in enumerate(wrong[start : start + per_page], 1):
+            ax = fig.add_subplot(rows, cols, k, projection="3d")
+            ax.scatter(*X[i].T, s=2)
+
+            # Same scale on all axes, so shapes are not distorted
+            lim = np.abs(X[i]).max()
+            ax.set(xlim=(-lim, lim), ylim=(-lim, lim), zlim=(-lim, lim))
+            ax.set_box_aspect((1, 1, 1))
+            ax.tick_params(labelsize=6)
+            ax.set_title(f"#{i}  true: {classes[y[i]]}\npred: {classes[pred[i]]}  (noise {noise[i]:.3f})", fontsize=9)
+
+        fig.tight_layout()
+        fig.savefig(out_dir / f"page_{page:02d}.png", dpi=150)
+        plt.close(fig)
