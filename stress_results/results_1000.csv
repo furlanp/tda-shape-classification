@@ -1,0 +1,150 @@
+shape,variant,verdict,wrong,tests,seconds per test,expected,wrong answers,shortest real H1 bar (needs > 3.7),longest noise H1 bar (needs < 3.7),shortest real H2 bar (needs > 1.6),longest noise H2 bar (needs < 1.6)
+"torus (tube r, R=1)",r=0.05,FAILS,5,5,1.23,"[1, 2, 1]","[1, 1, 0]",1.1,1.14,0.27,0.33
+"torus (tube r, R=1)",r=0.1,FAILS,5,5,1.21,"[1, 2, 1]","[1, 1, 0]",1.93,1.94,0.38,0.46
+"torus (tube r, R=1)",r=0.15,FAILS,5,5,1.4,"[1, 2, 1]","[1, 1, 0]",2.62,2.49,0.48,0.51
+"torus (tube r, R=1)",r=0.2,FAILS,5,5,1.56,"[1, 2, 1]","[1, 1, 0]",3.18,2.45,1.1,0.51
+"torus (tube r, R=1)",r=0.25,SOMETIMES,1,5,1.92,"[1, 2, 1]","[1, 2, 0]",3.74,2.67,1.44,0.46
+"torus (tube r, R=1)",r=0.3,WORKS,0,5,2.09,"[1, 2, 1]",,4.26,2.52,2.2,0.71
+"torus (tube r, R=1)",r=0.4,WORKS,0,5,2.27,"[1, 2, 1]",,5.16,2.36,3.13,0.62
+"torus (tube r, R=1)",r=0.5,WORKS,0,5,2.37,"[1, 2, 1]",,6.03,2.81,3.3,0.56
+"torus (tube r, R=1)",r=0.6,WORKS,0,5,2.38,"[1, 2, 1]",,4.0,2.6,4.48,0.46
+"torus (tube r, R=1)",r=0.65,FAILS,5,5,2.48,"[1, 2, 1]","[1, 1, 1]",3.06,2.65,4.58,0.41
+"torus (tube r, R=1)",r=0.7,FAILS,5,5,2.17,"[1, 2, 1]","[1, 1, 1]",2.3,2.28,5.18,0.42
+"torus (tube r, R=1)",r=0.8,FAILS,5,5,2.25,"[1, 2, 1]","[1, 1, 1]",1.86,2.27,5.95,0.43
+"torus (tube r, R=1)",r=0.9,FAILS,5,5,2.18,"[1, 2, 1]","[1, 1, 1]",2.1,2.34,6.08,0.44
+"torus (tube r, R=1)",r=0.95,FAILS,5,5,2.01,"[1, 2, 1]","[1, 1, 1]",2.0,2.33,6.8,0.47
+"annulus (hole r, R=1)",r=0.05,FAILS,5,5,3.23,"[1, 1, 0]","[1, 0, 0]",1.8,2.18,,0.11
+"annulus (hole r, R=1)",r=0.1,FAILS,5,5,2.81,"[1, 1, 0]","[1, 0, 0]",2.58,2.48,,0.14
+"annulus (hole r, R=1)",r=0.15,WORKS,0,5,3.07,"[1, 1, 0]",,4.33,2.47,,0.35
+"annulus (hole r, R=1)",r=0.2,WORKS,0,5,2.98,"[1, 1, 0]",,6.42,2.54,,0.7
+"annulus (hole r, R=1)",r=0.3,WORKS,0,5,2.36,"[1, 1, 0]",,10.49,2.4,,1.16
+"annulus (hole r, R=1)",r=0.5,WORKS,0,5,1.69,"[1, 1, 0]",,20.25,2.32,,1.31
+"annulus (hole r, R=1)",r=0.7,WORKS,0,5,1.38,"[1, 1, 0]",,27.76,2.9,,0.13
+"annulus (hole r, R=1)",r=0.9,WORKS,0,5,1.23,"[1, 1, 0]",,46.01,1.91,,0.22
+"mobius strip (half width w, R=1)",w=0.05,WORKS,0,5,1.17,"[1, 1, 0]",,47.01,1.36,,0.0
+"mobius strip (half width w, R=1)",w=0.2,WORKS,0,5,1.3,"[1, 1, 0]",,26.56,2.57,,0.03
+"mobius strip (half width w, R=1)",w=0.4,WORKS,0,5,2.13,"[1, 1, 0]",,21.14,2.27,,0.05
+"mobius strip (half width w, R=1)",w=0.6,WORKS,0,5,2.47,"[1, 1, 0]",,15.93,2.29,,0.86
+"mobius strip (half width w, R=1)",w=0.8,WORKS,0,5,2.73,"[1, 1, 0]",,12.13,2.31,,0.68
+"mobius strip (half width w, R=1)",w=0.9,WORKS,0,5,2.78,"[1, 1, 0]",,10.17,2.41,,0.32
+"mobius strip (half width w, R=1)",w=0.95,WORKS,0,5,3.03,"[1, 1, 0]",,9.87,2.67,,0.27
+"ellipsoid surface (length c, width 1)",c=1.5,WORKS,0,5,4.42,"[1, 0, 1]",,,2.38,10.07,0.26
+"ellipsoid surface (length c, width 1)",c=3.0,WORKS,0,5,8.54,"[1, 0, 1]",,,2.65,7.94,0.28
+"ellipsoid surface (length c, width 1)",c=4.0,WORKS,0,5,6.11,"[1, 0, 1]",,,2.58,6.75,0.31
+"ellipsoid surface (length c, width 1)",c=5.0,WORKS,0,5,5.0,"[1, 0, 1]",,,2.55,5.5,0.32
+"ellipsoid surface (length c, width 1)",c=6.0,WORKS,0,5,4.72,"[1, 0, 1]",,,2.9,4.26,0.34
+"ellipsoid surface (length c, width 1)",c=8.0,WORKS,0,5,4.56,"[1, 0, 1]",,,2.43,3.42,0.35
+"ellipsoid surface (length c, width 1)",c=12.0,WORKS,0,5,5.11,"[1, 0, 1]",,,2.25,2.43,0.52
+sphere with a hole (angle),5 deg,FAILS,5,5,0.76,"[1, 0, 0]","[1, 0, 1]",,2.27,,7.44
+sphere with a hole (angle),10 deg,FAILS,5,5,0.89,"[1, 0, 0]","[1, 0, 1]",,2.7,,7.79
+sphere with a hole (angle),20 deg,FAILS,5,5,0.65,"[1, 0, 0]","[1, 0, 1]",,2.95,,4.8
+sphere with a hole (angle),30 deg,FAILS,5,5,0.67,"[1, 0, 0]","[1, 0, 1]",,2.89,,1.75
+sphere with a hole (angle),40 deg,WORKS,0,5,0.72,"[1, 0, 0]",,,2.55,,0.13
+sphere with a hole (angle),50 deg,WORKS,0,5,0.87,"[1, 0, 0]",,,2.79,,0.11
+sphere with a hole (angle),60 deg,WORKS,0,5,1.02,"[1, 0, 0]",,,2.52,,0.25
+sphere with a hole (angle),90 deg,WORKS,0,5,1.74,"[1, 0, 0]",,,2.71,,0.17
+sphere with a hole (angle),120 deg,WORKS,0,5,2.34,"[1, 0, 0]",,,2.35,,0.14
+sphere with a hole (angle),150 deg,WORKS,0,5,2.51,"[1, 0, 0]",,,2.69,,0.06
+"solid cylinder (height h, radius 1)",h=0.1,WORKS,0,5,2.58,"[1, 0, 0]",,,2.01,,0.27
+"solid cylinder (height h, radius 1)",h=1.0,WORKS,0,5,3.31,"[1, 0, 0]",,,1.21,,0.9
+"solid cylinder (height h, radius 1)",h=4.0,WORKS,0,5,5.24,"[1, 0, 0]",,,1.32,,0.92
+"solid cylinder (height h, radius 1)",h=15.0,WORKS,0,5,5.06,"[1, 0, 0]",,,1.02,,0.71
+potato (stretch e),e=0.1,WORKS,0,5,4.38,"[1, 0, 0]",,,1.68,,0.43
+potato (stretch e),e=1.5,WORKS,0,5,4.28,"[1, 0, 0]",,,1.16,,0.96
+potato (stretch e),e=3.0,WORKS,0,5,6.15,"[1, 0, 0]",,,1.08,,0.82
+potato (stretch e),e=10.0,WORKS,0,5,5.99,"[1, 0, 0]",,,1.01,,0.93
+solid pyramid (height h),h=0.3,WORKS,0,5,7.23,"[1, 0, 0]",,,1.2,,0.7
+solid pyramid (height h),h=1.5,WORKS,0,5,7.08,"[1, 0, 0]",,,1.26,,0.74
+solid pyramid (height h),h=6.0,WORKS,0,5,8.33,"[1, 0, 0]",,,1.42,,0.8
+"line, disk, ball, cube",line,WORKS,0,5,5.22,"[1, 0, 0]",,,0.0,,0.0
+"line, disk, ball, cube",disk,WORKS,0,5,3.5,"[1, 0, 0]",,,2.61,,0.06
+"line, disk, ball, cube",ball,WORKS,0,5,2.11,"[1, 0, 0]",,,1.09,,0.82
+"line, disk, ball, cube",cube,WORKS,0,5,4.05,"[1, 0, 0]",,,1.15,,0.83
+figure eight,,WORKS,0,5,4.01,"[1, 2, 0]",,112.59,0.0,,1.16
+noise: torus r=0.5,noise=0.02,WORKS,0,5,2.2,"[1, 2, 1]",,4.96,2.89,2.85,0.74
+noise: sphere,noise=0.02,WORKS,0,5,1.32,"[1, 0, 1]",,,2.29,7.25,0.17
+noise: circle,noise=0.02,WORKS,0,5,1.29,"[1, 1, 0]",,35.53,0.84,,0.35
+noise: torus r=0.5,noise=0.05,FAILS,5,5,2.92,"[1, 2, 1]","[1, 0, 1] [1, 1, 1]",2.62,1.99,2.35,0.95
+noise: sphere,noise=0.05,WORKS,0,5,1.87,"[1, 0, 1]",,,1.87,6.67,0.3
+noise: circle,noise=0.05,WORKS,0,5,1.58,"[1, 1, 0]",,21.09,1.08,,0.34
+noise: torus r=0.5,noise=0.1,FAILS,5,5,3.42,"[1, 2, 1]","[1, 0, 0]",1.4,1.43,0.94,1.21
+noise: sphere,noise=0.1,WORKS,0,5,4.2,"[1, 0, 1]",,,1.51,6.21,0.37
+noise: circle,noise=0.1,SOMETIMES,2,5,1.82,"[1, 1, 0]","[1, 1, 1] [1, 1, 2]",14.59,0.97,,0.55
+noise: torus r=0.5,noise=0.15,FAILS,5,5,3.85,"[1, 2, 1]","[1, 0, 0]",0.98,1.25,0.77,0.95
+noise: sphere,noise=0.15,WORKS,0,5,3.55,"[1, 0, 1]",,,1.5,4.14,0.43
+noise: circle,noise=0.15,WORKS,0,5,2.71,"[1, 1, 0]",,8.84,1.09,,0.56
+noise: torus r=0.5,noise=0.2,FAILS,5,5,4.42,"[1, 2, 1]","[1, 0, 0]",0.93,0.97,0.52,0.66
+noise: sphere,noise=0.2,WORKS,0,5,3.26,"[1, 0, 1]",,,1.29,2.46,0.5
+noise: circle,noise=0.2,WORKS,0,5,3.04,"[1, 1, 0]",,5.46,1.09,,0.43
+noise: torus r=0.5,noise=0.3,FAILS,5,5,4.61,"[1, 2, 1]","[1, 0, 0]",0.84,0.97,0.44,0.52
+noise: sphere,noise=0.3,FAILS,5,5,4.32,"[1, 0, 1]","[1, 0, 0]",,1.06,0.68,0.73
+noise: circle,noise=0.3,FAILS,5,5,4.48,"[1, 1, 0]","[1, 0, 0]",1.46,1.16,,0.49
+2 connected toruses (tube r),r=0.15,FAILS,5,5,3.85,"[1, 4, 1]","[1, 2, 0]",1.52,1.54,0.63,0.72
+2 connected toruses (tube r),r=0.25,FAILS,5,5,3.67,"[1, 4, 1]","[1, 2, 0]",2.21,2.3,0.68,0.69
+2 connected toruses (tube r),r=0.35,FAILS,5,5,3.68,"[1, 4, 1]","[1, 2, 0] [1, 2, 1]",2.97,2.53,1.02,0.55
+2 connected toruses (tube r),r=0.45,SOMETIMES,3,5,3.98,"[1, 4, 1]","[1, 3, 0] [1, 3, 1]",3.66,2.36,1.45,0.49
+3 connected toruses,in a row,FAILS,5,5,3.78,"[1, 6, 1]","[1, 3, 0]",2.17,2.23,0.57,0.72
+3 connected toruses,in a triangle,FAILS,5,5,3.03,"[1, 8, 1]","[1, 3, 0]",1.8,2.25,0.69,0.68
+2 separate toruses (gap),gap=0.1,FAILS,5,5,3.49,"[2, 4, 2]","[1, 2, 0]",2.77,2.33,0.8,0.64
+2 separate toruses (gap),gap=0.3,FAILS,5,5,3.39,"[2, 4, 2]","[1, 2, 0]",2.86,2.36,0.65,0.59
+2 separate toruses (gap),gap=1.0,FAILS,5,5,2.9,"[2, 4, 2]","[1, 2, 0] [2, 2, 0]",2.78,2.41,0.76,0.59
+different sizes,big sphere with small handle,FAILS,5,5,4.87,"[1, 2, 1]","[1, 0, 1]",2.05,2.03,10.35,0.15
+2 spheres (gap),gap=0.05,FAILS,5,5,10.02,"[2, 0, 2]","[1, 0, 2]",,2.6,8.06,0.2
+2 spheres (gap),gap=0.1,FAILS,5,5,10.48,"[2, 0, 2]","[1, 0, 2]",,2.43,8.1,0.13
+2 spheres (gap),gap=0.2,FAILS,5,5,9.66,"[2, 0, 2]","[1, 0, 2]",,2.58,8.7,0.27
+2 spheres (gap),gap=0.3,FAILS,5,5,8.08,"[2, 0, 2]","[1, 0, 2]",,2.44,8.56,0.27
+2 spheres (gap),gap=0.5,FAILS,5,5,8.59,"[2, 0, 2]","[1, 0, 2]",,2.44,8.3,0.27
+2 spheres (gap),gap=1.0,WORKS,0,5,7.6,"[2, 0, 2]",,,2.58,8.5,0.12
+2 spheres (gap),gap=2.0,WORKS,0,5,7.08,"[2, 0, 2]",,,2.55,8.29,0.12
+sphere inside a sphere (inner r),r=0.2,FAILS,5,5,0.71,"[2, 0, 2]","[2, 0, 1]",,2.62,0.46,0.59
+sphere inside a sphere (inner r),r=0.4,WORKS,0,5,0.86,"[2, 0, 2]",,,2.92,2.54,1.0
+sphere inside a sphere (inner r),r=0.6,FAILS,5,5,2.88,"[2, 0, 2]","[1, 0, 1]",,2.29,0.79,0.88
+sphere inside a sphere (inner r),r=0.8,FAILS,5,5,1.14,"[2, 0, 2]","[1, 0, 1]",,1.6,0.32,0.44
+sphere inside a sphere (inner r),r=0.9,FAILS,5,5,0.91,"[2, 0, 2]","[1, 0, 1]",,1.67,0.05,0.09
+k separate circles,k=3,WORKS,0,5,3.3,"[3, 3, 0]",,85.24,0.02,,1.52
+k separate circles,k=5,SOMETIMES,2,5,3.45,"[5, 5, 0]","[5, 5, 1]",50.49,0.02,,2.05
+k separate circles,k=8,FAILS,5,5,3.12,"[8, 8, 0]","[8, 11, 0]",30.88,33.45,,1.46
+k separate circles,k=9,FAILS,5,5,3.35,"[9, 9, 0]","[9, 12, 0]",26.96,28.95,,1.44
+k separate circles,k=10,FAILS,5,5,3.47,"[10, 10, 0]","[1, 14, 0]",23.16,25.14,,1.35
+k separate circles,k=12,FAILS,5,5,2.76,"[12, 12, 0]","[1, 18, 0]",18.5,21.07,,1.31
+2 linked rings,,WORKS,0,5,2.0,"[2, 2, 0]",,74.69,0.0,,0.0
+polygon outline,triangle,WORKS,0,5,2.28,"[1, 1, 0]",,168.1,0.0,,0.94
+polygon filled,triangle,WORKS,0,5,4.59,"[1, 0, 0]",,,2.73,,0.13
+polygon outline,square,WORKS,0,5,1.37,"[1, 1, 0]",,179.92,0.0,,0.0
+polygon filled,square,WORKS,0,5,3.61,"[1, 0, 0]",,,2.99,,0.12
+polygon outline,hexagon,WORKS,0,5,1.0,"[1, 1, 0]",,169.86,0.0,,0.0
+polygon filled,hexagon,WORKS,0,5,2.82,"[1, 0, 0]",,,2.32,,0.12
+polygon filled,hexagon with a round hole,WORKS,0,5,2.01,"[1, 1, 0]",,17.15,2.34,,1.17
+almost closed circle (letter C),20% missing,FAILS,5,5,1.25,"[1, 0, 0]","[1, 1, 0]",,11.65,,0.0
+almost closed circle (letter C),10% missing,FAILS,5,5,0.94,"[1, 0, 0]","[1, 1, 0]",,99.75,,0.0
+almost closed circle (letter C),5% missing,FAILS,5,5,0.84,"[1, 0, 0]","[1, 1, 0]",,143.41,,0.0
+almost closed circle (letter C),2% missing,FAILS,5,5,0.83,"[1, 0, 0]","[1, 1, 0]",,165.54,,0.0
+"long thin rectangle (width w, length 2)",w=0.05,WORKS,0,5,3.53,"[1, 1, 0]",,5.53,0.79,,0.0
+"long thin rectangle (width w, length 2)",w=0.1,WORKS,0,5,3.5,"[1, 1, 0]",,17.3,0.43,,0.0
+"long thin rectangle (width w, length 2)",w=0.2,WORKS,0,5,3.35,"[1, 1, 0]",,39.81,0.22,,0.0
+"long thin rectangle (width w, length 2)",w=0.5,WORKS,0,5,3.04,"[1, 1, 0]",,97.2,0.08,,0.0
+flower: k petals meeting in one point,k=3,WORKS,0,5,3.32,"[1, 3, 0]",,46.64,0.79,,0.0
+flower: k petals meeting in one point,k=5,WORKS,0,5,3.94,"[1, 5, 0]",,11.85,1.41,,0.0
+flower: k petals meeting in one point,k=7,SOMETIMES,2,5,3.94,"[1, 7, 0]","[1, 6, 0]",1.14,1.27,,0.0
+trefoil knot,,FAILS,5,5,2.78,"[1, 1, 0]","[1, 4, 0]",64.68,31.18,,0.81
+spiral,1.5 turns,FAILS,5,5,2.69,"[1, 0, 0]","[1, 1, 0]",,8.68,,0.0
+spiral,3 turns,FAILS,5,5,2.65,"[1, 0, 0]","[1, 1, 0]",,16.52,,0.0
+spiral,5 turns,FAILS,5,5,2.5,"[1, 0, 0]","[1, 1, 0]",,13.83,,0.07
+cube made of wire,12 edges,WORKS,0,5,0.73,"[1, 5, 0]",,71.04,0.0,,0.0
+disk with k holes,k=2,WORKS,0,5,2.8,"[1, 2, 0]",,6.07,2.31,,0.39
+disk with k holes,k=4,WORKS,0,5,2.92,"[1, 4, 0]",,6.46,2.26,,0.55
+disk with k holes,k=7,WORKS,0,5,2.31,"[1, 7, 0]",,6.41,2.14,,0.84
+closed surface,tetrahedron,WORKS,0,5,5.15,"[1, 0, 1]",,,2.75,6.0,0.18
+closed surface,cone,WORKS,0,5,6.49,"[1, 0, 1]",,,2.56,8.57,0.09
+closed surface,closed can,WORKS,0,5,1.86,"[1, 0, 1]",,,2.53,8.41,0.09
+closed surface,hexagonal prism,WORKS,0,5,1.96,"[1, 0, 1]",,,2.57,7.79,0.2
+empty box 1 x 1 x h,h=0.05,FAILS,5,5,3.56,"[1, 0, 1]","[1, 0, 0]",,1.61,0.23,0.39
+empty box 1 x 1 x h,h=0.1,FAILS,5,5,3.44,"[1, 0, 1]","[1, 0, 0]",,1.85,0.59,0.6
+empty box 1 x 1 x h,h=0.2,SOMETIMES,4,5,3.13,"[1, 0, 1]","[1, 0, 0]",,2.49,1.06,0.64
+empty box 1 x 1 x h,h=0.3,WORKS,0,5,2.65,"[1, 0, 1]",,,2.66,2.75,0.45
+empty box 1 x 1 x h,h=0.5,WORKS,0,5,2.56,"[1, 0, 1]",,,2.51,5.82,0.25
+empty box 1 x 1 x h,h=1.0,WORKS,0,5,4.5,"[1, 0, 1]",,,2.32,9.37,0.11
+"open pipe (length h, radius 1)",h=0.5,WORKS,0,5,0.92,"[1, 1, 0]",,20.97,2.5,,0.13
+"open pipe (length h, radius 1)",h=2.0,WORKS,0,5,1.2,"[1, 1, 0]",,13.52,2.62,,0.27
+"open pipe (length h, radius 1)",h=5.0,WORKS,0,5,3.86,"[1, 1, 0]",,10.28,2.55,,0.42
+"open pipe (length h, radius 1)",h=10.0,WORKS,0,5,3.85,"[1, 1, 0]",,6.8,2.63,,0.46
