@@ -1,16 +1,4 @@
-"""stress_test.py: on which shapes does our Betti rule (betti.py) work, with 500 and with 1000 points?
 
-The rule itself is NOT changed here, only tested.
-  Part A: our own shapes from sampler.py, from thin to fat.
-  Part B: new shapes. Surfaces come from trimesh, flat regions from shapely.
-Every shape is sampled SEEDS times for every number of points in POINTS.
-
-Install:  pip install trimesh manifold3d shapely networkx
-Run:      python src/stress_test.py             (all sizes in POINTS)
-          python src/stress_test.py 1000        (only 1000 points)
-Output:   stress_results/results_500.csv, results_1000.csv
-The picture gallery.png is made by stress_plot.py.
-"""
 import csv
 import sys
 import time
