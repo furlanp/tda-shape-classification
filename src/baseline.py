@@ -29,19 +29,18 @@ def d2_histogram(points, max_dist, n_bins):
     return counts / counts.sum()
 
 
-def persistent_statistics(points):
-    """
-    Compute persistent statistics from a 3D point cloud.
-    Returns 8 statistics for each homology dimension H0, H1, H2.
-    """
-    alpha_complex = AlphaComplex(points=points)
-    st = alpha_complex.create_simplex_tree()
+def persistence_diagrams(points):
+    """Compute persistent statistics from a 3D point cloud."""
+    st = AlphaComplex(points=points).create_simplex_tree()
     st.compute_persistence()
-    alpha_dgms = [np.sqrt(np.maximum(st.persistence_intervals_in_dimension(d), 0)) for d in range(3)]
+    return [np.sqrt(np.maximum(st.persistence_intervals_in_dimension(d), 0)) for d in range(3)]
 
+
+def persistent_statistics(dgms):
+    """Returns 8 statistics for each homology dimension H0, H1, H2."""
     features = []
 
-    for dg in alpha_dgms:
+    for dg in dgms:
         n_infinite = np.isinf(dg[:, 1]).sum()
 
         finite = dg[np.isfinite(dg[:, 1])]
@@ -73,6 +72,25 @@ def persistent_statistics(points):
         )
 
     return np.array(features)
+
+
+def estimate_betti_range(D):
+    # D contains persistence diagrams for train instances
+    return max((dg[np.isfinite(dg[:, 1]), 1].max() for dgms in D for dg in dgms if np.any(np.isfinite(dg[:, 1]))), default=1.0)
+
+
+def betti_curves(dgms, times):
+    curves = []
+
+    for dg in dgms:
+        if len(dg) == 0:
+            curves.extend(np.zeros(len(times)))
+            continue
+
+        alive = (dg[:, 0, None] <= times) & (times < dg[:, 1, None])  # broadcasting allows fast comparison
+        curves.extend(alive.sum(axis=0))
+
+    return np.asarray(curves)
 
 
 def plot_misclassified(out_dir, test_dataset, pred, rows=3, cols=3):
@@ -114,8 +132,9 @@ def plot_misclassified(out_dir, test_dataset, pred, rows=3, cols=3):
 
 if __name__ == "__main__":
     parser = ArgumentParser()
-    parser.add_argument("--method", type=str, default="d2", choices=["d2", "stats"])
+    parser.add_argument("--method", type=str, default="d2", choices=["d2", "stats", "curves"])
     parser.add_argument("--n_bins", type=int, default=64, help="Number of histogram bins for d2.")
+    parser.add_argument("--n_times", type=int, default=64, help="Number of times for Betti curves.")
     args = parser.parse_args()
 
     # Ignore val dataset for now
@@ -123,13 +142,23 @@ if __name__ == "__main__":
     test_dataset = load_dataset("datasets/test.npz")
     X_test, y_test, _, noise_test, _ = test_dataset
 
+    D_train, D_test = None, None
+    if args.method in ["stats", "curves"]:
+        D_train = [persistence_diagrams(x) for x in X_train]
+        D_test = [persistence_diagrams(x) for x in X_test]
+
     if args.method == "d2":
         max_dist = estimate_max_dist(X_train)
         feat_train = np.array([d2_histogram(x, max_dist, args.n_bins) for x in X_train])
         feat_test = np.array([d2_histogram(x, max_dist, args.n_bins) for x in X_test])
-    else:  # stats
-        feat_train = np.array([persistent_statistics(x) for x in X_train])
-        feat_test = np.array([persistent_statistics(x) for x in X_test])
+    elif args.method == "stats":
+        feat_train = np.array([persistent_statistics(dgms) for dgms in D_train])
+        feat_test = np.array([persistent_statistics(dgms) for dgms in D_test])
+    else:  # curves
+        max_death = estimate_betti_range(D_train)
+        times = np.linspace(0, max_death, args.n_times)
+        feat_train = np.array([betti_curves(dgms, times) for dgms in D_train])
+        feat_test = np.array([betti_curves(dgms, times) for dgms in D_test])
 
     model = RandomForestClassifier(n_estimators=500, random_state=0, n_jobs=-1)
     model.fit(feat_train, y_train)
