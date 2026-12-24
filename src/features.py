@@ -11,6 +11,17 @@ from scipy.spatial.distance import pdist
 from scipy.special import ndtr
 
 
+def finite(dg):
+    return dg[np.isfinite(dg[:, 1])]
+
+
+def radial_distances(points):
+    """Distance of each point from the centroid, scaled to [0, 1]."""
+    r = np.linalg.norm(points - points.mean(axis=0), axis=1)
+    r_max = r.max()
+    return r / r_max if r_max > 0 else r
+
+
 class FeatureExtractor(ABC):
     def fit(self, clouds):
         """Estimate parameters from the training clouds. Does nothing by default."""
@@ -40,6 +51,17 @@ class D2Histogram(FeatureExtractor):
         d = np.minimum(pdist(points), self.max_dist)  # large distances go in the last bin
         counts, _ = np.histogram(d, bins=self.n_bins, range=(0, self.max_dist))
         return counts / counts.sum()
+
+
+class RadialHistogram(FeatureExtractor):
+    """Fraction of points in each distance shell around the centroid."""
+
+    def __init__(self, n_bins=64):
+        self.n_bins = n_bins
+
+    def extract(self, points):
+        hist, _ = np.histogram(radial_distances(points), bins=self.n_bins, range=(0, 1))
+        return hist / len(points)
 
 
 class PersistenceStatistics(FeatureExtractor):
@@ -203,10 +225,6 @@ class PersistenceImages(FeatureExtractor):
         return np.concatenate([img.ravel() / s for img, s in zip(self.images(points), self.scales)])
 
 
-def finite(dg):
-    return dg[np.isfinite(dg[:, 1])]
-
-
 class PersistenceSilhouette(FeatureExtractor):
     """One silhouette for each homology group. Check: https://www.emergentmind.com/topics/persistence-silhouettes."""
 
@@ -241,11 +259,40 @@ class PersistenceSilhouette(FeatureExtractor):
         return np.concatenate(features)
 
 
+class RadialPersistence(FeatureExtractor):
+    """Remove central balls of increasing radius and vectorize the diagrams of what is left."""
+
+    def __init__(self, diagrams, make_inner, n_radii=10, max_radius=0.9):
+        def safe_diagrams(points):
+            if len(points) < 2:  # (almost) everything was removed
+                return [np.empty((0, 2)) for _ in range(3)]  # empty PDs
+            return diagrams(points)
+
+        self.radii = np.linspace(0, max_radius, n_radii)
+        self.inner = [make_inner(safe_diagrams) for _ in self.radii]  # one per radius
+
+    @staticmethod
+    def remove_ball(points, radius):
+        if radius <= 0:
+            return points
+        return points[radial_distances(points) >= radius]
+
+    def fit(self, clouds):
+        for radius, extractor in zip(self.radii, self.inner):
+            extractor.fit([self.remove_ball(x, radius) for x in clouds])
+        return self
+
+    def extract(self, points):
+        return np.concatenate([ex.extract(self.remove_ball(points, r)) for r, ex in zip(self.radii, self.inner)])
+
+
 # name -> builder(args, diagrams)
 FEATURES = {
     "d2": lambda args, diagrams: D2Histogram(args.n_bins),
+    "radial_hist": lambda args, diagrams: RadialHistogram(args.n_bins),
     "stats": lambda args, diagrams: PersistenceStatistics(diagrams),
     "curves": lambda args, diagrams: BettiCurves(diagrams, args.n_times),
     "images": lambda args, diagrams: PersistenceImages(diagrams, args.resolution, args.sigma),
     "silh": lambda args, diagrams: PersistenceSilhouette(diagrams, args.n_times, args.silh_p),
+    "radial": lambda args, diagrams: RadialPersistence(diagrams, lambda d: FEATURES[args.inner](args, d), args.n_radii),
 }

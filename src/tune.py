@@ -14,9 +14,11 @@ from run_pipeline import parse_args
 # Keys must match --method names; parameters must match argument names in run_pipeline.py
 FEATURE_GRIDS = {
     "d2": {"n_bins": [32, 64, 128]},
+    "radial_hist": {"n_bins": [32, 64, 128]},
     "curves": {"n_times": [32, 64, 128]},
     "images": {"resolution": [10, 20], "sigma": [0.5, 1.0, 2.0]},
     "silh": {"silh_p": [0, 0.5, 1, 2], "n_times": [32, 64, 128]},
+    "radial": {"inner": ["stats", "curves", "silh"], "n_radii": [5, 10]},
 }
 
 # Passed to model.set_params
