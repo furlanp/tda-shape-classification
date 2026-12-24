@@ -95,34 +95,34 @@ class PersistenceStatistics(FeatureExtractor):
 
 
 class BettiCurves(FeatureExtractor):
-    """Betti numbers of H0, H1, H2 sampled on a common grid of radii."""
+    """Betti numbers of H0, H1, H2 sampled on a common grid of times."""
 
-    def __init__(self, diagrams, n_radii=64):
+    def __init__(self, diagrams, n_times=64):
         self.diagrams = diagrams
-        self.n_radii = n_radii
-        self.radii = None
+        self.n_times = n_times
+        self.times = None
 
     def fit(self, clouds):
         max_death = max(
             (dg[np.isfinite(dg[:, 1]), 1].max() for x in clouds for dg in self.diagrams(x) if np.any(np.isfinite(dg[:, 1]))),
             default=1.0,
         )
-        self.radii = np.linspace(0, max_death, self.n_radii)
+        self.times = np.linspace(0, max_death, self.n_times)
         return self
 
     def extract(self, points):
-        if self.radii is None:
+        if self.times is None:
             raise RuntimeError("Call fit() before extract().")
 
         curves = []
 
         for dg in self.diagrams(points):
             if len(dg) == 0:
-                curves.extend(np.zeros(len(self.radii)))
+                curves.extend(np.zeros(len(self.times)))
                 continue
 
             # broadcasting allows fast comparison
-            alive = (dg[:, 0, None] <= self.radii) & (self.radii < dg[:, 1, None])
+            alive = (dg[:, 0, None] <= self.times) & (self.times < dg[:, 1, None])
             curves.extend(alive.sum(axis=0))
 
         return np.asarray(curves)
@@ -203,10 +203,49 @@ class PersistenceImages(FeatureExtractor):
         return np.concatenate([img.ravel() / s for img, s in zip(self.images(points), self.scales)])
 
 
+def finite(dg):
+    return dg[np.isfinite(dg[:, 1])]
+
+
+class PersistenceSilhouette(FeatureExtractor):
+    """One silhouette for each homology group. Check: https://www.emergentmind.com/topics/persistence-silhouettes."""
+
+    def __init__(self, diagrams, n_times=64, p=0.5):
+        super().__init__()
+        self.diagrams = diagrams
+        self.n_times = n_times
+        self.p = p
+        self.times = None
+
+    def fit(self, clouds):
+        all_dgms = [self.diagrams(x) for x in clouds]
+        self.times = []
+        for d in range(3):
+            deaths = np.concatenate([finite(dgms[d])[:, 1] for dgms in all_dgms])
+            self.times.append(np.linspace(0, deaths.max() if len(deaths) else 1.0, self.n_times))
+        return self
+
+    def extract(self, points):
+        if self.times is None:
+            raise RuntimeError("Call fit() before extract().")
+
+        features = []
+
+        for dg, times in zip(self.diagrams(points), self.times):
+            b, d = finite(dg).T
+            w = (d - b) ** self.p
+            A = np.maximum(np.minimum(times[:, None] - b, d - times[:, None]), 0)
+            total = w.sum()
+            features.append(A @ w / total if total > 0 else np.zeros(self.n_times))
+
+        return np.concatenate(features)
+
+
 # name -> builder(args, diagrams)
 FEATURES = {
     "d2": lambda args, diagrams: D2Histogram(args.n_bins),
     "stats": lambda args, diagrams: PersistenceStatistics(diagrams),
-    "curves": lambda args, diagrams: BettiCurves(diagrams, args.n_radii),
+    "curves": lambda args, diagrams: BettiCurves(diagrams, args.n_times),
     "images": lambda args, diagrams: PersistenceImages(diagrams, args.resolution, args.sigma),
+    "silh": lambda args, diagrams: PersistenceSilhouette(diagrams, args.n_times, args.silh_p),
 }

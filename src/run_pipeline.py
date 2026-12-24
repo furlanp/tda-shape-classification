@@ -14,13 +14,14 @@ def parse_args():
     parser.add_argument("--max_edge_length", default=None, type=float, help="RipsComplex param.")
     parser.add_argument("--classifier", default="rf", choices=CLASSIFIERS)
     parser.add_argument("--n_bins", type=int, default=64, help="Number of histogram bins for d2.")
-    parser.add_argument("--n_radii", type=int, default=64, help="Number of times for Betti curves.")
+    parser.add_argument("--n_times", type=int, default=64, help="Number of times for Betti curves / silhouettes.")
     parser.add_argument("--data_dir", type=Path, default=Path("datasets"))
     parser.add_argument("--out_dir", type=Path, default=Path("missclassified"))
     parser.add_argument("--cache_dir", type=Path, default=Path("cache/diagrams"))
     parser.add_argument("--no_cache", action="store_true", help="Recompute all diagrams.")
-    parser.add_argument("--resolution", type=int, default=20)
+    parser.add_argument("--resolution", type=int, default=20, help="Resolution of pesistence images.")
     parser.add_argument("--sigma", type=float, default=1.0, help="Blur width in persistence pixels.")
+    parser.add_argument("--silh_p", type=float, default=2.0, help="Silhouette weight exponent.")
     return parser.parse_args()
 
 
