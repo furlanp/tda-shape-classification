@@ -8,6 +8,7 @@ from abc import ABC, abstractmethod
 
 import numpy as np
 from scipy.spatial.distance import pdist
+from scipy.special import ndtr
 
 
 class FeatureExtractor(ABC):
@@ -127,9 +128,85 @@ class BettiCurves(FeatureExtractor):
         return np.asarray(curves)
 
 
+class PersistenceImages(FeatureExtractor):
+    """One image per homology dimension, flattened and concatenated.
+
+    resolution: pixels per axis.
+    sigma: Gaussian width, in units of persistence pixels.
+    """
+
+    def __init__(self, diagrams, resolution=20, sigma=1.0):
+        self.diagrams = diagrams
+        self.resolution = resolution
+        self.sigma = sigma
+
+    @staticmethod
+    def birth_persistence(dg, spread_small=True):
+        """(birth, death) -> (birth, death - birth), infinite points dropped."""
+        dg = dg[np.isfinite(dg[:, 1])]
+        if spread_small:
+            return np.column_stack([dg[:, 0], np.sqrt(dg[:, 1] - dg[:, 0])])
+        return np.column_stack([dg[:, 0], dg[:, 1] - dg[:, 0]])
+
+    @staticmethod
+    def pixel_mass(centers, edges, sigma):
+        """Mass of a 1D Gaussian at each center falling in each bin: (n_points, n_bins)."""
+        return np.diff(ndtr((edges[None, :] - centers[:, None]) / sigma), axis=1)
+
+    def fit(self, clouds):
+        """Choose a common grid for every homology dimension from the training set."""
+        all_dgms = [self.diagrams(x) for x in clouds]
+        self.grids = []
+
+        for d in range(3):
+            pts = np.vstack([self.birth_persistence(dgms[d]) for dgms in all_dgms])  # pool pts from all clouds
+            if len(pts) == 0:
+                pts = np.array([[0.0, 1.0]])
+
+            b, p = pts.T
+            p_max = p.max()
+            # p_max / resolution is roughly the height of one pixel; self.sigma is measured in pixels
+            sigma = self.sigma * p_max / self.resolution
+            p_edges = np.linspace(0, p_max + 3 * sigma, self.resolution + 1)
+
+            # If all births coincide (H0 of unweighted filtrations), use a single column
+            if np.ptp(b) < 1e-12:
+                b_edges = None
+            else:
+                b_edges = np.linspace(b.min() - 3 * sigma, b.max() + 3 * sigma, self.resolution + 1)
+
+            self.grids.append((b_edges, p_edges, sigma, p_max))
+
+        # scale each homology group by one constant learned from the training set
+        all_imgs = [self.images(x) for x in clouds]
+        self.scales = [max(imgs[d].max() for imgs in all_imgs) or 1.0 for d in range(3)]
+
+        return self
+
+    def images(self, points):
+        """List of 2D images for H0, H1, H2. Rows: persistence, columns: birth."""
+        images = []
+
+        for dg, (b_edges, p_edges, sigma, p_max) in zip(self.diagrams(points), self.grids):
+            b, p = self.birth_persistence(dg).T
+            weight = np.clip(p / p_max, 0, 1)  # noise near the diagonal counts less
+
+            # how much of a point's blob falls into each pixel along each axis?
+            mass_p = self.pixel_mass(p, p_edges, sigma)
+            mass_b = np.ones((len(b), 1)) if b_edges is None else self.pixel_mass(b, b_edges, sigma)
+
+            images.append((weight[:, None] * mass_p).T @ mass_b)
+
+        return images
+
+    def extract(self, points):
+        return np.concatenate([img.ravel() / s for img, s in zip(self.images(points), self.scales)])
+
+
 # name -> builder(args, diagrams)
 FEATURES = {
     "d2": lambda args, diagrams: D2Histogram(args.n_bins),
     "stats": lambda args, diagrams: PersistenceStatistics(diagrams),
     "curves": lambda args, diagrams: BettiCurves(diagrams, args.n_radii),
+    "images": lambda args, diagrams: PersistenceImages(diagrams, args.resolution, args.sigma),
 }

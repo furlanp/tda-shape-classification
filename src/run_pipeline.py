@@ -19,6 +19,8 @@ def parse_args():
     parser.add_argument("--out_dir", type=Path, default=Path("missclassified"))
     parser.add_argument("--cache_dir", type=Path, default=Path("cache/diagrams"))
     parser.add_argument("--no_cache", action="store_true", help="Recompute all diagrams.")
+    parser.add_argument("--resolution", type=int, default=20)
+    parser.add_argument("--sigma", type=float, default=1.0, help="Blur width in persistence pixels.")
     return parser.parse_args()
 
 
