@@ -15,7 +15,8 @@ from sampler import sample_shape
 
 POINTS = [500, 1000]      # <- change the number of points here
 SEEDS = 5
-OUT = Path("stress_results")
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "stress_results"
 CASES = []      # each case: (family, variant, function (seed, n) -> n points, expected Betti numbers)
 
 
