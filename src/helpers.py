@@ -9,9 +9,12 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 class Dataset(NamedTuple):
     X: np.ndarray
     y: np.ndarray
+    y_homology: np.ndarray
+    betti: np.ndarray
     classes: np.ndarray
     noise: np.ndarray
     params: np.ndarray
+    homology_classes: np.ndarray
 
 
 def load_dataset(path: Path) -> Dataset:
@@ -21,21 +24,27 @@ def load_dataset(path: Path) -> Dataset:
 
 def print_report(out_file, y, pred, classes, split):
     labels = np.arange(len(classes))  # keeps names aligned even if a class is absent
+    target_names = [str(c) for c in classes]
 
     out_file = Path(out_file)
     out_file.parent.mkdir(parents=True, exist_ok=True)
 
     with out_file.open("w", encoding="utf-8") as f:
         print(f"{split.capitalize()} accuracy: {accuracy_score(y, pred):.3f}\n", file=f)
-        print(classification_report(y, pred, labels=labels, target_names=classes, digits=3), file=f)
+        print(classification_report(y, pred, labels=labels, target_names=target_names, digits=3), file=f)
         print("Confusion matrix (rows = true, columns = predicted):", file=f)
-        for name, row in zip(classes, confusion_matrix(y, pred, labels=labels)):
-            print(f"{name:>14} " + " ".join(f"{v:3d}" for v in row), file=f)
+        for name, row in zip(target_names, confusion_matrix(y, pred, labels=labels)):
+            print(f"{name:>16} " + " ".join(f"{v:3d}" for v in row), file=f)
 
 
-def plot_misclassified(out_dir, out_file, dataset, pred, rows=3, cols=3):
+def plot_misclassified(out_dir, out_file, dataset, pred, task, rows=3, cols=3):
     """Plot every misclassified cloud, save as PNG."""
-    X, y, classes, noise, params = dataset
+    X = dataset.X
+    y = dataset.y if task == "shape" else dataset.y_homology
+    classes = dataset.classes if task == "shape" else dataset.homology_classes
+    noise = dataset.noise
+    params = dataset.params
+
     out_dir.mkdir(exist_ok=True, parents=True)
     for old_page in out_dir.glob("page_*.png"):  # drop pages from earlier runs
         old_page.unlink()

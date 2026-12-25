@@ -34,6 +34,9 @@ def main():
     val = load_dataset(args.data_dir / "val.npz")
     diagrams = DiagramCache(None if args.no_cache else args.cache_dir, args.complex_type, args.max_edge_length)
 
+    y_train = train.y if args.task == "shape" else train.y_homology
+    y_val = val.y if args.task == "shape" else val.y_homology
+
     best_score = -1.0
     best = None
 
@@ -46,8 +49,8 @@ def main():
         # Features are reused for every classifier setting
         for clf_params in ParameterGrid(CLASSIFIER_GRIDS.get(args.classifier, {})):
             model = CLASSIFIERS[args.classifier]().set_params(**clf_params)
-            model.fit(feat_train, train.y)
-            score = accuracy_score(val.y, model.predict(feat_val))
+            model.fit(feat_train, y_train)
+            score = accuracy_score(y_val, model.predict(feat_val))
             print(f"{feat_params} {clf_params} val={score:.4f}")
 
             if score > best_score:
@@ -59,13 +62,15 @@ def main():
 
     # Test set is used only once, after selection
     test = load_dataset(args.data_dir / "test.npz")
+    y_test = test.y if args.task == "shape" else test.y_homology
+    classes = test.classes if args.task == "shape" else test.homology_classes
     pred = model.predict(extractor.transform(test.X))
 
     out_dir = args.out_dir / f"{args.method}_{args.classifier}_tuned"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / "res.txt"
-    print_report(out_file, test.y, pred, train.classes, "test")
-    plot_misclassified(out_dir, out_file, test, pred)
+    print_report(out_file, y_test, pred, classes, "test")
+    plot_misclassified(out_dir, out_file, test, pred, args.task)
 
 
 if __name__ == "__main__":

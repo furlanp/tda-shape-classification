@@ -2,9 +2,12 @@ from pathlib import Path
 
 import numpy as np
 
-from sampler import SAMPLERS, sample_shape
+from sampler import BETTI_NUMBERS, SAMPLERS, sample_shape
 
 CLASSES = list(SAMPLERS)
+BETTI_BY_CLASS = np.array([BETTI_NUMBERS[shape] for shape in CLASSES])
+HOMOLOGY_CLASSES, HOMOLOGY_LABELS = np.unique(BETTI_BY_CLASS, axis=0, return_inverse=True)
+
 OUT = Path("datasets")
 OUT.mkdir(exist_ok=True)
 
@@ -12,7 +15,7 @@ OUT.mkdir(exist_ok=True)
 def random_params(shape, rng):
     """
     Draw random shape parameters while avoiding near-degenerate cases.
-    Overall size is removed by normalization, so the main size is fixed to 1.
+    Overall size is removed by RMS normalization.
     """
 
     U = rng.uniform
@@ -21,15 +24,15 @@ def random_params(shape, rng):
         return {"length": 1.0}
     if shape in ("circle", "disk", "ball", "sphere"):
         return {"radius": 1.0}
-    if shape == "cube":
+    if shape in ("cube", "cube_surface", "square_outline"):
         return {"side_length": 1.0}
-    if shape == "potato":
+    if shape == "solid_ellipsoid":
         return {"radius": 1.0, "elongation": U(1.5, 3.0)}
-    if shape == "torus":
-        return {"R": 1.0, "r": U(0.2, 0.8)}
+    if shape in ("torus", "solid_torus"):
+        return {"R": 1.0, "r": U(0.25, 0.65)}
     if shape == "annulus":
-        return {"R": 1.0, "r": U(0.2, 0.8)}
-    if shape == "pyramid":
+        return {"R": 1.0, "r": U(0.25, 0.75)}
+    if shape in ("pyramid", "pyramid_surface"):
         base = np.array([[1.0, 0.0, 0.0], [-0.5, np.sqrt(3) / 2, 0.0], [-0.5, -np.sqrt(3) / 2, 0.0]])
         base[:, :2] += U(-0.2, 0.2, (3, 2))
         apex = np.array([U(-0.3, 0.3), U(-0.3, 0.3), U(1.0, 2.0)])
@@ -38,12 +41,30 @@ def random_params(shape, rng):
         return {"equatorial_radius": 1.0, "polar_radius": U(1.5, 3.0)}
     if shape == "mobius_strip":
         return {"radius": 1.0, "half_width": U(0.2, 0.8)}
-    if shape == "cylinder":
+    if shape in ("cylinder", "cylinder_surface", "open_tube"):
         return {"radius": 1.0, "height": U(1.0, 4.0)}
     if shape == "figure_eight":
         return {"scale": 1.0}
-    if shape == "hollow_sphere":
+    if shape == "punctured_sphere":
         return {"radius": 1.0, "alpha": U(np.pi / 6, np.pi / 2)}
+    if shape == "disk_two_holes":
+        return {"r": 1.0, "r1": U(0.18, 0.36), "r2": U(0.18, 0.36)}
+    if shape == "punctured_torus":
+        return {"R": 1.0, "r": U(0.25, 0.65), "alpha": U(0.35 * np.pi, 0.65 * np.pi), "phi0": U(0, 2 * np.pi)}
+    if shape == "elliptical_torus":
+        t = U(0.25, 0.65)  # characteristic tube radius
+        q = U(1.25, 1.6)  # aspect ratio
+        a, b = t * np.sqrt(q), t / np.sqrt(q)
+        if rng.random() < 0.5:
+            a, b = b, a
+        return {"R": 1.0, "a": a, "b": b}
+    if shape == "square_torus":
+        t = U(0.25, 0.65)
+        l = (1 - t) / (1 + t)
+        w = (1 - l) / 2
+        return {"L": 1.0, "l": l, "h": w * U(0.8, 1.25)}
+    if shape == "sphere_two_loops":
+        return {"R": 1.0, "r1": U(0.35, 0.85), "r2": U(0.35, 0.85)}
     raise ValueError(f"Unknown shape: {shape}")
 
 
@@ -70,12 +91,17 @@ def make_split(n_per_class, n_points, max_noise, seed):
 
     order = rng.permutation(len(y))  # shuffle
 
+    y = np.array(y)[order]
+
     return {
         "X": np.array(X, dtype=np.float32)[order],
-        "y": np.array(y)[order],
+        "y": y,
+        "y_homology": HOMOLOGY_LABELS[y],
+        "betti": BETTI_BY_CLASS[y],
         "noise": np.array(noise)[order],
         "params": np.array(params, dtype=object)[order],
         "classes": np.array(CLASSES),
+        "homology_classes": HOMOLOGY_CLASSES,
     }
 
 
