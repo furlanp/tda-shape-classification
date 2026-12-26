@@ -66,7 +66,7 @@ def main():
     classes = test.classes if args.task == "shape" else test.homology_classes
     pred = model.predict(extractor.transform(test.X))
 
-    out_dir = args.out_dir / f"{args.method}_{args.classifier}_tuned"
+    out_dir = args.out_dir / f"{args.method}_{args.classifier}_{args.task}_tuned"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / "res.txt"
     print_report(out_file, y_test, pred, classes, "test")

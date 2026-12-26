@@ -24,7 +24,7 @@ def parse_args():
     parser.add_argument("--sigma", type=float, default=1.0, help="Blur width in persistence pixels.")
     parser.add_argument("--silh_p", type=float, default=2.0, help="Silhouette weight exponent.")
     parser.add_argument("--inner", default="stats", choices=["stats", "curves", "images", "silh"])
-    parser.add_argument("--n_radii", type=int, default=10, dest="How many balls to remove in Radial persistence.")
+    parser.add_argument("--n_radii", type=int, default=10, help="How many balls to remove in Radial persistence.")
     return parser.parse_args()
 
 
