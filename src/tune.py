@@ -19,6 +19,7 @@ FEATURE_GRIDS = {
     "images": {"resolution": [10, 20], "sigma": [0.5, 1.0, 2.0]},
     "silh": {"silh_p": [0, 0.5, 1, 2], "n_times": [32, 64, 128]},
     "radial": {"inner": ["stats", "curves", "silh"], "n_radii": [5, 10]},
+    "stats_counts": {"n_radii": [5, 10]},
 }
 
 # Passed to model.set_params

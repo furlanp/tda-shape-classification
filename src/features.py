@@ -286,6 +286,20 @@ class RadialPersistence(FeatureExtractor):
         return np.concatenate([ex.extract(self.remove_ball(points, r)) for r, ex in zip(self.radii, self.inner)])
 
 
+class StatsWithRadialCounts(PersistenceStatistics):
+    """Persistence statistics of the original cloud, followed by point counts after each ball removal."""
+
+    def __init__(self, diagrams, n_radii=10, max_radius=0.9):
+        super().__init__(diagrams)
+        self.radii = np.linspace(0, max_radius, n_radii)
+
+    def extract(self, points):
+        stats = super().extract(points)
+        distances = radial_distances(points)
+        counts = [np.count_nonzero(distances >= r) for r in self.radii]
+        return np.concatenate([stats, counts])
+
+
 # name -> builder(args, diagrams)
 FEATURES = {
     "d2": lambda args, diagrams: D2Histogram(args.n_bins),
@@ -295,4 +309,5 @@ FEATURES = {
     "images": lambda args, diagrams: PersistenceImages(diagrams, args.resolution, args.sigma),
     "silh": lambda args, diagrams: PersistenceSilhouette(diagrams, args.n_times, args.silh_p),
     "radial": lambda args, diagrams: RadialPersistence(diagrams, lambda d: FEATURES[args.inner](args, d), args.n_radii),
+    "stats_counts": lambda args, diagrams: StatsWithRadialCounts(diagrams, args.n_radii),
 }
