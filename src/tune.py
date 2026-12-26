@@ -24,6 +24,9 @@ FEATURE_GRIDS = {
 # Passed to model.set_params
 CLASSIFIER_GRIDS = {
     "rf": {"n_estimators": [300], "max_features": ["sqrt", 0.2], "min_samples_leaf": [1, 3]},
+    "extra": {"n_estimators": [300], "max_features": ["sqrt", 0.2], "min_samples_leaf": [1, 3]},
+    "svm": {"svc__C": [1.0, 10.0, 100.0]},
+    "knn": {"kneighborsclassifier__n_neighbors": [5, 10, 25, 50, 100], "kneighborsclassifier__weights": ["uniform", "distance"]},
 }
 
 
