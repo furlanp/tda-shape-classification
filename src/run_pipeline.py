@@ -1,58 +1,73 @@
-from argparse import ArgumentParser
+import ast
+from argparse import ArgumentParser, ArgumentTypeError
 from pathlib import Path
 
 from classifiers import CLASSIFIERS
 from features import FEATURES
-from helpers import load_dataset, plot_misclassified, print_report
+from helpers import extract_features, fit_predict, load_dataset, plot_misclassified, print_report, task_classes, task_labels
 from persistence import COMPLEX_TYPES, DiagramCache
+
+
+def key_value(text):
+    key, sep, value = text.partition("=")
+    if not sep:
+        raise ArgumentTypeError(f"expected key=value, got {text!r}")
+    try:
+        value = ast.literal_eval(value)  # numbers, None, True, tuples, ...
+    except (ValueError, SyntaxError):
+        pass  # keep as string
+    return key, value
 
 
 def parse_args():
     parser = ArgumentParser()
-    parser.add_argument("--method", default="d2", choices=FEATURES)
     parser.add_argument("--task", default="shape", choices=["shape", "homology"], help="Classification task.")
-    parser.add_argument("--complex_type", default="alpha", choices=COMPLEX_TYPES)  # Rips is too slow for now ...
-    parser.add_argument("--max_edge_length", default=None, type=float, help="RipsComplex param.")
-    parser.add_argument("--classifier", default="rf", choices=CLASSIFIERS)
-    parser.add_argument("--n_bins", type=int, default=64, help="Number of histogram bins for d2.")
-    parser.add_argument("--n_times", type=int, default=64, help="Number of times for Betti curves / silhouettes.")
-    parser.add_argument("--data_dir", type=Path, default=Path("datasets"))
-    parser.add_argument("--out_dir", type=Path, default=Path("missclassified"))
-    parser.add_argument("--cache_dir", type=Path, default=Path("cache/diagrams"))
-    parser.add_argument("--no_cache", action="store_true", help="Recompute all diagrams.")
-    parser.add_argument("--resolution", type=int, default=20, help="Resolution of pesistence images.")
-    parser.add_argument("--sigma", type=float, default=1.0, help="Blur width in persistence pixels.")
-    parser.add_argument("--silh_p", type=float, default=2.0, help="Silhouette weight exponent.")
-    parser.add_argument("--inner", default="stats", choices=["stats", "curves", "images", "silh"])
-    parser.add_argument("--n_radii", type=int, default=10, help="How many balls to remove in Radial persistence.")
-    return parser.parse_args()
+    parser.add_argument("--data_dir", type=str, default="datasets")
+    parser.add_argument("--out_dir", type=str, default="missclassified")
+
+    feat = parser.add_argument_group("features")
+    feat.add_argument("--method", default="d2", choices=FEATURES)
+    feat.add_argument("--feat_args", nargs="*", type=key_value, default=[], metavar="KEY=VALUE")
+
+    clf = parser.add_argument_group("classifier")
+    clf.add_argument("--classifier", default="rf", choices=CLASSIFIERS)
+    clf.add_argument("--clf_args", nargs="*", type=key_value, default=[], metavar="KEY=VALUE")
+
+    ph = parser.add_argument_group("persistence")
+    ph.add_argument("--complex_type", default="alpha", choices=COMPLEX_TYPES)  # careful: Rips can be quite slow
+    ph.add_argument("--max_edge_length", default=None, type=float, help="RipsComplex param.")
+    ph.add_argument("--cache_dir", type=str, default="cache/diagrams")
+    ph.add_argument("--no_cache", action="store_true", help="Recompute all diagrams.")
+
+    args = parser.parse_args()
+
+    args.feat_args = dict(args.feat_args)
+    args.clf_args = dict(args.clf_args)
+
+    args.data_dir = Path(args.data_dir)
+    args.out_dir = Path(args.out_dir)
+    args.out_dir = Path(args.cache_dir)
+
+    return args
 
 
 def main():
     args = parse_args()
 
-    train = load_dataset(args.data_dir / "train.npz")
-    test = load_dataset(args.data_dir / "test.npz")
-    y_train = train.y if args.task == "shape" else train.y_homology
-    y_test = test.y if args.task == "shape" else test.y_homology
-    classes = test.classes if args.task == "shape" else test.homology_classes
+    train, test = [load_dataset(args.data_dir / f"{s}.npz") for s in ("train", "test")]
 
     diagrams = DiagramCache(None if args.no_cache else args.cache_dir, args.complex_type, args.max_edge_length)
-    extractor = FEATURES[args.method](args, diagrams).fit(train.X)  # train only
-    feat_train = extractor.transform(train.X)
-    feat_test = extractor.transform(test.X)
+    feat_train, feat_test = extract_features(args.method, train.X, test.X, diagrams, args.feat_args)
 
     if diagrams.hits or diagrams.misses:
         print(f"Diagrams: {diagrams.hits} loaded from cache, {diagrams.misses} computed")
 
-    model = CLASSIFIERS[args.classifier]()
-    model.fit(feat_train, y_train)
-    pred = model.predict(feat_test)
+    pred = fit_predict(args.classifier, feat_train, task_labels(train, args.task), feat_test, args.clf_args)
 
     out_dir = args.out_dir / f"{args.method}_{args.classifier}_{args.task}"
     out_file = out_dir / "res.txt"
 
-    print_report(out_file, y_test, pred, classes, "test")
+    print_report(out_file, task_labels(test, args.task), pred, task_classes(test, args.task), "test")
     plot_misclassified(out_dir, out_file, test, pred, args.task)
 
 

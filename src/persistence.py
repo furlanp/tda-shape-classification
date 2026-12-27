@@ -2,6 +2,7 @@
 
 import hashlib
 import os
+from functools import partial
 from pathlib import Path
 
 import gudhi
@@ -24,7 +25,7 @@ def compute_diagrams(points, complex_type="alpha", max_edge_length=None):
 
     if complex_type == "rips":
         thresh = np.inf if max_edge_length is None else max_edge_length
-        dgms = ripser(points, maxdim=2, thresh=thresh, coeff=11, n_perm=max(100, len(points)))["dgms"]  # coeff=11 to match with GUDHI
+        dgms = ripser(points, maxdim=2, thresh=thresh, coeff=11)["dgms"]  # coeff=11 to match with GUDHI
         return [dg / 2 for dg in dgms]  # edge length -> radius
 
     raise ValueError(f"Unknown complex_type: {complex_type!r}")
@@ -55,21 +56,10 @@ class DiagramCache:
 
     def __call__(self, points):
         key = self._key(points)
-        if key not in self._memory:
-            self._memory[key] = self._load_or_compute(key, points)
-        return self._memory[key]
-
-    def _load_or_compute(self, key, points):
-        path = None if self.cache_dir is None else self.cache_dir / f"{key}.npz"
-        if path is not None and path.exists():
-            self.hits += 1
-            with np.load(path) as data:
-                return [data[f"H{d}"] for d in range(3)]
-
-        self.misses += 1
-        dgms = compute_diagrams(points, self.complex_type, self.max_edge_length)
-        if path is not None:
-            self._save(path, dgms)
+        dgms = self._lookup(key)
+        if dgms is None:
+            dgms = compute_diagrams(points, self.complex_type, self.max_edge_length)
+            self._store(key, dgms)
         return dgms
 
     def _key(self, points):
@@ -79,6 +69,20 @@ class DiagramCache:
         h.update(np.ascontiguousarray(points).tobytes())
         return h.hexdigest()
 
+    def _path(self, key):
+        return None if self.cache_dir is None else self.cache_dir / f"{key}.npz"
+
+    def _lookup(self, key):
+        """Diagrams from memory or disk, or None if they are not cached."""
+        if key not in self._memory:
+            path = self._path(key)
+            if path is None or not path.exists():
+                return None
+            with np.load(path) as data:
+                self._memory[key] = [data[f"H{d}"] for d in range(3)]
+            self.hits += 1
+        return self._memory[key]
+
     def _save(self, path, dgms):
         path.parent.mkdir(exist_ok=True, parents=True)
         # Write to a temporary file first, so an interrupted run leaves no broken entry
@@ -86,3 +90,23 @@ class DiagramCache:
         with open(tmp, "wb") as f:
             np.savez(f, **{f"H{d}": dg for d, dg in enumerate(dgms)})
         tmp.replace(path)
+
+    def _store(self, key, dgms):
+        self.misses += 1
+        self._memory[key] = dgms
+        path = self._path(key)
+        if path is not None:
+            self._save(path, dgms)
+
+    def precompute(self, clouds, pool=None):
+        """Fill the cache for many clouds, computing the missing ones in the pool."""
+        todo = {}
+        for points in clouds:
+            key = self._key(points)
+            if self._lookup(key) is None:
+                todo[key] = points
+
+        func = partial(compute_diagrams, complex_type=self.complex_type, max_edge_length=self.max_edge_length)
+        mapper = map if pool is None else pool.map
+        for key, dgms in zip(todo, mapper(func, todo.values())):
+            self._store(key, dgms)

@@ -1,9 +1,13 @@
+import csv
 from pathlib import Path
 from typing import NamedTuple
 
 import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+
+from classifiers import CLASSIFIERS
+from features import FEATURES
 
 
 class Dataset(NamedTuple):
@@ -20,6 +24,25 @@ class Dataset(NamedTuple):
 def load_dataset(path: Path) -> Dataset:
     data = np.load(path, allow_pickle=True)  # allow_pickle only for params
     return Dataset(*(data[name] for name in Dataset._fields))
+
+
+def task_labels(data, task):
+    return data.y if task == "shape" else data.y_homology
+
+
+def task_classes(data, task):
+    return data.classes if task == "shape" else data.homology_classes
+
+
+def extract_features(method, train_X, other_X, diagrams, feat_args):
+    extractor = FEATURES[method](diagrams, **feat_args).fit(train_X)
+    return extractor.transform(train_X), extractor.transform(other_X)
+
+
+def fit_predict(clf, train_X, train_y, other_X, clf_args):
+    model = CLASSIFIERS[clf]().set_params(**clf_args)
+    model.fit(train_X, train_y)
+    return model.predict(other_X)
 
 
 def print_report(out_file, y, pred, classes, split):
@@ -39,11 +62,9 @@ def print_report(out_file, y, pred, classes, split):
 
 def plot_misclassified(out_dir, out_file, dataset, pred, task, rows=3, cols=3):
     """Plot every misclassified cloud, save as PNG."""
-    X = dataset.X
-    y = dataset.y if task == "shape" else dataset.y_homology
-    classes = dataset.classes if task == "shape" else dataset.homology_classes
-    noise = dataset.noise
-    params = dataset.params
+    X, noise, params = dataset.X, dataset.noise, dataset.params
+    y = task_labels(dataset, task)
+    classes = task_classes(dataset, task)
 
     out_dir.mkdir(exist_ok=True, parents=True)
     for old_page in out_dir.glob("page_*.png"):  # drop pages from earlier runs
@@ -79,3 +100,11 @@ def plot_misclassified(out_dir, out_file, dataset, pred, task, rows=3, cols=3):
         fig.tight_layout()
         fig.savefig(out_dir / f"page_{page:02d}.png", dpi=150)
         plt.close(fig)
+
+
+def write_csv(path, rows, columns=None):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=columns or list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)

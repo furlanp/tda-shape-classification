@@ -23,6 +23,9 @@ def radial_distances(points):
 
 
 class FeatureExtractor(ABC):
+    def __init__(self, diagrams):
+        self.diagrams = diagrams  # callable: point cloud -> [H0, H1, H2]
+
     def fit(self, clouds):
         """Estimate parameters from the training clouds. Does nothing by default."""
         return self
@@ -38,7 +41,8 @@ class FeatureExtractor(ABC):
 class D2Histogram(FeatureExtractor):
     """Fraction of point pairs falling in each distance bin."""
 
-    def __init__(self, n_bins=64, q=0.999):
+    def __init__(self, diagrams, n_bins=64, q=0.999):
+        super().__init__(diagrams)
         self.max_dist = 4.0  # default
         self.n_bins = n_bins
         self.q = q
@@ -56,7 +60,8 @@ class D2Histogram(FeatureExtractor):
 class RadialHistogram(FeatureExtractor):
     """Fraction of points in each distance shell around the centroid."""
 
-    def __init__(self, n_bins=64):
+    def __init__(self, diagrams, n_bins=64):
+        super().__init__(diagrams)
         self.n_bins = n_bins
 
     def extract(self, points):
@@ -77,9 +82,6 @@ class PersistenceStatistics(FeatureExtractor):
         - sum of lifetimes
         - persistent entropy (https://www.emergentmind.com/topics/persistent-entropy)
     """
-
-    def __init__(self, diagrams):
-        self.diagrams = diagrams  # callable: point cloud -> [H0, H1, H2]
 
     def extract(self, points):
         features = []
@@ -120,6 +122,7 @@ class BettiCurves(FeatureExtractor):
     """Betti numbers of H0, H1, H2 sampled on a common grid of times."""
 
     def __init__(self, diagrams, n_times=64):
+        super().__init__(diagrams)
         self.diagrams = diagrams
         self.n_times = n_times
         self.times = None
@@ -228,8 +231,8 @@ class PersistenceImages(FeatureExtractor):
 class PersistenceSilhouette(FeatureExtractor):
     """One silhouette for each homology group. Check: https://www.emergentmind.com/topics/persistence-silhouettes."""
 
-    def __init__(self, diagrams, n_times=64, p=0.5):
-        super().__init__()
+    def __init__(self, diagrams, n_times=64, p=2.0):
+        super().__init__(diagrams)
         self.diagrams = diagrams
         self.n_times = n_times
         self.p = p
@@ -262,14 +265,16 @@ class PersistenceSilhouette(FeatureExtractor):
 class RadialPersistence(FeatureExtractor):
     """Remove central balls of increasing radius and vectorize the diagrams of what is left."""
 
-    def __init__(self, diagrams, make_inner, n_radii=10, max_radius=0.9):
+    def __init__(self, diagrams, inner="stats", n_radii=10, max_radius=0.9, **inner_args):
+        super().__init__(diagrams)
+
         def safe_diagrams(points):
             if len(points) < 2:  # (almost) everything was removed
                 return [np.empty((0, 2)) for _ in range(3)]  # empty PDs
             return diagrams(points)
 
         self.radii = np.linspace(0, max_radius, n_radii)
-        self.inner = [make_inner(safe_diagrams) for _ in self.radii]  # one per radius
+        self.inner = [FEATURES[inner](safe_diagrams, **inner_args) for _ in self.radii]  # one per radius
 
     @staticmethod
     def remove_ball(points, radius):
@@ -302,12 +307,12 @@ class StatsWithRadialCounts(PersistenceStatistics):
 
 # name -> builder(args, diagrams)
 FEATURES = {
-    "d2": lambda args, diagrams: D2Histogram(args.n_bins),
-    "radial_hist": lambda args, diagrams: RadialHistogram(args.n_bins),
-    "stats": lambda args, diagrams: PersistenceStatistics(diagrams),
-    "curves": lambda args, diagrams: BettiCurves(diagrams, args.n_times),
-    "images": lambda args, diagrams: PersistenceImages(diagrams, args.resolution, args.sigma),
-    "silh": lambda args, diagrams: PersistenceSilhouette(diagrams, args.n_times, args.silh_p),
-    "radial": lambda args, diagrams: RadialPersistence(diagrams, lambda d: FEATURES[args.inner](args, d), args.n_radii),
-    "stats_counts": lambda args, diagrams: StatsWithRadialCounts(diagrams, args.n_radii),
+    "d2": D2Histogram,
+    "radial_hist": RadialHistogram,
+    "stats": PersistenceStatistics,
+    "curves": BettiCurves,
+    "images": PersistenceImages,
+    "silh": PersistenceSilhouette,
+    "radial": RadialPersistence,
+    "stats_counts": StatsWithRadialCounts,
 }

@@ -1,3 +1,4 @@
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -7,9 +8,6 @@ from sampler import BETTI_NUMBERS, SAMPLERS, sample_shape
 CLASSES = list(SAMPLERS)
 BETTI_BY_CLASS = np.array([BETTI_NUMBERS[shape] for shape in CLASSES])
 HOMOLOGY_CLASSES, HOMOLOGY_LABELS = np.unique(BETTI_BY_CLASS, axis=0, return_inverse=True)
-
-OUT = Path("datasets")
-OUT.mkdir(exist_ok=True)
 
 
 def random_params(shape, rng):
@@ -106,11 +104,24 @@ def make_split(n_per_class, n_points, max_noise, seed):
 
 
 if __name__ == "__main__":
-    splits = {"train": (200, 1), "val": (50, 2), "test": (50, 3)}
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--n_points", type=int, default=500)
+    parser.add_argument("--max_noise", type=float, default=0.02)
+    parser.add_argument("--out_dir", type=str, default="datasets")
+    parser.add_argument("--train_size", type=int, default=200, help="Train instances per shape.")
+    parser.add_argument("--val_size", type=int, default=50, help="Val instances per shape.")
+    parser.add_argument("--test_size", type=int, default=50, help="Test instances per shape.")
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args()
+
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    splits = {"train": (args.train_size, args.seed + 1), "val": (args.val_size, args.seed + 2), "test": (args.test_size, args.seed + 3)}
 
     for name, (n_per_class, seed) in splits.items():
-        data = make_split(n_per_class, n_points=500, max_noise=0.02, seed=seed)
-        np.savez_compressed(f"{OUT}/{name}.npz", **data)
+        data = make_split(n_per_class, n_points=args.n_points, max_noise=args.max_noise, seed=seed)
+        np.savez_compressed(out_dir / f"{name}.npz", **data)
         print(name, data["X"].shape)
 
     # To load: d = np.load("...", allow_pickle=True)
