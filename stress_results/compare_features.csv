@@ -1,0 +1,12 @@
+features,ball removal,shape wrong,homology wrong,test clouds
+d2,no,17,12,1300
+radial_hist,no,209,152,1300
+stats_counts,no,27,3,1300
+stats,no,108,12,1300
+curves,no,98,0,1300
+silh,no,109,3,1300
+images,no,71,2,1300
+stats,yes,9,2,1300
+curves,yes,7,0,1300
+silh,yes,15,5,1300
+images,yes,5,1,1300

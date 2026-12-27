@@ -75,7 +75,7 @@ if __name__ == "__main__":
         "ball": ({"radius": 1.5}, [1, 0, 0]),
         "sphere": ({"radius": 1.5}, [1, 0, 1]),
         "cube": ({"side_length": 3.0}, [1, 0, 0]),
-        "potato": ({"radius": 1.5, "elongation": 2.0}, [1, 0, 0]),
+        "solid_ellipsoid": ({"radius": 1.5, "elongation": 2.0}, [1, 0, 0]),
         "torus": ({"R": 3.0, "r": 1.5}, [1, 2, 1]),
         "annulus": ({"R": 2.0, "r": 0.5}, [1, 1, 0]),
         "pyramid": ({"apex": [1, 1, 2], "base": [[0, 0, 0], [2, 0, 0], [1, 2, 0]]}, [1, 0, 0]),
@@ -83,7 +83,7 @@ if __name__ == "__main__":
         "mobius_strip": ({"radius": 3, "half_width": 1}, [1, 1, 0]),
         "cylinder": ({"radius": 0.5, "height": 1}, [1, 0, 0]),
         "figure_eight": ({"scale": 1}, [1, 2, 0]),
-        "hollow_sphere": ({"radius": 1, "alpha": np.pi / 2}, [1, 0, 0]),
+        "punctured_sphere": ({"radius": 1, "alpha": np.pi / 2}, [1, 0, 0]),
     }
     rng = np.random.default_rng(7)
     n_ok = 0

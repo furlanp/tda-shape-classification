@@ -1,0 +1,7 @@
+features,validation right %,test right %,test wrong,test clouds,most common mistakes (test)
+"statistics, full cloud",93.7,91.3,65,750,"cylinder->cube 19, potato->cylinder 16, cylinder->potato 14, cube->cylinder 5, cylinder->ball 4, cylinder->pyramid 3"
+"statistics, with ball removal",100.0,99.9,1,750,cylinder->potato 1
+"Betti curves, full cloud",91.5,90.1,74,750,"cylinder->cube 20, potato->cylinder 10, potato->cube 9, cylinder->potato 9, potato->pyramid 7, cylinder->pyramid 6"
+"Betti curves, with ball removal",99.9,99.7,2,750,"cylinder->cube 1, mobius_strip->annulus 1"
+distance histogram (not topology),99.3,98.5,11,750,"cylinder->cube 4, cube->cylinder 2, hollow_sphere->sphere 2, potato->cylinder 2, potato->pyramid 1"
+statistics with ball removal + distance histogram,100.0,99.9,1,750,cylinder->potato 1
