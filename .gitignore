@@ -4,8 +4,8 @@ venv
 data/
 
 
-shape_plots
 datasets
 missclassified
+diagrams
 
 **/__pycache__

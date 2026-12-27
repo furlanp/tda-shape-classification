@@ -1,0 +1,88 @@
+"""Persistence diagram caching."""
+
+import hashlib
+import os
+from pathlib import Path
+
+import gudhi
+import numpy as np
+from ripser import ripser
+
+# Bump this whenever compute_diagrams changes, so old cache entries are ignored.
+DIAGRAM_VERSION = 1
+
+COMPLEX_TYPES = ["alpha", "rips"]
+
+
+def compute_diagrams(points, complex_type="alpha", max_edge_length=None):
+    """H0, H1, H2 diagrams on a radius scale, for alpha or Rips."""
+    if complex_type == "alpha":
+        st = gudhi.AlphaComplex(points=points).create_simplex_tree()
+        st.compute_persistence()
+        # Alpha filtration values are squared radii
+        return [np.sqrt(np.maximum(st.persistence_intervals_in_dimension(d), 0)) for d in range(3)]
+
+    if complex_type == "rips":
+        thresh = np.inf if max_edge_length is None else max_edge_length
+        dgms = ripser(points, maxdim=2, thresh=thresh, coeff=11, n_perm=max(100, len(points)))["dgms"]  # coeff=11 to match with GUDHI
+        return [dg / 2 for dg in dgms]  # edge length -> radius
+
+    raise ValueError(f"Unknown complex_type: {complex_type!r}")
+
+
+class DiagramCache:
+    """Call it with a point cloud to get its diagrams.
+
+    Entries are keyed by the content of the cloud, so a regenerated dataset never picks up stale diagrams.
+    Diagrams are also kept in memory for the current run.
+    Use cache_dir=None to disable the disk cache.
+    """
+
+    def __init__(self, cache_dir=None, complex_type="alpha", max_edge_length=None):
+        if complex_type not in COMPLEX_TYPES:
+            raise ValueError(f"Unknown complex_type: {complex_type!r}")
+
+        self.complex_type = complex_type
+        self.max_edge_length = max_edge_length
+
+        if max_edge_length is not None and max_edge_length <= 0:
+            raise ValueError("max_edge_length must be positive.")
+
+        self.cache_dir = None if cache_dir is None else Path(cache_dir)
+        self._memory = {}  # diagrams in RAM
+        self.hits = 0  # number of diagrams loaded from disk
+        self.misses = 0  # number of diagrams computed from scratch
+
+    def __call__(self, points):
+        key = self._key(points)
+        if key not in self._memory:
+            self._memory[key] = self._load_or_compute(key, points)
+        return self._memory[key]
+
+    def _load_or_compute(self, key, points):
+        path = None if self.cache_dir is None else self.cache_dir / f"{key}.npz"
+        if path is not None and path.exists():
+            self.hits += 1
+            with np.load(path) as data:
+                return [data[f"H{d}"] for d in range(3)]
+
+        self.misses += 1
+        dgms = compute_diagrams(points, self.complex_type, self.max_edge_length)
+        if path is not None:
+            self._save(path, dgms)
+        return dgms
+
+    def _key(self, points):
+        """Calculate a unique key for the point cloud."""
+        h = hashlib.sha256()
+        h.update(f"{DIAGRAM_VERSION}|{self.complex_type}|{self.max_edge_length}|{points.dtype}|{points.shape}".encode())
+        h.update(np.ascontiguousarray(points).tobytes())
+        return h.hexdigest()
+
+    def _save(self, path, dgms):
+        path.parent.mkdir(exist_ok=True, parents=True)
+        # Write to a temporary file first, so an interrupted run leaves no broken entry
+        tmp = path.with_suffix(f".{os.getpid()}.tmp")
+        with open(tmp, "wb") as f:
+            np.savez(f, **{f"H{d}": dg for d, dg in enumerate(dgms)})
+        tmp.replace(path)
