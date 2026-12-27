@@ -1,0 +1,9 @@
+{
+  "curves": {
+    "rf":  {"feat": {"n_times": 128}, "clf": {"max_features": 0.2}},
+    "svm": {"feat": {"n_times": 32},  "clf": {"svc__C": 100}}
+  },
+  "radial_silh": {
+    "knn": {"feat": {"n_radii": 5, "p": 1}, "clf": {"kneighborsclassifier__n_neighbors": 10}}
+  }
+}

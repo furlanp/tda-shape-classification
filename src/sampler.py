@@ -661,7 +661,11 @@ def sample_sphere_two_loops(n_points, shape_params, rng):
     # Estimate a common characteristic spacing.
     d = (length + np.sqrt(length**2 + 4 * n_points * area)) / (2 * n_points)
 
-    min_loop_points = max(30, round(0.1 * n_points))
+    if n_points > 100:
+        min_loop_points = max(30, round(0.1 * n_points))
+    else:
+        min_loop_points = round(0.1 * n_points)
+
     n1 = max(min_loop_points, round(length1 / d))
     n2 = max(min_loop_points, round(length2 / d))
     n_sphere = n_points - n1 - n2

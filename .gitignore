@@ -7,6 +7,6 @@ data/
 datasets
 missclassified
 diagrams
-experiments
+comparison
 
 **/__pycache__

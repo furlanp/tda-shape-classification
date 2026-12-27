@@ -8,6 +8,8 @@ from pathlib import Path
 import gudhi
 import numpy as np
 from ripser import ripser
+from scipy.sparse import coo_matrix
+from scipy.spatial.distance import pdist, squareform
 
 # Bump this whenever compute_diagrams changes, so old cache entries are ignored.
 DIAGRAM_VERSION = 1
@@ -24,8 +26,23 @@ def compute_diagrams(points, complex_type="alpha", max_edge_length=None):
         return [np.sqrt(np.maximum(st.persistence_intervals_in_dimension(d), 0)) for d in range(3)]
 
     if complex_type == "rips":
-        thresh = np.inf if max_edge_length is None else max_edge_length
-        dgms = ripser(points, maxdim=2, thresh=thresh, coeff=11)["dgms"]  # coeff=11 to match with GUDHI
+        thresh = max_edge_length
+        if thresh is None:
+            thresh = squareform(pdist(points)).max(axis=1).min()  # enclosing radius
+
+        # Build the edge graph
+        rips = gudhi.RipsComplex(points=points, max_edge_length=thresh)
+        st = rips.create_simplex_tree(max_dimension=1)
+
+        # Remove redundant edges
+        st.collapse_edges()
+
+        # Convert to a sparse matrix
+        edges = [(s[0], s[1], f) for s, f in st.get_skeleton(1) if len(s) == 2]
+        i, j, v = map(np.array, zip(*edges))
+        graph = coo_matrix((v, (i, j)), shape=(len(points), len(points))).tocsr()
+
+        dgms = ripser(graph, distance_matrix=True, maxdim=2, coeff=11)["dgms"]  # coeff=11 to match with GUDHI
         return [dg / 2 for dg in dgms]  # edge length -> radius
 
     raise ValueError(f"Unknown complex_type: {complex_type!r}")
