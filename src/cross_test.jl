@@ -18,10 +18,10 @@ end
 # Correct Betti numbers of his shapes (names as in his sampler.py)
 const EXPECTED_HIS = Dict(
     "line" => [1, 0, 0], "circle" => [1, 1, 0], "disk" => [1, 0, 0], "ball" => [1, 0, 0],
-    "sphere" => [1, 0, 1], "cube" => [1, 0, 0], "potato" => [1, 0, 0], "torus" => [1, 2, 1],
+    "sphere" => [1, 0, 1], "cube" => [1, 0, 0], "solid_ellipsoid" => [1, 0, 0], "torus" => [1, 2, 1],
     "annulus" => [1, 1, 0], "pyramid" => [1, 0, 0], "ellipsoid" => [1, 0, 1],
     "mobius_strip" => [1, 1, 0], "cylinder" => [1, 0, 0], "figure_eight" => [1, 2, 0],
-    "hollow_sphere" => [1, 0, 0])
+    "punctured_sphere" => [1, 0, 0])
 
 # ---------------------------------------------------------------------------
 # furl clouds through my pipeline

@@ -84,11 +84,11 @@ for w in (0.05, 0.2, 0.4, 0.6, 0.8, 0.9, 0.95):
 for c in (1.5, 3.0, 4.0, 5.0, 6.0, 8.0, 12.0):
     ours("ellipsoid surface (length c, width 1)", f"c={c}", [1, 0, 1], "ellipsoid", equatorial_radius=1.0, polar_radius=c)
 for d in (5, 10, 20, 30, 40, 50, 60, 90, 120, 150):
-    ours("sphere with a hole (angle)", f"{d} deg", [1, 0, 0], "hollow_sphere", radius=1.0, alpha=np.radians(d))
+    ours("sphere with a hole (angle)", f"{d} deg", [1, 0, 0], "punctured_sphere", radius=1.0, alpha=np.radians(d))
 for h in (0.1, 1.0, 4.0, 15.0):
     ours("solid cylinder (height h, radius 1)", f"h={h}", [1, 0, 0], "cylinder", radius=1.0, height=h)
 for e in (0.1, 1.5, 3.0, 10.0):
-    ours("potato (stretch e)", f"e={e}", [1, 0, 0], "potato", radius=1.0, elongation=e)
+    ours("potato (stretch e)", f"e={e}", [1, 0, 0], "solid_ellipsoid", radius=1.0, elongation=e)
 for h in (0.3, 1.5, 6.0):
     ours("solid pyramid (height h)", f"h={h}", [1, 0, 0], "pyramid", apex=[0, 0, h],
          base=[[1, 0, 0], [-0.5, 0.87, 0], [-0.5, -0.87, 0]])

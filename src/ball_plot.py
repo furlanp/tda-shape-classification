@@ -19,7 +19,7 @@ SHOW = [                       # shape, 2D or 3D, parameters, ball sizes to show
     ("cube", "3D", {"side_length": 1}, [0, 0.5, 0.75, 0.9]),
     ("pyramid", "3D", {"apex": [0, 0, 1.5], "base": [[1, 0, 0], [-0.5, 0.87, 0], [-0.5, -0.87, 0]]}, [0, 0.25, 0.45, 0.75]),
     ("cylinder", "3D", {"radius": 1, "height": 2.5}, [0, 0.5, 0.7, 0.9]),
-    ("potato", "3D", {"radius": 1, "elongation": 2}, [0, 0.4, 0.6, 0.8]),
+    ("solid_ellipsoid", "3D", {"radius": 1, "elongation": 2}, [0, 0.4, 0.6, 0.8]),
 ]
 
 fig = plt.figure(figsize=(12, 3 * len(SHOW)))
@@ -49,24 +49,24 @@ fig.tight_layout()
 fig.savefig(PICTURES / "ball_removal.png", dpi=100)
 print("saved", PICTURES / "ball_removal.png")
 
-with open(OUT / "ball_features.csv", newline="") as f:
-    wrong = {r["features"]: int(r["test wrong"]) for r in csv.DictReader(f)}
-groups = ["statistics", "Betti curves"]
-fig, ax = plt.subplots(figsize=(8, 3))
-y = np.arange(2)
-for shift, end, color, label in ((-0.19, ", full cloud", "#f47230", "full cloud only"),
-                                 (0.19, ", with ball removal", "#257de0", "with ball removal")):
-    values = [wrong[g + end] for g in groups]
+with open(OUT / "compare_features.csv", newline="") as f:
+    rows = list(csv.DictReader(f))
+wrong = {(r["features"], r["ball removal"]): int(r["shape wrong"]) for r in rows}
+groups = {"stats": "statistics", "curves": "Betti curves", "silh": "silhouettes", "images": "persistence images"}
+fig, ax = plt.subplots(figsize=(8, 4))
+y = np.arange(len(groups))
+for shift, ball, color, label in ((-0.19, "no", "#f47230", "full cloud only"), (0.19, "yes", "#257de0", "with ball removal")):
+    values = [wrong[g, ball] for g in groups]
     ax.barh(y + shift, values, height=0.34, color=color, label=label)
     for yy, v in zip(y + shift, values):
-        ax.text(v + 0.8, yy, str(v), va="center", color="#666666")
-ax.set_yticks(y, groups)
+        ax.text(v + 1, yy, str(v), va="center", color="#666666")
+ax.set_yticks(y, groups.values())
 ax.invert_yaxis()
-ax.set_xlabel("wrong answers out of 750 test clouds (500 points each)")
+ax.set_xlabel(f"wrong answers out of {rows[0]['test clouds']} test clouds (500 points each)")
 ax.set_title("Removing a ball helps features made from persistence diagrams", loc="left", fontsize=11)
 ax.spines[["top", "right", "left"]].set_visible(False)
 ax.tick_params(length=0)
-ax.legend(frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.25))
+ax.legend(frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.18))
 fig.tight_layout()
 fig.savefig(PICTURES / "ball_features.png", dpi=130)
 print("saved", PICTURES / "ball_features.png")

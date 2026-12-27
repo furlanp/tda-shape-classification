@@ -1,0 +1,6 @@
+cloud,points,dimension,Betti Z2,Betti Z3,surface
+cloud1,2500,R^3,"(1, 0, 1)","(1, 0, 1)",sphere
+cloud2,2500,R^4,"(1, 1, 2)","(1, 0, 2)",not recognised
+cloud3,2500,R^3,"(1, 2, 1)","(1, 2, 1)",torus
+cloud4,2500,R^4,"(1, 2, 1)","(1, 2, 1)",torus
+cloud5,2500,R^4,"(1, 2, 1)","(1, 1, 0)",Klein bottle

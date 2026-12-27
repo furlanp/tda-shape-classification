@@ -15,8 +15,8 @@ from sampler import sample_shape
 N = 10000
 PER_SHAPE = 20
 MAX_NOISE = 0.02
-FIRST_SEED = 2000
-OUT = Path(__file__).resolve().parent.parent / "data" / "stress_results"
+FIRST_SEED = 5000
+OUT = Path(__file__).resolve().parent.parent / "stress_results"
 
 
 def run(job):
