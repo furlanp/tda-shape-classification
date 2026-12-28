@@ -10,6 +10,9 @@ import numpy as np
 from scipy.spatial.distance import pdist
 from scipy.special import ndtr
 
+from ball_dictionary import SIZES, betti_numbers_while_growing, nearest_distance
+from betti_alpha import count_bars
+
 
 def finite(dg):
     return dg[np.isfinite(dg[:, 1])]
@@ -305,6 +308,26 @@ class StatsWithRadialCounts(PersistenceStatistics):
         return np.concatenate([stats, counts])
 
 
+class BettiNumbers(FeatureExtractor):
+    """[b0, b1, b2]: only the long bars are counted (rule in betti_alpha.py)."""
+
+    def extract(self, points):
+        return np.array(count_bars(self.diagrams(points), points))
+
+
+class BettiStory(FeatureExtractor):
+    """Betti numbers after removing balls of growing size (ball_dictionary.py), then the distance of the nearest points.
+
+    The first 3 numbers are the Betti numbers of the full cloud. 0, 0, 0 means that almost no points were left.
+    """
+
+    def extract(self, points):
+        bettis = np.zeros((len(SIZES), 3))
+        found = betti_numbers_while_growing(points, lambda rest: count_bars(self.diagrams.compute(rest), rest))
+        bettis[: len(found)] = found
+        return np.append(bettis.ravel(), nearest_distance(points))
+
+
 # name -> builder(args, diagrams)
 FEATURES = {
     "d2": D2Histogram,
@@ -315,4 +338,6 @@ FEATURES = {
     "silh": PersistenceSilhouette,
     "radial": RadialPersistence,
     "stats_counts": StatsWithRadialCounts,
+    "betti": BettiNumbers,
+    "story": BettiStory,
 }

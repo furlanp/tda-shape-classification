@@ -1,4 +1,4 @@
-
+"""ball_dictionary.py: recognise a shape from its "story": the Betti numbers while a ball grows from its centre."""
 import numpy as np
 
 from betti_alpha import betti_alpha
@@ -49,19 +49,31 @@ def remove_ball(points, size):
     return points[distance >= size * np.quantile(distance, 0.999)]
 
 
-def betti_story(points):
-    """Betti numbers for every ball size, and the short story made from them."""
-    bettis = []
+def nearest_distance(points):
+    """How far the nearest points are from the centre (0 = at the centre, 1 = as far as the farthest points)."""
+    distance = np.linalg.norm(points - points.mean(axis=0), axis=1)
+    return np.quantile(distance, 0.01) / np.quantile(distance, 0.999)
+
+
+def betti_numbers_while_growing(points, betti=lambda rest: betti_alpha(rest)[0]):
+    """Betti numbers for every ball size in SIZES. Stops when almost no points are left."""
+    result = []
     for size in SIZES:
         rest = remove_ball(points, size)
         if len(rest) < MIN_POINTS:
             break
-        bettis.append("".join(str(min(b, 9)) for b in betti_alpha(rest)[0]))
-    story = bettis[:1]                                   # the full shape always counts
-    for now, following in zip(bettis, bettis[1:]):
-        if now == following and story[-1] != now:      # lasts at least 2 sizes
+        result.append([min(b, 9) for b in betti(rest)])
+    return result
+
+
+def make_story(bettis):
+    """Keep the first state and every state that lasts at least 2 ball sizes."""
+    states = ["".join(str(int(b)) for b in betti) for betti in bettis]
+    story = states[:1]                                   # the full shape always counts
+    for now, following in zip(states, states[1:]):
+        if now == following and story[-1] != now:
             story.append(now)
-    return story, bettis
+    return story
 
 
 def contains(story, wanted):
@@ -70,18 +82,22 @@ def contains(story, wanted):
     return story[:1] == wanted[:1] and all(state in rest for state in wanted)
 
 
-def recognise(points):
-    """Returns (name of the shape, story, Betti numbers for every ball size)."""
-    story, bettis = betti_story(points)
+def look_up(story, nearest):
+    """Story -> name of the shape, or "unknown"."""
     name = DICTIONARY.get(">".join(story))
     if name is None:
         name = next((name for wanted, name in CONTAINS if contains(story, wanted)), "unknown")
 
     # Two pairs have the same story. They differ in how far the nearest points are from the centre.
-    distance = np.linalg.norm(points - points.mean(axis=0), axis=1)
-    nearest = np.quantile(distance, 0.01) / np.quantile(distance, 0.999)
     if name == "disk or punctured_sphere":
         name = "disk" if nearest < 0.3 else "punctured_sphere"
     if name == "circle or annulus":
         name = "circle" if nearest > 0.85 else "annulus"
-    return name, story, bettis
+    return name
+
+
+def recognise(points):
+    """Returns (name of the shape, story, Betti numbers for every ball size)."""
+    bettis = betti_numbers_while_growing(points)
+    story = make_story(bettis)
+    return look_up(story, nearest_distance(points)), story, ["".join(map(str, b)) for b in bettis]

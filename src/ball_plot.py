@@ -49,20 +49,21 @@ fig.tight_layout()
 fig.savefig(PICTURES / "ball_removal.png", dpi=100)
 print("saved", PICTURES / "ball_removal.png")
 
-with open(OUT / "compare_features.csv", newline="") as f:
-    rows = list(csv.DictReader(f))
-wrong = {(r["features"], r["ball removal"]): int(r["shape wrong"]) for r in rows}
+with open(OUT / "compare_sizes.csv", newline="") as f:             # made by compare_sizes.py
+    rows = [r for r in csv.DictReader(f) if r["task"] == "shape" and r["classifier"] == "rf"]
+points = min(int(r["points"]) for r in rows)
+wrong = {r["features"]: int(r["wrong"]) for r in rows if int(r["points"]) == points}
 groups = {"stats": "statistics", "curves": "Betti curves", "silh": "silhouettes", "images": "persistence images"}
 fig, ax = plt.subplots(figsize=(8, 4))
 y = np.arange(len(groups))
-for shift, ball, color, label in ((-0.19, "no", "#f47230", "full cloud only"), (0.19, "yes", "#257de0", "with ball removal")):
-    values = [wrong[g, ball] for g in groups]
+for shift, end, color, label in ((-0.19, "", "#f47230", "full cloud only"), (0.19, " + ball", "#257de0", "with ball removal")):
+    values = [wrong[g + end] for g in groups]
     ax.barh(y + shift, values, height=0.34, color=color, label=label)
     for yy, v in zip(y + shift, values):
         ax.text(v + 1, yy, str(v), va="center", color="#666666")
 ax.set_yticks(y, groups.values())
 ax.invert_yaxis()
-ax.set_xlabel(f"wrong answers out of {rows[0]['test clouds']} test clouds (500 points each)")
+ax.set_xlabel(f"wrong answers out of {rows[0]['test clouds']} test clouds ({points} points each)")
 ax.set_title("Removing a ball helps features made from persistence diagrams", loc="left", fontsize=11)
 ax.spines[["top", "right", "left"]].set_visible(False)
 ax.tick_params(length=0)

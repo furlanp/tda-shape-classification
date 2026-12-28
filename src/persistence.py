@@ -79,6 +79,10 @@ class DiagramCache:
             self._store(key, dgms)
         return dgms
 
+    def compute(self, points):
+        """Diagrams without storing them. For methods that need many diagrams per cloud but keep only a few numbers."""
+        return compute_diagrams(points, self.complex_type, self.max_edge_length)
+
     def _key(self, points):
         """Calculate a unique key for the point cloud."""
         h = hashlib.sha256()
