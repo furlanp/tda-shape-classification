@@ -2,7 +2,7 @@ import ast
 from argparse import ArgumentParser, ArgumentTypeError
 from pathlib import Path
 
-from classifiers import CLASSIFIERS
+from classifiers import CLASSIFIERS, NO_TRAINING, RULES
 from features import FEATURES
 from helpers import extract_features, fit_predict, load_dataset, plot_misclassified, print_report, task_classes, task_labels
 from persistence import COMPLEX_TYPES, DiagramCache
@@ -30,7 +30,7 @@ def parse_args():
     feat.add_argument("--feat_args", nargs="*", type=key_value, default=[], metavar="KEY=VALUE")
 
     clf = parser.add_argument_group("classifier")
-    clf.add_argument("--classifier", default="rf", choices=CLASSIFIERS)
+    clf.add_argument("--classifier", default="rf", choices=[*CLASSIFIERS, *RULES])
     clf.add_argument("--clf_args", nargs="*", type=key_value, default=[], metavar="KEY=VALUE")
 
     ph = parser.add_argument_group("persistence")
@@ -41,12 +41,16 @@ def parse_args():
 
     args = parser.parse_args()
 
+    if args.classifier in NO_TRAINING and (args.method, args.task) != NO_TRAINING[args.classifier]:
+        method, task = NO_TRAINING[args.classifier]
+        parser.error(f"--classifier {args.classifier} works only with --method {method} --task {task}")
+
     args.feat_args = dict(args.feat_args)
     args.clf_args = dict(args.clf_args)
 
     args.data_dir = Path(args.data_dir)
     args.out_dir = Path(args.out_dir)
-    args.out_dir = Path(args.cache_dir)
+    args.cache_dir = Path(args.cache_dir)
 
     return args
 
@@ -55,6 +59,8 @@ def main():
     args = parse_args()
 
     train, test = [load_dataset(args.data_dir / f"{s}.npz") for s in ("train", "test")]
+    if args.classifier in NO_TRAINING:
+        train = train._replace(X=train.X[:0], y=train.y[:0], y_homology=train.y_homology[:0])
 
     diagrams = DiagramCache(None if args.no_cache else args.cache_dir, args.complex_type, args.max_edge_length)
     feat_train, feat_test = extract_features(args.method, train.X, test.X, diagrams, args.feat_args)

@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
-from classifiers import CLASSIFIERS
+from classifiers import CLASSIFIERS, RULES
 from features import FEATURES
 
 
@@ -34,13 +34,17 @@ def task_classes(data, task):
     return data.classes if task == "shape" else data.homology_classes
 
 
+def class_name(classes, label):
+    return "unknown" if label < 0 else classes[label]
+
+
 def extract_features(method, train_X, other_X, diagrams, feat_args):
     extractor = FEATURES[method](diagrams, **feat_args).fit(train_X)
     return extractor.transform(train_X), extractor.transform(other_X)
 
 
 def fit_predict(clf, train_X, train_y, other_X, clf_args):
-    model = CLASSIFIERS[clf]().set_params(**clf_args)
+    model = {**CLASSIFIERS, **RULES}[clf]().set_params(**clf_args)
     model.fit(train_X, train_y)
     return model.predict(other_X)
 
@@ -54,7 +58,7 @@ def print_report(out_file, y, pred, classes, split):
 
     with out_file.open("w", encoding="utf-8") as f:
         print(f"{split.capitalize()} accuracy: {accuracy_score(y, pred):.3f}\n", file=f)
-        print(classification_report(y, pred, labels=labels, target_names=target_names, digits=3), file=f)
+        print(classification_report(y, pred, labels=labels, target_names=target_names, digits=3, zero_division=0), file=f)
         print("Confusion matrix (rows = true, columns = predicted):", file=f)
         for name, row in zip(target_names, confusion_matrix(y, pred, labels=labels)):
             print(f"{name:>16} " + " ".join(f"{v:3d}" for v in row), file=f)
@@ -79,7 +83,7 @@ def plot_misclassified(out_dir, out_file, dataset, pred, task, rows=3, cols=3):
     with out_file.open("a", encoding="utf-8") as f:
         print(f"\n{len(wrong)} of {len(y)} examples misclassified", file=f)
         for i in wrong:
-            print(i, classes[y[i]], "->", classes[pred[i]], "   params: ", params[i], file=f)
+            print(i, classes[y[i]], "->", class_name(classes, pred[i]), "   params: ", params[i], file=f)
 
     per_page = rows * cols
 
@@ -95,7 +99,7 @@ def plot_misclassified(out_dir, out_file, dataset, pred, task, rows=3, cols=3):
             ax.set(xlim=(-lim, lim), ylim=(-lim, lim), zlim=(-lim, lim))
             ax.set_box_aspect((1, 1, 1))
             ax.tick_params(labelsize=6)
-            ax.set_title(f"#{i}  true: {classes[y[i]]}\npred: {classes[pred[i]]}  (noise {noise[i]:.3f})", fontsize=9)
+            ax.set_title(f"#{i}  true: {classes[y[i]]}\npred: {class_name(classes, pred[i])}  (noise {noise[i]:.3f})", fontsize=9)
 
         fig.tight_layout()
         fig.savefig(out_dir / f"page_{page:02d}.png", dpi=150)
