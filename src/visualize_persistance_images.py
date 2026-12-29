@@ -29,21 +29,25 @@ def plot_pipeline(pi, points, dim=1, fine=300):
     image = pi.images(points)[dim]
     extent = [b_edges[0], b_edges[-1], p_edges[0], p_edges[-1]]
 
-    fig, ax = plt.subplots(1, 4, figsize=(14, 3.4), constrained_layout=True)
+    latex_width = 443.57848 / 72.27
 
-    ax[0].scatter(dg[:, 0], dg[:, 1], s=14)
+    plt.rcParams.update({"axes.titlesize": 9, "axes.labelsize": 8})
+
+    fig, ax = plt.subplots(1, 4, figsize=(latex_width, latex_width * 0.27), constrained_layout=True)
+
+    ax[0].scatter(dg[:, 0], dg[:, 1], s=5)
     lo, hi = (dg.min(), dg.max()) if len(dg) else (0, 1)
     ax[0].plot([lo, hi], [lo, hi], "k--", lw=0.8)
-    ax[0].set(title=f"$H_{dim}(X)$ diagram", xlabel="birth", ylabel="death")
+    ax[0].set(title=f"$D_{dim}(X)$", xlabel="birth", ylabel="death")
 
-    ax[1].scatter(b, p, s=14)
-    ax[1].set(title="Birth-persistence", xlabel="birth", ylabel="persistence")
+    ax[1].scatter(b, p, s=5)
+    ax[1].set(title="Birth-lifetime", xlabel="birth", ylabel="lifetime")
 
     ax[2].imshow(surface, origin="lower", extent=extent, aspect="auto")
-    ax[2].set(title="Persistence surface", xlabel="birth", ylabel="persistence")
+    ax[2].set(title="Persistence surface", xlabel="birth", ylabel="lifetime")
 
     ax[3].imshow(image, origin="lower", extent=extent, aspect="auto", interpolation="nearest")
-    ax[3].set(title="Persistence image", xlabel="birth", ylabel="persistence")
+    ax[3].set(title="Persistence image", xlabel="birth", ylabel="lifetime")
 
     for a in ax:
         a.set_box_aspect(1)
@@ -60,4 +64,4 @@ if __name__ == "__main__":
     pi = PersistenceImages(diagrams).fit([torus])
 
     fig = plot_pipeline(pi, torus, dim=1)
-    fig.savefig("shape_plots/persistence_images_pipeline.pdf", bbox_inches="tight")
+    fig.savefig("shape_plots/persistence_images.pdf")
