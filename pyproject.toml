@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "gudhi>=3.13.0",
+    "h5>=0.14.1",
     "h5py>=3.16.0",
     "manifold3d>=4.0.0",
     "matplotlib>=3.11.2",

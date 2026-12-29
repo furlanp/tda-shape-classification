@@ -8,5 +8,6 @@ datasets
 missclassified
 diagrams
 comparison
+q5_analysis
 
 **/__pycache__

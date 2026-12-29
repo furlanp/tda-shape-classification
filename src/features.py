@@ -25,6 +25,12 @@ def radial_distances(points):
     return r / r_max if r_max > 0 else r
 
 
+def remove_ball(points, radius):
+    if radius <= 0:
+        return points
+    return points[radial_distances(points) >= radius]
+
+
 class FeatureExtractor(ABC):
     def __init__(self, diagrams):
         self.diagrams = diagrams  # callable: point cloud -> [H0, H1, H2]
@@ -131,26 +137,26 @@ class BettiCurves(FeatureExtractor):
         self.times = None
 
     def fit(self, clouds):
-        max_death = max(
-            (dg[np.isfinite(dg[:, 1]), 1].max() for x in clouds for dg in self.diagrams(x) if np.any(np.isfinite(dg[:, 1]))),
-            default=1.0,
-        )
-        self.times = np.linspace(0, max_death, self.n_times)
+        all_dgms = [self.diagrams(x) for x in clouds]
+        self.times = []
+        for d in range(len(all_dgms[0])):
+            deaths = np.concatenate([finite(dgms[d])[:, 1] for dgms in all_dgms])
+            self.times.append(np.linspace(0, deaths.max() if len(deaths) else 1.0, self.n_times))
         return self
 
     def extract(self, points):
         if self.times is None:
-            raise RuntimeError("Call fit() before extract().")
+            raise RuntimeError("Call fit() on the training clouds before extract().")
 
         curves = []
 
-        for dg in self.diagrams(points):
+        for i, dg in enumerate(self.diagrams(points)):
             if len(dg) == 0:
-                curves.extend(np.zeros(len(self.times)))
+                curves.extend(np.zeros(self.n_times))
                 continue
 
             # broadcasting allows fast comparison
-            alive = (dg[:, 0, None] <= self.times) & (self.times < dg[:, 1, None])
+            alive = (dg[:, 0, None] <= self.times[i]) & (self.times[i] < dg[:, 1, None])
             curves.extend(alive.sum(axis=0))
 
         return np.asarray(curves)
@@ -167,13 +173,12 @@ class PersistenceImages(FeatureExtractor):
         self.diagrams = diagrams
         self.resolution = resolution
         self.sigma = sigma
+        self.grids = None
 
     @staticmethod
-    def birth_persistence(dg, spread_small=True):
+    def birth_persistence(dg):
         """(birth, death) -> (birth, death - birth), infinite points dropped."""
         dg = dg[np.isfinite(dg[:, 1])]
-        if spread_small:
-            return np.column_stack([dg[:, 0], np.sqrt(dg[:, 1] - dg[:, 0])])
         return np.column_stack([dg[:, 0], dg[:, 1] - dg[:, 0]])
 
     @staticmethod
@@ -205,10 +210,6 @@ class PersistenceImages(FeatureExtractor):
 
             self.grids.append((b_edges, p_edges, sigma, p_max))
 
-        # scale each homology group by one constant learned from the training set
-        all_imgs = [self.images(x) for x in clouds]
-        self.scales = [max(imgs[d].max() for imgs in all_imgs) or 1.0 for d in range(3)]
-
         return self
 
     def images(self, points):
@@ -228,7 +229,10 @@ class PersistenceImages(FeatureExtractor):
         return images
 
     def extract(self, points):
-        return np.concatenate([img.ravel() / s for img, s in zip(self.images(points), self.scales)])
+        if self.grids is None:
+            raise RuntimeError("Call fit() on the training clouds before extract().")
+
+        return np.concatenate([img.ravel() for img in self.images(points)])
 
 
 class PersistenceSilhouette(FeatureExtractor):
@@ -244,14 +248,14 @@ class PersistenceSilhouette(FeatureExtractor):
     def fit(self, clouds):
         all_dgms = [self.diagrams(x) for x in clouds]
         self.times = []
-        for d in range(3):
+        for d in range(len(all_dgms[0])):
             deaths = np.concatenate([finite(dgms[d])[:, 1] for dgms in all_dgms])
             self.times.append(np.linspace(0, deaths.max() if len(deaths) else 1.0, self.n_times))
         return self
 
     def extract(self, points):
         if self.times is None:
-            raise RuntimeError("Call fit() before extract().")
+            raise RuntimeError("Call fit() on the training clouds before extract().")
 
         features = []
 
@@ -279,19 +283,13 @@ class RadialPersistence(FeatureExtractor):
         self.radii = np.linspace(0, max_radius, n_radii)
         self.inner = [FEATURES[inner](safe_diagrams, **inner_args) for _ in self.radii]  # one per radius
 
-    @staticmethod
-    def remove_ball(points, radius):
-        if radius <= 0:
-            return points
-        return points[radial_distances(points) >= radius]
-
     def fit(self, clouds):
         for radius, extractor in zip(self.radii, self.inner):
-            extractor.fit([self.remove_ball(x, radius) for x in clouds])
+            extractor.fit([remove_ball(x, radius) for x in clouds])
         return self
 
     def extract(self, points):
-        return np.concatenate([ex.extract(self.remove_ball(points, r)) for r, ex in zip(self.radii, self.inner)])
+        return np.concatenate([ex.extract(remove_ball(points, r)) for r, ex in zip(self.radii, self.inner)])
 
 
 class StatsWithRadialCounts(PersistenceStatistics):

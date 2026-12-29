@@ -12,18 +12,19 @@ from scipy.sparse import coo_matrix
 from scipy.spatial.distance import pdist, squareform
 
 # Bump this whenever compute_diagrams changes, so old cache entries are ignored.
-DIAGRAM_VERSION = 1
+DIAGRAM_VERSION = 2
 
 COMPLEX_TYPES = ["alpha", "rips"]
 
 
-def compute_diagrams(points, complex_type="alpha", max_edge_length=None):
-    """H0, H1, H2 diagrams on a radius scale, for alpha or Rips."""
+def compute_diagrams(points, complex_type="alpha", field=2, max_edge_length=None):
+    """Diagrams on a radius scale, for alpha or Rips."""
+
     if complex_type == "alpha":
         st = gudhi.AlphaComplex(points=points).create_simplex_tree()
-        st.compute_persistence()
+        st.compute_persistence(homology_coeff_field=field)
         # Alpha filtration values are squared radii
-        return [np.sqrt(np.maximum(st.persistence_intervals_in_dimension(d), 0)) for d in range(3)]
+        return [np.sqrt(np.maximum(0, st.persistence_intervals_in_dimension(d).reshape(-1, 2))) for d in range(3)]
 
     if complex_type == "rips":
         thresh = max_edge_length
@@ -42,7 +43,7 @@ def compute_diagrams(points, complex_type="alpha", max_edge_length=None):
         i, j, v = map(np.array, zip(*edges))
         graph = coo_matrix((v, (i, j)), shape=(len(points), len(points))).tocsr()
 
-        dgms = ripser(graph, distance_matrix=True, maxdim=2, coeff=11)["dgms"]  # coeff=11 to match with GUDHI
+        dgms = ripser(graph, distance_matrix=True, maxdim=2, coeff=field)["dgms"]
         return [dg / 2 for dg in dgms]  # edge length -> radius
 
     raise ValueError(f"Unknown complex_type: {complex_type!r}")
@@ -56,12 +57,13 @@ class DiagramCache:
     Use cache_dir=None to disable the disk cache.
     """
 
-    def __init__(self, cache_dir=None, complex_type="alpha", max_edge_length=None):
+    def __init__(self, cache_dir=None, complex_type="alpha", max_edge_length=None, field=2):
         if complex_type not in COMPLEX_TYPES:
             raise ValueError(f"Unknown complex_type: {complex_type!r}")
 
         self.complex_type = complex_type
         self.max_edge_length = max_edge_length
+        self.field = field
 
         if max_edge_length is not None and max_edge_length <= 0:
             raise ValueError("max_edge_length must be positive.")
@@ -75,18 +77,18 @@ class DiagramCache:
         key = self._key(points)
         dgms = self._lookup(key)
         if dgms is None:
-            dgms = compute_diagrams(points, self.complex_type, self.max_edge_length)
+            dgms = compute_diagrams(points, self.complex_type, self.field, self.max_edge_length)
             self._store(key, dgms)
         return dgms
 
     def compute(self, points):
         """Diagrams without storing them. For methods that need many diagrams per cloud but keep only a few numbers."""
-        return compute_diagrams(points, self.complex_type, self.max_edge_length)
+        return compute_diagrams(points, self.complex_type, self.field, self.max_edge_length)
 
     def _key(self, points):
         """Calculate a unique key for the point cloud."""
         h = hashlib.sha256()
-        h.update(f"{DIAGRAM_VERSION}|{self.complex_type}|{self.max_edge_length}|{points.dtype}|{points.shape}".encode())
+        h.update(f"{DIAGRAM_VERSION}|{self.complex_type}|{self.field}|{self.max_edge_length}|{points.dtype}|{points.shape}".encode())
         h.update(np.ascontiguousarray(points).tobytes())
         return h.hexdigest()
 
@@ -127,7 +129,7 @@ class DiagramCache:
             if self._lookup(key) is None:
                 todo[key] = points
 
-        func = partial(compute_diagrams, complex_type=self.complex_type, max_edge_length=self.max_edge_length)
+        func = partial(compute_diagrams, complex_type=self.complex_type, field=self.field, max_edge_length=self.max_edge_length)
         mapper = map if pool is None else pool.map
         for key, dgms in zip(todo, mapper(func, todo.values())):
             self._store(key, dgms)
