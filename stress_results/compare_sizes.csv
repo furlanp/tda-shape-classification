@@ -23,14 +23,6 @@ points,task,features,classifier,right %,wrong,unknown,test clouds,training cloud
 500,homology,stats,svm,98.7,7,0,520,1300,0.017,"[1 0 0]->[1 0 1] 3, [1 2 0]->[1 1 0] 3, [1 1 0]->[1 2 0] 1"
 500,shape,stats,knn,83.7,85,0,520,1300,0.017,"cylinder_surface->cube_surface 9, solid_ellipsoid->cylinder 7, square_torus->elliptical_torus 7, cylinder->cube 6, elliptical_torus->square_torus 6"
 500,homology,stats,knn,97.1,15,0,520,1300,0.017,"[1 2 0]->[1 1 0] 5, [1 0 0]->[1 0 1] 4, [1 1 0]->[1 2 0] 3, [1 1 0]->[1 0 0] 2, [1 2 1]->[1 2 0] 1"
-500,shape,curves,rf,87.9,63,0,520,1300,0.017,"cylinder->cube 7, cylinder->solid_ellipsoid 6, elliptical_torus->torus 6, cylinder_surface->ellipsoid 5, solid_ellipsoid->pyramid 5"
-500,homology,curves,rf,99.4,3,0,520,1300,0.017,"[1 2 0]->[1 1 0] 2, [1 1 0]->[1 0 0] 1"
-500,shape,curves,extra,88.8,58,0,520,1300,0.017,"cylinder->cube 7, cylinder_surface->ellipsoid 6, solid_ellipsoid->cylinder 6, cylinder_surface->cube_surface 5, cylinder->solid_ellipsoid 5"
-500,homology,curves,extra,99.4,3,0,520,1300,0.017,"[1 1 0]->[1 0 0] 1, [1 2 0]->[1 1 0] 1, [1 2 0]->[1 2 1] 1"
-500,shape,curves,svm,84.4,81,0,520,1300,0.017,"cylinder->cube 8, cylinder->solid_ellipsoid 7, elliptical_torus->square_torus 7, cylinder_surface->ellipsoid 6, solid_ellipsoid->cylinder 5"
-500,homology,curves,svm,97.7,12,0,520,1300,0.017,"[1 2 0]->[1 1 0] 5, [1 1 0]->[1 0 0] 2, [1 2 0]->[1 2 1] 2, [1 2 0]->[1 0 0] 1, [1 2 1]->[1 0 0] 1"
-500,shape,curves,knn,77.1,119,0,520,1300,0.017,"cylinder_surface->ellipsoid 11, elliptical_torus->square_torus 8, square_torus->elliptical_torus 7, cylinder_surface->cube_surface 6, punctured_torus->mobius_strip 6"
-500,homology,curves,knn,94.6,28,0,520,1300,0.017,"[1 2 0]->[1 1 0] 9, [1 1 0]->[1 0 0] 5, [1 2 1]->[1 1 0] 5, [1 2 0]->[1 2 1] 4, [1 0 0]->[1 0 1] 3"
 500,shape,silh,rf,87.5,65,0,520,1300,0.017,"cylinder->cube 7, cylinder_surface->ellipsoid 5, cylinder->solid_ellipsoid 4, cube->ball 4, torus->elliptical_torus 4"
 500,homology,silh,rf,98.7,7,0,520,1300,0.017,"[1 2 0]->[1 1 0] 4, [1 1 0]->[1 2 0] 1, [1 2 0]->[1 2 1] 1, [1 2 1]->[1 2 0] 1"
 500,shape,silh,extra,87.9,63,0,520,1300,0.017,"cylinder->cube 7, cylinder_surface->ellipsoid 6, cylinder->solid_ellipsoid 5, cube->ball 3, elliptical_torus->punctured_torus 3"
@@ -39,14 +31,6 @@ points,task,features,classifier,right %,wrong,unknown,test clouds,training cloud
 500,homology,silh,svm,96.3,19,0,520,1300,0.017,"[1 2 0]->[1 1 0] 8, [1 1 0]->[1 0 0] 5, [1 2 1]->[1 2 0] 3, [1 2 1]->[1 1 0] 2, [1 1 0]->[1 2 0] 1"
 500,shape,silh,knn,78.7,111,0,520,1300,0.017,"ball->cube 10, pyramid->solid_ellipsoid 10, elliptical_torus->square_torus 7, cube->ball 7, cylinder_surface->cube_surface 7"
 500,homology,silh,knn,96.2,20,0,520,1300,0.017,"[1 1 0]->[1 0 0] 5, [1 2 1]->[1 2 0] 5, [1 2 0]->[1 1 0] 4, [1 1 0]->[1 2 0] 2, [1 2 1]->[1 0 1] 2"
-500,shape,images,rf,94.6,28,0,520,1300,0.017,"cylinder->cube 6, solid_ellipsoid->cylinder 5, cylinder->pyramid 4, cylinder_surface->cube_surface 3, cylinder->solid_ellipsoid 3"
-500,homology,images,rf,99.8,1,0,520,1300,0.017,[1 2 1]->[1 2 0] 1
-500,shape,images,extra,94.8,27,0,520,1300,0.017,"cylinder->cube 7, cylinder->pyramid 4, cylinder->solid_ellipsoid 3, solid_ellipsoid->cylinder 3, solid_ellipsoid->pyramid 3"
-500,homology,images,extra,100.0,0,0,520,1300,0.017,
-500,shape,images,svm,89.8,53,0,520,1300,0.017,"cylinder->solid_ellipsoid 9, cylinder->cube 9, torus->elliptical_torus 4, solid_ellipsoid->cube 3, solid_ellipsoid->cylinder 3"
-500,homology,images,svm,98.8,6,0,520,1300,0.017,"[1 0 1]->[1 0 0] 2, [1 2 1]->[1 0 0] 2, [1 1 0]->[1 0 0] 1, [1 2 0]->[1 1 0] 1"
-500,shape,images,knn,84.4,81,0,520,1300,0.017,"cylinder->cube 8, cylinder_surface->ellipsoid 8, cylinder_surface->cube_surface 7, cylinder->solid_ellipsoid 6, elliptical_torus->square_torus 6"
-500,homology,images,knn,98.1,10,0,520,1300,0.017,"[1 2 1]->[1 0 1] 5, [1 1 0]->[1 0 0] 2, [1 2 0]->[1 2 1] 2, [1 2 1]->[1 2 0] 1"
 500,shape,stats + ball,rf,97.9,11,0,520,1300,0.079,"elliptical_torus->torus 2, torus->punctured_torus 2, torus->elliptical_torus 2, solid_ellipsoid->cylinder 2, punctured_sphere->cylinder_surface 1"
 500,homology,stats + ball,rf,99.2,4,0,520,1300,0.079,"[1 0 0]->[1 0 1] 2, [1 2 0]->[1 0 0] 1, [1 2 0]->[1 1 0] 1"
 500,shape,stats + ball,extra,99.0,5,0,520,1300,0.079,"torus->elliptical_torus 2, disk_two_holes->disk 1, elliptical_torus->torus 1, solid_ellipsoid->cylinder 1"
@@ -55,14 +39,6 @@ points,task,features,classifier,right %,wrong,unknown,test clouds,training cloud
 500,homology,stats + ball,svm,99.6,2,0,520,1300,0.079,[1 2 0]->[1 1 0] 2
 500,shape,stats + ball,knn,96.5,18,0,520,1300,0.079,"elliptical_torus->torus 4, mobius_strip->annulus 3, punctured_torus->mobius_strip 2, punctured_torus->torus 2, torus->elliptical_torus 2"
 500,homology,stats + ball,knn,98.7,7,0,520,1300,0.079,"[1 2 0]->[1 1 0] 2, [1 0 0]->[1 0 1] 1, [1 1 0]->[1 2 0] 1, [1 2 0]->[1 0 0] 1, [1 2 0]->[1 2 1] 1"
-500,shape,curves + ball,rf,97.7,12,0,520,1300,0.079,"torus->elliptical_torus 4, elliptical_torus->torus 3, solid_ellipsoid->cylinder 2, punctured_torus->mobius_strip 2, pyramid_surface->ellipsoid 1"
-500,homology,curves + ball,rf,99.8,1,0,520,1300,0.079,[1 2 0]->[1 1 0] 1
-500,shape,curves + ball,extra,98.5,8,0,520,1300,0.079,"torus->elliptical_torus 3, punctured_torus->mobius_strip 2, solid_ellipsoid->cylinder 2, elliptical_torus->torus 1"
-500,homology,curves + ball,extra,99.6,2,0,520,1300,0.079,[1 2 0]->[1 1 0] 2
-500,shape,curves + ball,svm,97.5,13,0,520,1300,0.079,"torus->punctured_torus 4, disk_two_holes->disk 1, punctured_torus->elliptical_torus 1, open_tube->pyramid 1, pyramid_surface->pyramid 1"
-500,homology,curves + ball,svm,98.1,10,0,520,1300,0.079,"[1 2 0]->[1 1 0] 3, [1 2 1]->[1 0 0] 2, [1 1 0]->[1 0 0] 1, [1 0 1]->[1 0 0] 1, [1 2 0]->[1 0 0] 1"
-500,shape,curves + ball,knn,95.6,23,0,520,1300,0.079,"elliptical_torus->torus 6, punctured_torus->mobius_strip 6, torus->elliptical_torus 4, solid_ellipsoid->cylinder 2, punctured_torus->elliptical_torus 1"
-500,homology,curves + ball,knn,98.1,10,0,520,1300,0.079,"[1 2 0]->[1 1 0] 6, [1 0 0]->[1 2 1] 1, [1 0 1]->[1 2 1] 1, [1 2 0]->[1 0 0] 1, [1 2 0]->[1 2 1] 1"
 500,shape,silh + ball,rf,97.3,14,0,520,1300,0.081,"torus->elliptical_torus 4, punctured_torus->mobius_strip 2, mobius_strip->annulus 2, annulus->disk_two_holes 1, elliptical_torus->torus 1"
 500,homology,silh + ball,rf,98.8,6,0,520,1300,0.081,"[1 2 0]->[1 1 0] 4, [1 1 0]->[1 2 0] 2"
 500,shape,silh + ball,extra,99.0,5,0,520,1300,0.081,"punctured_torus->mobius_strip 2, torus->elliptical_torus 2, annulus->disk_two_holes 1"
@@ -71,14 +47,6 @@ points,task,features,classifier,right %,wrong,unknown,test clouds,training cloud
 500,homology,silh + ball,svm,98.1,10,0,520,1300,0.081,"[1 1 0]->[1 2 0] 4, [1 2 0]->[1 0 0] 2, [1 2 0]->[1 1 0] 2, [1 1 0]->[1 0 0] 1, [1 2 1]->[1 0 0] 1"
 500,shape,silh + ball,knn,92.1,41,0,520,1300,0.081,"annulus->disk_two_holes 5, elliptical_torus->torus 4, torus->elliptical_torus 4, torus->punctured_torus 4, pyramid->solid_ellipsoid 3"
 500,homology,silh + ball,knn,96.3,19,0,520,1300,0.081,"[1 1 0]->[1 2 0] 5, [1 2 1]->[1 2 0] 4, [1 2 0]->[1 1 0] 3, [1 0 0]->[1 2 0] 2, [1 0 1]->[1 2 1] 1"
-500,shape,images + ball,rf,99.2,4,0,520,1300,0.082,"solid_ellipsoid->cylinder 3, torus->punctured_torus 1"
-500,homology,images + ball,rf,100.0,0,0,520,1300,0.082,
-500,shape,images + ball,extra,99.2,4,0,520,1300,0.082,"punctured_torus->mobius_strip 2, solid_ellipsoid->cylinder 2"
-500,homology,images + ball,extra,100.0,0,0,520,1300,0.082,
-500,shape,images + ball,svm,94.6,28,0,520,1300,0.082,"cylinder->pyramid 4, sphere->pyramid 4, sphere_two_loops->pyramid 3, cube->pyramid 3, solid_ellipsoid->cylinder 2"
-500,homology,images + ball,svm,97.3,14,0,520,1300,0.082,"[1 0 1]->[1 0 0] 5, [1 2 1]->[1 0 0] 5, [1 2 0]->[1 0 0] 3, [1 1 0]->[1 0 0] 1"
-500,shape,images + ball,knn,94.2,30,0,520,1300,0.082,"cylinder->cube 5, pyramid->line 5, solid_ellipsoid->cube 3, elliptical_torus->torus 3, torus->elliptical_torus 3"
-500,homology,images + ball,knn,98.3,9,0,520,1300,0.082,"[1 0 0]->[1 0 1] 2, [1 0 0]->[1 1 0] 2, [1 2 0]->[1 0 0] 2, [1 2 0]->[1 1 0] 2, [1 2 0]->[1 2 1] 1"
 500,shape,betti,rf,18.1,426,0,520,1300,0.016,"ball->cylinder 20, circle->annulus 20, cube->cylinder 20, cylinder_surface->cube_surface 20, disk->cylinder 20"
 500,homology,betti,rf,81.9,94,0,520,1300,0.016,"[1 2 1]->[1 1 0] 40, [1 2 1]->[1 0 0] 18, [1 2 0]->[1 1 0] 17, [1 1 0]->[1 0 0] 8, [1 2 1]->[1 0 1] 6"
 500,shape,betti,extra,18.1,426,0,520,1300,0.016,"annulus->circle 20, ball->line 20, cube->line 20, cube_surface->sphere 20, cylinder->line 20"
@@ -121,14 +89,6 @@ points,task,features,classifier,right %,wrong,unknown,test clouds,training cloud
 1000,homology,stats,svm,97.5,13,0,520,1300,0.036,"[1 0 0]->[1 0 1] 5, [1 1 0]->[1 2 0] 3, [1 2 0]->[1 1 0] 3, [1 1 0]->[1 0 0] 2"
 1000,shape,stats,knn,84.8,79,0,520,1300,0.036,"cylinder_surface->cube_surface 13, circle->square_outline 5, cylinder->cube 5, elliptical_torus->square_torus 5, elliptical_torus->torus 5"
 1000,homology,stats,knn,96.9,16,0,520,1300,0.036,"[1 0 0]->[1 0 1] 6, [1 1 0]->[1 2 0] 4, [1 2 0]->[1 1 0] 3, [1 2 1]->[1 0 1] 2, [1 2 0]->[1 0 0] 1"
-1000,shape,curves,rf,91.9,42,0,520,1300,0.036,"cylinder->cube 8, cylinder->solid_ellipsoid 4, solid_ellipsoid->pyramid 4, elliptical_torus->torus 4, cylinder->pyramid 3"
-1000,homology,curves,rf,99.6,2,0,520,1300,0.036,[1 2 1]->[1 1 0] 2
-1000,shape,curves,extra,92.7,38,0,520,1300,0.036,"cylinder->cube 9, elliptical_torus->square_torus 4, solid_ellipsoid->pyramid 4, cylinder_surface->cube_surface 3, cylinder_surface->ellipsoid 3"
-1000,homology,curves,extra,100.0,0,0,520,1300,0.036,
-1000,shape,curves,svm,88.5,60,0,520,1300,0.036,"cylinder->cube 9, cylinder->solid_ellipsoid 5, cylinder_surface->cube_surface 4, cylinder_surface->ellipsoid 4, elliptical_torus->torus 4"
-1000,homology,curves,svm,98.1,10,0,520,1300,0.036,"[1 2 0]->[1 2 1] 4, [1 1 0]->[1 0 0] 2, [1 2 1]->[1 0 0] 2, [1 2 1]->[1 1 0] 2"
-1000,shape,curves,knn,81.2,98,0,520,1300,0.036,"cylinder->cube 8, cylinder_surface->ellipsoid 8, punctured_torus->torus 6, cylinder_surface->cube_surface 5, elliptical_torus->square_torus 4"
-1000,homology,curves,knn,95.2,25,0,520,1300,0.036,"[1 2 0]->[1 2 1] 6, [1 2 0]->[1 1 0] 5, [1 2 1]->[1 1 0] 5, [1 0 0]->[1 0 1] 4, [1 2 1]->[1 2 0] 4"
 1000,shape,silh,rf,88.7,59,0,520,1300,0.036,"cylinder->cube 6, elliptical_torus->square_torus 5, solid_ellipsoid->pyramid 5, cube_surface->cylinder_surface 3, cylinder_surface->cube_surface 3"
 1000,homology,silh,rf,98.3,9,0,520,1300,0.036,"[1 1 0]->[1 2 0] 5, [1 2 0]->[1 1 0] 2, [1 2 1]->[1 1 0] 1, [1 2 1]->[1 2 0] 1"
 1000,shape,silh,extra,91.9,42,0,520,1300,0.036,"cylinder->cube 7, cube->cylinder 4, solid_ellipsoid->cylinder 4, solid_ellipsoid->pyramid 4, cylinder->solid_ellipsoid 2"
@@ -137,14 +97,6 @@ points,task,features,classifier,right %,wrong,unknown,test clouds,training cloud
 1000,homology,silh,svm,97.7,12,0,520,1300,0.036,"[1 2 0]->[1 1 0] 5, [1 1 0]->[1 0 0] 4, [1 1 0]->[1 2 0] 2, [1 2 1]->[1 1 0] 1"
 1000,shape,silh,knn,80.6,101,0,520,1300,0.036,"cube->ball 9, cylinder->cube 8, elliptical_torus->square_torus 8, cylinder_surface->ellipsoid 7, ellipsoid->cylinder_surface 6"
 1000,homology,silh,knn,96.9,16,0,520,1300,0.036,"[1 1 0]->[1 0 0] 5, [1 1 0]->[1 2 0] 4, [1 2 0]->[1 1 0] 3, [1 2 1]->[1 2 0] 2, [1 0 0]->[1 1 0] 1"
-1000,shape,images,rf,94.4,29,0,520,1300,0.037,"cylinder->solid_ellipsoid 6, cylinder->cube 5, solid_ellipsoid->cylinder 5, cylinder->ball 4, cube->cylinder 4"
-1000,homology,images,rf,99.8,1,0,520,1300,0.037,[1 2 1]->[1 1 0] 1
-1000,shape,images,extra,94.8,27,0,520,1300,0.037,"cylinder->solid_ellipsoid 6, cylinder->cube 5, solid_ellipsoid->cylinder 5, cylinder->ball 2, cube->cylinder 2"
-1000,homology,images,extra,100.0,0,0,520,1300,0.037,
-1000,shape,images,svm,90.4,50,0,520,1300,0.037,"cylinder->cube 8, cylinder->solid_ellipsoid 7, cylinder_surface->ellipsoid 5, cube->cylinder 5, solid_ellipsoid->cylinder 4"
-1000,homology,images,svm,99.0,5,0,520,1300,0.037,"[1 2 1]->[1 0 0] 3, [1 0 1]->[1 0 0] 1, [1 2 0]->[1 2 1] 1"
-1000,shape,images,knn,88.8,58,0,520,1300,0.037,"cylinder->cube 9, cylinder->solid_ellipsoid 6, cylinder_surface->ellipsoid 6, cylinder_surface->cube_surface 5, punctured_sphere->disk 4"
-1000,homology,images,knn,99.0,5,0,520,1300,0.037,"[1 2 1]->[1 1 0] 3, [1 2 1]->[1 0 1] 1, [1 2 1]->[1 2 0] 1"
 1000,shape,stats + ball,rf,98.8,6,0,520,1300,0.165,"solid_ellipsoid->cylinder 2, mobius_strip->annulus 2, elliptical_torus->torus 1, cube->cylinder 1"
 1000,homology,stats + ball,rf,99.0,5,0,520,1300,0.165,[1 0 0]->[1 0 1] 5
 1000,shape,stats + ball,extra,99.0,5,0,520,1300,0.165,"mobius_strip->annulus 2, cube->cylinder 1, disk_two_holes->disk 1, solid_ellipsoid->cylinder 1"
@@ -153,14 +105,6 @@ points,task,features,classifier,right %,wrong,unknown,test clouds,training cloud
 1000,homology,stats + ball,svm,99.2,4,0,520,1300,0.165,"[1 1 0]->[1 0 0] 2, [1 2 0]->[1 0 0] 1, [1 2 1]->[1 0 0] 1"
 1000,shape,stats + ball,knn,96.2,20,0,520,1300,0.165,"elliptical_torus->torus 7, annulus->disk_two_holes 2, mobius_strip->annulus 2, punctured_torus->mobius_strip 2, disk_two_holes->disk 1"
 1000,homology,stats + ball,knn,98.7,7,0,520,1300,0.165,"[1 1 0]->[1 2 0] 2, [1 2 0]->[1 1 0] 2, [1 1 0]->[1 2 1] 1, [1 2 0]->[1 0 0] 1, [1 2 1]->[1 0 1] 1"
-1000,shape,curves + ball,rf,98.3,9,0,520,1300,0.175,"elliptical_torus->torus 4, mobius_strip->annulus 2, solid_ellipsoid->cylinder 2, cube->cylinder 1"
-1000,homology,curves + ball,rf,99.6,2,0,520,1300,0.175,[1 2 1]->[1 1 0] 2
-1000,shape,curves + ball,extra,98.3,9,0,520,1300,0.175,"elliptical_torus->torus 4, mobius_strip->annulus 2, solid_ellipsoid->cylinder 2, cube->cylinder 1"
-1000,homology,curves + ball,extra,100.0,0,0,520,1300,0.175,
-1000,shape,curves + ball,svm,97.9,11,0,520,1300,0.175,"elliptical_torus->torus 4, torus->pyramid 2, mobius_strip->annulus 1, elliptical_torus->punctured_torus 1, open_tube->pyramid 1"
-1000,homology,curves + ball,svm,99.0,5,0,520,1300,0.175,"[1 2 1]->[1 0 0] 3, [1 1 0]->[1 0 0] 1, [1 2 1]->[1 1 0] 1"
-1000,shape,curves + ball,knn,93.5,34,0,520,1300,0.175,"elliptical_torus->torus 9, punctured_torus->mobius_strip 6, elliptical_torus->punctured_torus 3, elliptical_torus->annulus 2, mobius_strip->annulus 2"
-1000,homology,curves + ball,knn,96.7,17,0,520,1300,0.175,"[1 2 0]->[1 1 0] 7, [1 2 1]->[1 1 0] 4, [1 2 1]->[1 2 0] 3, [1 2 0]->[1 0 0] 1, [1 2 1]->[1 0 1] 1"
 1000,shape,silh + ball,rf,98.3,9,0,520,1300,0.168,"solid_ellipsoid->cylinder 3, annulus->disk_two_holes 2, mobius_strip->annulus 2, cube->cylinder 1, mobius_strip->punctured_torus 1"
 1000,homology,silh + ball,rf,98.7,7,0,520,1300,0.168,"[1 1 0]->[1 2 0] 4, [1 2 0]->[1 1 0] 1, [1 2 1]->[1 1 0] 1, [1 2 1]->[1 2 0] 1"
 1000,shape,silh + ball,extra,99.0,5,0,520,1300,0.168,"mobius_strip->annulus 2, annulus->disk_two_holes 1, cube->cylinder 1, solid_ellipsoid->cylinder 1"
@@ -169,14 +113,6 @@ points,task,features,classifier,right %,wrong,unknown,test clouds,training cloud
 1000,homology,silh + ball,svm,98.5,8,0,520,1300,0.168,"[1 1 0]->[1 0 0] 2, [1 1 0]->[1 2 0] 2, [1 0 1]->[1 0 0] 1, [1 2 0]->[1 0 0] 1, [1 2 0]->[1 1 0] 1"
 1000,shape,silh + ball,knn,95.0,26,0,520,1300,0.168,"pyramid->solid_ellipsoid 6, elliptical_torus->torus 5, annulus->disk_two_holes 3, mobius_strip->annulus 2, solid_ellipsoid->cylinder 2"
 1000,homology,silh + ball,knn,98.5,8,0,520,1300,0.168,"[1 1 0]->[1 2 0] 3, [1 2 0]->[1 1 0] 2, [1 1 0]->[1 2 1] 1, [1 2 0]->[1 0 0] 1, [1 2 1]->[1 2 0] 1"
-1000,shape,images + ball,rf,99.0,5,0,520,1300,0.177,"mobius_strip->annulus 2, solid_ellipsoid->cylinder 2, cube->cylinder 1"
-1000,homology,images + ball,rf,99.8,1,0,520,1300,0.177,[1 2 1]->[1 1 0] 1
-1000,shape,images + ball,extra,99.2,4,0,520,1300,0.177,"solid_ellipsoid->cylinder 2, cube->cylinder 1, mobius_strip->annulus 1"
-1000,homology,images + ball,extra,100.0,0,0,520,1300,0.177,
-1000,shape,images + ball,svm,93.5,34,0,520,1300,0.177,"cube->pyramid 8, punctured_sphere->pyramid 3, solid_ellipsoid->pyramid 3, sphere_two_loops->pyramid 3, figure_eight->pyramid 2"
-1000,homology,images + ball,svm,98.1,10,0,520,1300,0.177,"[1 2 0]->[1 0 0] 4, [1 2 1]->[1 0 0] 3, [1 0 1]->[1 0 0] 2, [1 1 0]->[1 0 0] 1"
-1000,shape,images + ball,knn,95.4,24,0,520,1300,0.177,"mobius_strip->annulus 3, punctured_sphere->disk 3, cylinder->cube 2, elliptical_torus->torus 2, solid_ellipsoid->cube 2"
-1000,homology,images + ball,knn,98.7,7,0,520,1300,0.177,"[1 0 0]->[1 0 1] 1, [1 0 0]->[1 2 1] 1, [1 2 0]->[1 0 0] 1, [1 2 0]->[1 1 0] 1, [1 2 1]->[1 0 0] 1"
 1000,shape,betti,rf,19.4,419,0,520,1300,0.035,"annulus->mobius_strip 20, ball->cylinder 20, circle->mobius_strip 20, cube->cylinder 20, cube_surface->pyramid_surface 20"
 1000,homology,betti,rf,91.5,44,0,520,1300,0.035,"[1 2 1]->[1 2 0] 27, [1 2 1]->[1 1 0] 15, [1 1 0]->[1 0 0] 2"
 1000,shape,betti,extra,19.4,419,0,520,1300,0.035,"annulus->circle 20, ball->line 20, cube->line 20, cube_surface->sphere 20, cylinder->line 20"
@@ -219,14 +155,6 @@ points,task,features,classifier,right %,wrong,unknown,test clouds,training cloud
 2500,homology,stats,svm,98.3,9,0,520,1300,0.109,"[1 0 0]->[1 0 1] 3, [1 2 0]->[1 1 0] 3, [1 1 0]->[1 0 0] 1, [1 0 1]->[1 0 0] 1, [1 1 0]->[1 2 0] 1"
 2500,shape,stats,knn,85.4,76,0,520,1300,0.109,"cylinder_surface->cube_surface 12, elliptical_torus->torus 12, cylinder->solid_ellipsoid 7, cylinder->cube 6, square_torus->elliptical_torus 5"
 2500,homology,stats,knn,97.3,14,0,520,1300,0.109,"[1 0 0]->[1 0 1] 5, [1 2 0]->[1 1 0] 5, [1 1 0]->[1 2 0] 4"
-2500,shape,curves,rf,92.9,37,0,520,1300,0.115,"cylinder_surface->cube_surface 6, cylinder->cube 5, cylinder->solid_ellipsoid 5, elliptical_torus->torus 5, cylinder->pyramid 3"
-2500,homology,curves,rf,100.0,0,0,520,1300,0.115,
-2500,shape,curves,extra,91.7,43,0,520,1300,0.115,"cylinder->solid_ellipsoid 7, cylinder->cube 6, elliptical_torus->torus 6, square_torus->elliptical_torus 5, torus->elliptical_torus 4"
-2500,homology,curves,extra,100.0,0,0,520,1300,0.115,
-2500,shape,curves,svm,86.2,72,0,520,1300,0.115,"elliptical_torus->torus 10, cylinder->cube 7, cylinder_surface->ellipsoid 7, torus->elliptical_torus 7, square_torus->elliptical_torus 6"
-2500,homology,curves,svm,98.7,7,0,520,1300,0.115,"[1 2 0]->[1 2 1] 5, [1 1 0]->[1 2 1] 1, [1 2 1]->[1 2 0] 1"
-2500,shape,curves,knn,77.3,118,0,520,1300,0.115,"cylinder_surface->ellipsoid 12, square_torus->elliptical_torus 8, elliptical_torus->torus 7, cylinder->cube 7, torus->punctured_torus 6"
-2500,homology,curves,knn,95.4,24,0,520,1300,0.115,"[1 2 0]->[1 2 1] 8, [1 2 1]->[1 1 0] 6, [1 2 1]->[1 2 0] 4, [1 0 0]->[1 0 1] 2, [1 2 0]->[1 0 1] 1"
 2500,shape,silh,rf,91.5,44,0,520,1300,0.127,"cylinder->cube 5, elliptical_torus->torus 5, cylinder->solid_ellipsoid 4, solid_ellipsoid->cylinder 3, torus->elliptical_torus 3"
 2500,homology,silh,rf,98.8,6,0,520,1300,0.127,"[1 1 0]->[1 2 0] 2, [1 2 0]->[1 1 0] 2, [1 2 1]->[1 1 0] 2"
 2500,shape,silh,extra,92.3,40,0,520,1300,0.127,"cylinder->cube 5, cylinder->solid_ellipsoid 5, elliptical_torus->torus 4, solid_ellipsoid->cylinder 4, torus->elliptical_torus 3"
@@ -235,14 +163,6 @@ points,task,features,classifier,right %,wrong,unknown,test clouds,training cloud
 2500,homology,silh,svm,98.1,10,0,520,1300,0.127,"[1 1 0]->[1 0 0] 3, [1 1 0]->[1 2 0] 3, [1 2 0]->[1 1 0] 3, [1 2 1]->[1 1 0] 1"
 2500,shape,silh,knn,80.4,102,0,520,1300,0.127,"elliptical_torus->torus 10, cylinder->solid_ellipsoid 9, cylinder_surface->ellipsoid 8, cube->ball 8, square_torus->elliptical_torus 7"
 2500,homology,silh,knn,97.7,12,0,520,1300,0.127,"[1 1 0]->[1 2 0] 5, [1 1 0]->[1 0 0] 2, [1 2 0]->[1 1 0] 2, [1 0 0]->[1 1 0] 1, [1 2 0]->[1 0 0] 1"
-2500,shape,images,rf,96.5,18,0,520,1300,0.129,"solid_ellipsoid->cylinder 4, cylinder->cube 3, cylinder->solid_ellipsoid 3, cylinder_surface->cube_surface 2, square_torus->elliptical_torus 2"
-2500,homology,images,rf,99.8,1,0,520,1300,0.129,[1 1 0]->[1 2 0] 1
-2500,shape,images,extra,95.8,22,0,520,1300,0.129,"solid_ellipsoid->cylinder 5, cylinder->cube 4, cylinder->solid_ellipsoid 4, cylinder_surface->cube_surface 2, square_torus->elliptical_torus 2"
-2500,homology,images,extra,100.0,0,0,520,1300,0.129,
-2500,shape,images,svm,91.5,44,0,520,1300,0.129,"cylinder_surface->ellipsoid 8, cylinder->solid_ellipsoid 7, square_torus->elliptical_torus 6, cylinder->cube 5, solid_ellipsoid->cylinder 4"
-2500,homology,images,svm,99.6,2,0,520,1300,0.129,[1 1 0]->[1 0 0] 2
-2500,shape,images,knn,88.1,62,0,520,1300,0.129,"square_torus->elliptical_torus 14, cylinder_surface->cube_surface 7, elliptical_torus->torus 6, cylinder->solid_ellipsoid 5, elliptical_torus->square_torus 4"
-2500,homology,images,knn,99.8,1,0,520,1300,0.129,[1 2 1]->[1 2 0] 1
 2500,shape,stats + ball,rf,99.6,2,0,520,1300,0.53,"punctured_sphere->cylinder_surface 1, torus->elliptical_torus 1"
 2500,homology,stats + ball,rf,99.6,2,0,520,1300,0.53,"[1 0 0]->[1 0 1] 1, [1 2 0]->[1 1 0] 1"
 2500,shape,stats + ball,extra,100.0,0,0,520,1300,0.53,
@@ -251,14 +171,6 @@ points,task,features,classifier,right %,wrong,unknown,test clouds,training cloud
 2500,homology,stats + ball,svm,99.6,2,0,520,1300,0.53,"[1 0 1]->[1 0 0] 1, [1 1 0]->[1 0 0] 1"
 2500,shape,stats + ball,knn,96.7,17,0,520,1300,0.53,"elliptical_torus->torus 12, annulus->disk_two_holes 2, punctured_sphere->cylinder_surface 1, sphere_two_loops->ellipsoid 1, square_outline->circle 1"
 2500,homology,stats + ball,knn,99.2,4,0,520,1300,0.53,"[1 1 0]->[1 2 0] 2, [1 0 0]->[1 0 1] 1, [1 2 1]->[1 0 1] 1"
-2500,shape,curves + ball,rf,99.6,2,0,520,1300,0.5,elliptical_torus->torus 2
-2500,homology,curves + ball,rf,100.0,0,0,520,1300,0.5,
-2500,shape,curves + ball,extra,99.8,1,0,520,1300,0.5,elliptical_torus->torus 1
-2500,homology,curves + ball,extra,100.0,0,0,520,1300,0.5,
-2500,shape,curves + ball,svm,97.5,13,0,520,1300,0.5,"elliptical_torus->torus 4, torus->elliptical_torus 3, punctured_torus->pyramid 2, open_tube->pyramid 1, punctured_torus->elliptical_torus 1"
-2500,homology,curves + ball,svm,98.7,7,0,520,1300,0.5,"[1 2 0]->[1 2 1] 3, [1 2 0]->[1 0 0] 2, [1 1 0]->[1 0 0] 1, [1 2 1]->[1 0 0] 1"
-2500,shape,curves + ball,knn,94.4,29,0,520,1300,0.5,"elliptical_torus->torus 5, torus->punctured_torus 5, elliptical_torus->mobius_strip 3, elliptical_torus->punctured_torus 2, punctured_torus->mobius_strip 2"
-2500,homology,curves + ball,knn,96.5,18,0,520,1300,0.5,"[1 2 1]->[1 1 0] 6, [1 2 1]->[1 2 0] 5, [1 2 0]->[1 1 0] 2, [1 2 0]->[1 2 1] 2, [1 2 0]->[1 0 0] 1"
 2500,shape,silh + ball,rf,99.6,2,0,520,1300,0.586,annulus->disk_two_holes 2
 2500,homology,silh + ball,rf,99.0,5,0,520,1300,0.586,"[1 1 0]->[1 2 0] 2, [1 2 0]->[1 1 0] 2, [1 2 1]->[1 1 0] 1"
 2500,shape,silh + ball,extra,99.8,1,0,520,1300,0.586,annulus->disk_two_holes 1
@@ -267,14 +179,6 @@ points,task,features,classifier,right %,wrong,unknown,test clouds,training cloud
 2500,homology,silh + ball,svm,98.8,6,0,520,1300,0.586,"[1 1 0]->[1 0 0] 2, [1 1 0]->[1 2 0] 2, [1 0 1]->[1 0 0] 1, [1 2 0]->[1 1 0] 1"
 2500,shape,silh + ball,knn,96.3,19,0,520,1300,0.586,"elliptical_torus->torus 11, annulus->disk_two_holes 2, disk_two_holes->disk 2, annulus->mobius_strip 1, cylinder->solid_torus 1"
 2500,homology,silh + ball,knn,99.0,5,0,520,1300,0.586,"[1 1 0]->[1 2 0] 2, [1 2 0]->[1 0 0] 2, [1 0 0]->[1 1 0] 1"
-2500,shape,images + ball,rf,100.0,0,0,520,1300,0.671,
-2500,homology,images + ball,rf,100.0,0,0,520,1300,0.671,
-2500,shape,images + ball,extra,100.0,0,0,520,1300,0.671,
-2500,homology,images + ball,extra,100.0,0,0,520,1300,0.671,
-2500,shape,images + ball,svm,95.4,24,0,520,1300,0.671,"punctured_sphere->pyramid 5, elliptical_torus->pyramid 5, open_tube->pyramid 3, cube->pyramid 2, punctured_torus->pyramid 2"
-2500,homology,images + ball,svm,97.1,15,0,520,1300,0.671,"[1 1 0]->[1 0 0] 5, [1 2 1]->[1 0 0] 5, [1 2 0]->[1 0 0] 3, [1 0 1]->[1 0 0] 2"
-2500,shape,images + ball,knn,96.0,21,0,520,1300,0.671,"elliptical_torus->torus 6, cylinder_surface->ellipsoid 4, elliptical_torus->ball 3, cylinder->cube 2, cylinder_surface->cube_surface 1"
-2500,homology,images + ball,knn,99.0,5,0,520,1300,0.671,"[1 2 1]->[1 0 0] 4, [1 0 0]->[1 1 0] 1"
 2500,shape,betti,rf,19.2,420,0,520,1300,0.112,"ball->disk 20, circle->annulus 20, cube->disk 20, cube_surface->sphere 20, cylinder->disk 20"
 2500,homology,betti,rf,98.3,9,0,520,1300,0.112,[1 2 1]->[1 2 0] 9
 2500,shape,betti,extra,19.4,419,0,520,1300,0.112,"annulus->circle 20, ball->line 20, cube->line 20, cube_surface->sphere 20, cylinder->line 20"
@@ -318,14 +222,6 @@ points,task,features,classifier,right %,wrong,unknown,test clouds,training cloud
 5000,homology,stats,svm,98.5,8,0,520,1300,0.305,"[1 2 0]->[1 1 0] 5, [1 0 0]->[1 0 1] 2, [1 1 0]->[1 2 0] 1"
 5000,shape,stats,knn,83.5,86,0,520,1300,0.305,"cylinder->cube 12, annulus->disk_two_holes 9, ellipsoid->cylinder_surface 6, cylinder_surface->cube_surface 6, elliptical_torus->torus 6"
 5000,homology,stats,knn,95.6,23,0,520,1300,0.305,"[1 1 0]->[1 2 0] 9, [1 2 0]->[1 1 0] 7, [1 0 0]->[1 0 1] 4, [1 1 0]->[1 0 0] 2, [1 2 1]->[1 2 0] 1"
-5000,shape,curves,rf,93.8,32,0,520,1300,0.254,"cylinder->cube 10, solid_ellipsoid->pyramid 4, elliptical_torus->square_torus 3, cylinder->solid_ellipsoid 3, square_torus->elliptical_torus 3"
-5000,homology,curves,rf,100.0,0,0,520,1300,0.254,
-5000,shape,curves,extra,93.1,36,0,520,1300,0.254,"cylinder->cube 12, solid_ellipsoid->pyramid 5, elliptical_torus->square_torus 3, elliptical_torus->torus 3, square_torus->elliptical_torus 3"
-5000,homology,curves,extra,100.0,0,0,520,1300,0.254,
-5000,shape,curves,svm,87.7,64,0,520,1300,0.254,"cylinder->cube 12, cylinder_surface->cube_surface 6, cylinder_surface->ellipsoid 6, elliptical_torus->square_torus 6, ellipsoid->cylinder_surface 5"
-5000,homology,curves,svm,99.0,5,0,520,1300,0.254,"[1 2 1]->[1 2 0] 3, [1 2 0]->[1 2 1] 2"
-5000,shape,curves,knn,80.2,103,0,520,1300,0.254,"cylinder->cube 11, cylinder_surface->ellipsoid 8, cylinder_surface->cube_surface 7, elliptical_torus->torus 7, punctured_torus->torus 7"
-5000,homology,curves,knn,97.1,15,0,520,1300,0.254,"[1 2 0]->[1 2 1] 6, [1 2 0]->[1 1 0] 3, [1 2 1]->[1 2 0] 3, [1 2 1]->[1 1 0] 2, [1 0 0]->[1 0 1] 1"
 5000,shape,silh,rf,90.0,52,0,520,1300,0.281,"annulus->disk_two_holes 6, cylinder->cube 6, cylinder_surface->ellipsoid 6, solid_ellipsoid->pyramid 5, square_torus->elliptical_torus 5"
 5000,homology,silh,rf,98.5,8,0,520,1300,0.281,"[1 1 0]->[1 2 0] 7, [1 2 0]->[1 1 0] 1"
 5000,shape,silh,extra,90.8,48,0,520,1300,0.281,"cylinder->cube 7, annulus->disk_two_holes 5, cylinder->solid_ellipsoid 5, solid_ellipsoid->pyramid 5, elliptical_torus->square_torus 4"
@@ -334,14 +230,6 @@ points,task,features,classifier,right %,wrong,unknown,test clouds,training cloud
 5000,homology,silh,svm,96.9,16,0,520,1300,0.281,"[1 1 0]->[1 2 0] 6, [1 1 0]->[1 0 0] 5, [1 2 0]->[1 1 0] 5"
 5000,shape,silh,knn,81.7,95,0,520,1300,0.281,"cylinder->cube 14, annulus->disk_two_holes 7, cylinder_surface->ellipsoid 6, cylinder_surface->cube_surface 6, ellipsoid->cylinder_surface 5"
 5000,homology,silh,knn,97.3,14,0,520,1300,0.281,"[1 1 0]->[1 2 0] 8, [1 1 0]->[1 0 0] 4, [1 2 0]->[1 1 0] 2"
-5000,shape,images,rf,96.0,21,0,520,1300,0.248,"cylinder->cube 7, solid_ellipsoid->cylinder 3, cylinder->solid_ellipsoid 2, annulus->disk_two_holes 2, ellipsoid->cylinder_surface 2"
-5000,homology,images,rf,99.6,2,0,520,1300,0.248,[1 1 0]->[1 2 0] 2
-5000,shape,images,extra,96.7,17,0,520,1300,0.248,"cylinder->cube 9, cylinder->solid_ellipsoid 2, solid_ellipsoid->cylinder 2, annulus->disk_two_holes 1, cylinder_surface->ellipsoid 1"
-5000,homology,images,extra,99.8,1,0,520,1300,0.248,[1 1 0]->[1 2 0] 1
-5000,shape,images,svm,93.5,34,0,520,1300,0.248,"cylinder->cube 16, cylinder_surface->punctured_sphere 4, ellipsoid->cylinder_surface 3, cylinder->solid_ellipsoid 3, solid_ellipsoid->cube 2"
-5000,homology,images,svm,99.2,4,0,520,1300,0.248,[1 0 1]->[1 0 0] 4
-5000,shape,images,knn,89.6,54,0,520,1300,0.248,"cylinder->cube 14, cylinder_surface->ellipsoid 5, cylinder_surface->cube_surface 4, mobius_strip->annulus 4, punctured_sphere->disk 3"
-5000,homology,images,knn,99.8,1,0,520,1300,0.248,[1 0 0]->[1 1 0] 1
 5000,shape,stats + ball,rf,99.6,2,0,520,1300,1.3,"disk_two_holes->disk 1, punctured_sphere->cylinder_surface 1"
 5000,homology,stats + ball,rf,99.6,2,0,520,1300,1.3,[1 0 0]->[1 0 1] 2
 5000,shape,stats + ball,extra,100.0,0,0,520,1300,1.3,
@@ -350,14 +238,6 @@ points,task,features,classifier,right %,wrong,unknown,test clouds,training cloud
 5000,homology,stats + ball,svm,99.8,1,0,520,1300,1.3,[1 2 1]->[1 0 0] 1
 5000,shape,stats + ball,knn,95.0,26,0,520,1300,1.3,"elliptical_torus->torus 14, annulus->disk_two_holes 4, punctured_torus->mobius_strip 3, ellipsoid->cylinder_surface 3, disk_two_holes->disk 1"
 5000,homology,stats + ball,knn,98.1,10,0,520,1300,1.3,"[1 1 0]->[1 2 0] 4, [1 2 0]->[1 1 0] 3, [1 1 0]->[1 0 0] 1, [1 0 0]->[1 0 1] 1, [1 2 0]->[1 0 0] 1"
-5000,shape,curves + ball,rf,99.6,2,0,520,1300,1.248,elliptical_torus->torus 2
-5000,homology,curves + ball,rf,100.0,0,0,520,1300,1.248,
-5000,shape,curves + ball,extra,99.6,2,0,520,1300,1.248,elliptical_torus->torus 2
-5000,homology,curves + ball,extra,100.0,0,0,520,1300,1.248,
-5000,shape,curves + ball,svm,98.1,10,0,520,1300,1.248,"elliptical_torus->torus 4, elliptical_torus->punctured_torus 1, punctured_torus->elliptical_torus 1, punctured_torus->pyramid 1, sphere_two_loops->pyramid 1"
-5000,homology,curves + ball,svm,99.4,3,0,520,1300,1.248,"[1 2 0]->[1 0 0] 1, [1 2 0]->[1 2 1] 1, [1 2 1]->[1 0 0] 1"
-5000,shape,curves + ball,knn,94.2,30,0,520,1300,1.248,"elliptical_torus->torus 12, punctured_torus->mobius_strip 5, elliptical_torus->annulus 2, annulus->disk_two_holes 1, elliptical_torus->disk_two_holes 1"
-5000,homology,curves + ball,knn,96.9,16,0,520,1300,1.248,"[1 2 0]->[1 1 0] 6, [1 2 1]->[1 2 0] 4, [1 2 1]->[1 1 0] 3, [1 0 0]->[1 2 1] 1, [1 1 0]->[1 2 0] 1"
 5000,shape,silh + ball,rf,99.0,5,0,520,1300,1.235,"annulus->disk_two_holes 3, elliptical_torus->torus 2"
 5000,homology,silh + ball,rf,99.2,4,0,520,1300,1.235,"[1 1 0]->[1 2 0] 3, [1 2 0]->[1 1 0] 1"
 5000,shape,silh + ball,extra,99.2,4,0,520,1300,1.235,"annulus->disk_two_holes 3, elliptical_torus->torus 1"
@@ -366,14 +246,6 @@ points,task,features,classifier,right %,wrong,unknown,test clouds,training cloud
 5000,homology,silh + ball,svm,98.3,9,0,520,1300,1.235,"[1 1 0]->[1 2 0] 7, [1 2 1]->[1 0 0] 2"
 5000,shape,silh + ball,knn,96.0,21,0,520,1300,1.235,"annulus->disk_two_holes 7, elliptical_torus->torus 7, disk_two_holes->annulus 1, cylinder->cube 1, disk_two_holes->disk 1"
 5000,homology,silh + ball,knn,97.9,11,0,520,1300,1.235,"[1 1 0]->[1 2 0] 7, [1 2 0]->[1 1 0] 2, [1 0 0]->[1 2 1] 1, [1 2 0]->[1 0 0] 1"
-5000,shape,images + ball,rf,100.0,0,0,520,1300,1.512,
-5000,homology,images + ball,rf,100.0,0,0,520,1300,1.512,
-5000,shape,images + ball,extra,99.8,1,0,520,1300,1.512,annulus->disk_two_holes 1
-5000,homology,images + ball,extra,99.8,1,0,520,1300,1.512,[1 1 0]->[1 2 0] 1
-5000,shape,images + ball,svm,96.5,18,0,520,1300,1.512,"punctured_torus->pyramid 3, punctured_sphere->pyramid 3, cylinder->pyramid 2, cylinder_surface->pyramid 2, disk_two_holes->pyramid 2"
-5000,homology,images + ball,svm,97.9,11,0,520,1300,1.512,"[1 2 0]->[1 0 0] 5, [1 0 1]->[1 0 0] 4, [1 2 1]->[1 0 0] 2"
-5000,shape,images + ball,knn,96.9,16,0,520,1300,1.512,"elliptical_torus->torus 4, cylinder->cube 2, punctured_torus->mobius_strip 2, punctured_torus->annulus 2, cylinder_surface->cube_surface 1"
-5000,homology,images + ball,knn,98.5,8,0,520,1300,1.512,"[1 2 0]->[1 1 0] 5, [1 0 0]->[1 1 0] 2, [1 0 1]->[1 2 1] 1"
 5000,shape,betti,rf,19.2,420,0,520,1300,0.313,"annulus->mobius_strip 20, ball->solid_ellipsoid 20, circle->mobius_strip 20, cube->solid_ellipsoid 20, cube_surface->pyramid_surface 20"
 5000,homology,betti,rf,100.0,0,0,520,1300,0.313,
 5000,shape,betti,extra,19.2,420,0,520,1300,0.313,"annulus->circle 20, ball->line 20, cube->line 20, cube_surface->sphere 20, cylinder->line 20"
@@ -383,3 +255,131 @@ points,task,features,classifier,right %,wrong,unknown,test clouds,training cloud
 5000,shape,betti,knn,19.2,420,0,520,1300,0.313,"annulus->open_tube 20, ball->line 20, circle->open_tube 20, cube->line 20, cube_surface->sphere 20"
 5000,homology,betti,knn,100.0,0,0,520,1300,0.313,
 5000,homology,betti,betti_rule,100.0,0,0,520,0,0.313,
+500,shape,curves,rf,88.3,61,0,520,1300,0.017,"cylinder->cube 7, cylinder->solid_ellipsoid 6, cylinder_surface->ellipsoid 6, elliptical_torus->torus 5, torus->elliptical_torus 5"
+500,homology,curves,rf,99.6,2,0,520,1300,0.017,"[1 1 0]->[1 0 0] 1, [1 2 0]->[1 1 0] 1"
+500,shape,curves,extra,88.8,58,0,520,1300,0.017,"cylinder->cube 8, cylinder->solid_ellipsoid 6, cylinder_surface->ellipsoid 5, solid_ellipsoid->cylinder 5, cylinder_surface->cube_surface 3"
+500,homology,curves,extra,99.2,4,0,520,1300,0.017,"[1 1 0]->[1 0 0] 1, [1 2 0]->[1 2 1] 1, [1 2 1]->[1 1 0] 1, [1 2 1]->[1 2 0] 1"
+500,shape,curves,svm,85.4,76,0,520,1300,0.017,"cylinder_surface->ellipsoid 8, cylinder->solid_ellipsoid 7, elliptical_torus->square_torus 5, solid_ellipsoid->cylinder 5, torus->elliptical_torus 5"
+500,homology,curves,svm,98.3,9,0,520,1300,0.017,"[1 2 0]->[1 1 0] 5, [1 1 0]->[1 0 0] 1, [1 2 0]->[1 2 1] 1, [1 2 1]->[1 0 0] 1, [1 2 1]->[1 2 0] 1"
+500,shape,curves,knn,79.8,105,0,520,1300,0.017,"cylinder_surface->ellipsoid 9, elliptical_torus->square_torus 9, cylinder->cube 6, ball->cube 6, pyramid->solid_ellipsoid 5"
+500,homology,curves,knn,95.8,22,0,520,1300,0.017,"[1 2 0]->[1 1 0] 8, [1 1 0]->[1 0 0] 4, [1 2 0]->[1 2 1] 4, [1 0 0]->[1 0 1] 3, [1 2 1]->[1 1 0] 2"
+500,shape,images,rf,94.8,27,0,520,1300,0.017,"cylinder->cube 5, solid_ellipsoid->cylinder 5, cylinder->solid_ellipsoid 4, cylinder->pyramid 3, cylinder_surface->cube_surface 2"
+500,homology,images,rf,100.0,0,0,520,1300,0.017,
+500,shape,images,extra,94.0,31,0,520,1300,0.017,"cylinder->cube 6, cylinder->solid_ellipsoid 5, cylinder_surface->cube_surface 3, solid_ellipsoid->cylinder 3, elliptical_torus->square_torus 2"
+500,homology,images,extra,100.0,0,0,520,1300,0.017,
+500,shape,images,svm,89.4,55,0,520,1300,0.017,"cylinder->cube 9, cylinder->solid_ellipsoid 7, cylinder_surface->cube_surface 4, cylinder_surface->ellipsoid 4, torus->elliptical_torus 4"
+500,homology,images,svm,98.7,7,0,520,1300,0.017,"[1 2 1]->[1 0 0] 3, [1 0 1]->[1 0 0] 2, [1 1 0]->[1 0 0] 2"
+500,shape,images,knn,81.7,95,0,520,1300,0.017,"cylinder_surface->ellipsoid 9, cylinder_surface->cube_surface 8, cylinder->solid_ellipsoid 7, cylinder->cube 7, ellipsoid->cube_surface 7"
+500,homology,images,knn,97.5,13,0,520,1300,0.017,"[1 2 1]->[1 0 1] 6, [1 2 0]->[1 2 1] 4, [1 2 0]->[1 1 0] 1, [1 1 0]->[1 0 0] 1, [1 2 1]->[1 1 0] 1"
+500,shape,curves + ball,rf,97.1,15,0,520,1300,0.079,"torus->elliptical_torus 6, elliptical_torus->torus 2, pyramid_surface->ellipsoid 2, punctured_torus->mobius_strip 2, solid_ellipsoid->cylinder 2"
+500,homology,curves + ball,rf,99.8,1,0,520,1300,0.079,[1 2 0]->[1 1 0] 1
+500,shape,curves + ball,extra,98.1,10,0,520,1300,0.079,"torus->elliptical_torus 4, solid_ellipsoid->cylinder 2, punctured_torus->mobius_strip 2, mobius_strip->annulus 1, elliptical_torus->torus 1"
+500,homology,curves + ball,extra,99.6,2,0,520,1300,0.079,[1 2 0]->[1 1 0] 2
+500,shape,curves + ball,svm,96.9,16,0,520,1300,0.079,"torus->punctured_torus 3, torus->elliptical_torus 3, elliptical_torus->torus 2, pyramid_surface->pyramid 2, punctured_torus->elliptical_torus 1"
+500,homology,curves + ball,svm,97.9,11,0,520,1300,0.079,"[1 2 0]->[1 1 0] 3, [1 2 1]->[1 0 0] 2, [1 2 1]->[1 2 0] 2, [1 0 1]->[1 0 0] 1, [1 2 0]->[1 0 0] 1"
+500,shape,curves + ball,knn,94.6,28,0,520,1300,0.079,"elliptical_torus->torus 9, punctured_torus->mobius_strip 6, torus->elliptical_torus 3, elliptical_torus->punctured_torus 2, solid_ellipsoid->cylinder 2"
+500,homology,curves + ball,knn,97.9,11,0,520,1300,0.079,"[1 2 0]->[1 1 0] 6, [1 2 0]->[1 2 1] 2, [1 0 1]->[1 2 1] 1, [1 0 0]->[1 2 1] 1, [1 2 0]->[1 0 0] 1"
+500,shape,images + ball,rf,99.6,2,0,520,1300,0.083,solid_ellipsoid->cylinder 2
+500,homology,images + ball,rf,100.0,0,0,520,1300,0.083,
+500,shape,images + ball,extra,99.2,4,0,520,1300,0.083,"punctured_torus->mobius_strip 2, solid_ellipsoid->cylinder 2"
+500,homology,images + ball,extra,100.0,0,0,520,1300,0.083,
+500,shape,images + ball,svm,92.7,38,0,520,1300,0.083,"sphere->pyramid 6, ball->pyramid 5, disk_two_holes->pyramid 3, cube->pyramid 3, sphere_two_loops->pyramid 3"
+500,homology,images + ball,svm,96.5,18,0,520,1300,0.083,"[1 0 1]->[1 0 0] 8, [1 2 1]->[1 0 0] 5, [1 2 0]->[1 0 0] 3, [1 1 0]->[1 0 0] 2"
+500,shape,images + ball,knn,92.3,40,0,520,1300,0.083,"cylinder->cube 5, cylinder_surface->ellipsoid 5, elliptical_torus->torus 4, solid_ellipsoid->cylinder 4, torus->elliptical_torus 4"
+500,homology,images + ball,knn,98.1,10,0,520,1300,0.083,"[1 2 0]->[1 1 0] 4, [1 2 0]->[1 2 1] 3, [1 1 0]->[1 2 0] 1, [1 0 0]->[1 1 0] 1, [1 2 0]->[1 0 0] 1"
+1000,shape,curves,rf,90.0,52,0,520,1300,0.037,"cylinder->cube 7, cube_surface->cylinder_surface 4, elliptical_torus->square_torus 4, solid_ellipsoid->pyramid 4, mobius_strip->annulus 3"
+1000,homology,curves,rf,100.0,0,0,520,1300,0.037,
+1000,shape,curves,extra,92.1,41,0,520,1300,0.037,"cylinder->cube 8, solid_ellipsoid->pyramid 4, cylinder_surface->cube_surface 3, cylinder->pyramid 3, elliptical_torus->square_torus 3"
+1000,homology,curves,extra,100.0,0,0,520,1300,0.037,
+1000,shape,curves,svm,88.5,60,0,520,1300,0.037,"cylinder->cube 7, elliptical_torus->square_torus 7, elliptical_torus->torus 5, cylinder->solid_ellipsoid 5, cylinder_surface->cube_surface 4"
+1000,homology,curves,svm,98.1,10,0,520,1300,0.037,"[1 2 0]->[1 2 1] 3, [1 2 1]->[1 1 0] 3, [1 1 0]->[1 0 0] 2, [1 2 1]->[1 0 0] 2"
+1000,shape,curves,knn,79.6,106,0,520,1300,0.037,"cylinder->cube 9, cylinder_surface->ellipsoid 8, elliptical_torus->square_torus 8, punctured_torus->torus 6, elliptical_torus->torus 4"
+1000,homology,curves,knn,96.0,21,0,520,1300,0.037,"[1 2 0]->[1 2 1] 6, [1 2 1]->[1 1 0] 5, [1 0 0]->[1 0 1] 4, [1 2 1]->[1 2 0] 4, [1 2 0]->[1 1 0] 2"
+1000,shape,images,rf,94.4,29,0,520,1300,0.038,"cylinder->cube 7, cylinder->solid_ellipsoid 6, solid_ellipsoid->cylinder 5, cube->cylinder 4, cylinder->pyramid 1"
+1000,homology,images,rf,99.6,2,0,520,1300,0.038,"[1 1 0]->[1 2 0] 1, [1 2 1]->[1 1 0] 1"
+1000,shape,images,extra,94.6,28,0,520,1300,0.038,"cylinder->cube 7, cylinder->solid_ellipsoid 7, solid_ellipsoid->cylinder 5, cube->cylinder 4, elliptical_torus->torus 1"
+1000,homology,images,extra,100.0,0,0,520,1300,0.038,
+1000,shape,images,svm,90.4,50,0,520,1300,0.038,"cylinder->cube 8, cylinder->solid_ellipsoid 8, cylinder_surface->ellipsoid 4, solid_ellipsoid->cylinder 4, punctured_sphere->disk 3"
+1000,homology,images,svm,99.0,5,0,520,1300,0.038,"[1 2 1]->[1 0 0] 3, [1 0 1]->[1 0 0] 1, [1 2 0]->[1 2 1] 1"
+1000,shape,images,knn,84.6,80,0,520,1300,0.038,"cylinder_surface->ellipsoid 9, cylinder->cube 7, cylinder->solid_ellipsoid 6, cylinder_surface->cube_surface 5, elliptical_torus->square_torus 5"
+1000,homology,images,knn,97.9,11,0,520,1300,0.038,"[1 2 0]->[1 2 1] 4, [1 2 1]->[1 1 0] 3, [1 2 1]->[1 0 1] 2, [1 1 0]->[1 0 1] 1, [1 2 1]->[1 2 0] 1"
+1000,shape,curves + ball,rf,98.3,9,0,520,1300,0.168,"elliptical_torus->torus 4, mobius_strip->annulus 2, solid_ellipsoid->cylinder 2, cube->cylinder 1"
+1000,homology,curves + ball,rf,100.0,0,0,520,1300,0.168,
+1000,shape,curves + ball,extra,98.7,7,0,520,1300,0.168,"elliptical_torus->torus 2, mobius_strip->annulus 2, solid_ellipsoid->cylinder 2, cube->cylinder 1"
+1000,homology,curves + ball,extra,100.0,0,0,520,1300,0.168,
+1000,shape,curves + ball,svm,97.9,11,0,520,1300,0.168,"elliptical_torus->punctured_torus 2, elliptical_torus->torus 2, torus->pyramid 2, torus->elliptical_torus 2, open_tube->pyramid 1"
+1000,homology,curves + ball,svm,99.0,5,0,520,1300,0.168,"[1 2 1]->[1 0 0] 3, [1 1 0]->[1 0 0] 1, [1 2 1]->[1 1 0] 1"
+1000,shape,curves + ball,knn,93.5,34,0,520,1300,0.168,"elliptical_torus->torus 10, punctured_torus->mobius_strip 6, mobius_strip->annulus 3, elliptical_torus->mobius_strip 2, elliptical_torus->punctured_torus 2"
+1000,homology,curves + ball,knn,96.5,18,0,520,1300,0.168,"[1 2 0]->[1 1 0] 6, [1 2 1]->[1 1 0] 4, [1 2 1]->[1 2 0] 4, [1 1 0]->[1 0 0] 1, [1 2 0]->[1 2 1] 1"
+1000,shape,images + ball,rf,99.2,4,0,520,1300,0.175,"mobius_strip->annulus 2, cube->cylinder 1, elliptical_torus->torus 1"
+1000,homology,images + ball,rf,99.6,2,0,520,1300,0.175,[1 2 1]->[1 1 0] 2
+1000,shape,images + ball,extra,99.0,5,0,520,1300,0.175,"solid_ellipsoid->cylinder 2, cube->cylinder 1, elliptical_torus->torus 1, mobius_strip->annulus 1"
+1000,homology,images + ball,extra,100.0,0,0,520,1300,0.175,
+1000,shape,images + ball,svm,91.9,42,0,520,1300,0.175,"cube->pyramid 7, cylinder_surface->pyramid 4, punctured_sphere->pyramid 4, sphere_two_loops->pyramid 3, sphere->pyramid 3"
+1000,homology,images + ball,svm,96.7,17,0,520,1300,0.175,"[1 0 1]->[1 0 0] 8, [1 2 1]->[1 0 0] 4, [1 2 0]->[1 0 0] 3, [1 1 0]->[1 0 0] 2"
+1000,shape,images + ball,knn,94.8,27,0,520,1300,0.175,"pyramid->line 4, mobius_strip->annulus 4, elliptical_torus->torus 3, cylinder->cube 2, solid_ellipsoid->cube 2"
+1000,homology,images + ball,knn,98.5,8,0,520,1300,0.175,"[1 0 0]->[1 0 1] 1, [1 0 0]->[1 2 1] 1, [1 0 1]->[1 0 0] 1, [1 1 0]->[1 2 0] 1, [1 2 0]->[1 0 0] 1"
+2500,shape,curves,rf,91.3,45,0,520,1300,0.127,"cylinder->solid_ellipsoid 7, elliptical_torus->torus 6, cylinder_surface->cube_surface 5, cylinder->cube 5, solid_ellipsoid->cylinder 4"
+2500,homology,curves,rf,100.0,0,0,520,1300,0.127,
+2500,shape,curves,extra,92.9,37,0,520,1300,0.127,"cylinder->solid_ellipsoid 6, cylinder->cube 5, cylinder_surface->cube_surface 5, elliptical_torus->torus 4, cylinder->pyramid 2"
+2500,homology,curves,extra,100.0,0,0,520,1300,0.127,
+2500,shape,curves,svm,86.2,72,0,520,1300,0.127,"cylinder->solid_ellipsoid 8, torus->elliptical_torus 8, square_torus->elliptical_torus 7, elliptical_torus->torus 7, cylinder_surface->ellipsoid 5"
+2500,homology,curves,svm,98.8,6,0,520,1300,0.127,"[1 2 0]->[1 0 0] 2, [1 2 0]->[1 2 1] 2, [1 1 0]->[1 0 0] 1, [1 2 1]->[1 2 0] 1"
+2500,shape,curves,knn,77.5,117,0,520,1300,0.127,"cylinder_surface->ellipsoid 13, square_torus->elliptical_torus 10, mobius_strip->annulus 7, elliptical_torus->torus 7, cylinder->cube 6"
+2500,homology,curves,knn,95.8,22,0,520,1300,0.127,"[1 2 0]->[1 2 1] 7, [1 2 1]->[1 1 0] 5, [1 2 0]->[1 1 0] 3, [1 2 1]->[1 2 0] 3, [1 0 0]->[1 0 1] 2"
+2500,shape,images,rf,96.0,21,0,520,1300,0.113,"cylinder->cube 4, solid_ellipsoid->cylinder 4, cylinder->solid_ellipsoid 3, elliptical_torus->square_torus 2, square_torus->elliptical_torus 2"
+2500,homology,images,rf,99.8,1,0,520,1300,0.113,[1 1 0]->[1 2 0] 1
+2500,shape,images,extra,95.8,22,0,520,1300,0.113,"cylinder->solid_ellipsoid 5, cylinder->cube 4, solid_ellipsoid->cylinder 4, elliptical_torus->square_torus 2, elliptical_torus->torus 2"
+2500,homology,images,extra,100.0,0,0,520,1300,0.113,
+2500,shape,images,svm,90.8,48,0,520,1300,0.113,"cylinder->solid_ellipsoid 8, square_torus->elliptical_torus 7, cylinder_surface->ellipsoid 6, solid_ellipsoid->cylinder 5, cylinder->cube 4"
+2500,homology,images,svm,99.4,3,0,520,1300,0.113,"[1 1 0]->[1 0 0] 2, [1 2 1]->[1 2 0] 1"
+2500,shape,images,knn,84.0,83,0,520,1300,0.113,"cylinder->solid_ellipsoid 11, square_torus->elliptical_torus 10, elliptical_torus->torus 6, annulus->mobius_strip 6, cylinder_surface->ellipsoid 6"
+2500,homology,images,knn,98.7,7,0,520,1300,0.113,"[1 2 1]->[1 1 0] 4, [1 1 0]->[1 2 0] 1, [1 2 0]->[1 1 0] 1, [1 2 0]->[1 2 1] 1"
+2500,shape,curves + ball,rf,99.6,2,0,520,1300,0.525,elliptical_torus->torus 2
+2500,homology,curves + ball,rf,100.0,0,0,520,1300,0.525,
+2500,shape,curves + ball,extra,99.8,1,0,520,1300,0.525,elliptical_torus->torus 1
+2500,homology,curves + ball,extra,100.0,0,0,520,1300,0.525,
+2500,shape,curves + ball,svm,97.1,15,0,520,1300,0.525,"elliptical_torus->torus 5, torus->elliptical_torus 4, punctured_torus->pyramid 2, open_tube->pyramid 1, punctured_torus->elliptical_torus 1"
+2500,homology,curves + ball,svm,98.8,6,0,520,1300,0.525,"[1 2 0]->[1 0 0] 2, [1 2 0]->[1 2 1] 2, [1 1 0]->[1 0 0] 1, [1 2 1]->[1 0 0] 1"
+2500,shape,curves + ball,knn,94.8,27,0,520,1300,0.525,"torus->punctured_torus 6, elliptical_torus->torus 5, elliptical_torus->mobius_strip 3, punctured_torus->mobius_strip 2, torus->elliptical_torus 2"
+2500,homology,curves + ball,knn,96.5,18,0,520,1300,0.525,"[1 2 1]->[1 2 0] 6, [1 2 1]->[1 1 0] 6, [1 2 0]->[1 2 1] 2, [1 2 0]->[1 1 0] 2, [1 0 0]->[1 2 1] 1"
+2500,shape,images + ball,rf,100.0,0,0,520,1300,0.547,
+2500,homology,images + ball,rf,100.0,0,0,520,1300,0.547,
+2500,shape,images + ball,extra,100.0,0,0,520,1300,0.547,
+2500,homology,images + ball,extra,100.0,0,0,520,1300,0.547,
+2500,shape,images + ball,svm,94.8,27,0,520,1300,0.547,"cube->pyramid 4, elliptical_torus->pyramid 4, punctured_sphere->pyramid 3, cylinder_surface->pyramid 2, sphere->pyramid 2"
+2500,homology,images + ball,svm,96.9,16,0,520,1300,0.547,"[1 0 1]->[1 0 0] 5, [1 2 1]->[1 0 0] 5, [1 2 0]->[1 0 0] 4, [1 1 0]->[1 0 0] 2"
+2500,shape,images + ball,knn,95.2,25,0,520,1300,0.547,"cylinder_surface->ellipsoid 6, elliptical_torus->torus 6, mobius_strip->annulus 3, cylinder->cube 2, elliptical_torus->solid_torus 2"
+2500,homology,images + ball,knn,98.8,6,0,520,1300,0.547,"[1 2 1]->[1 1 0] 4, [1 0 0]->[1 1 0] 1, [1 2 1]->[1 0 1] 1"
+5000,shape,curves,rf,91.9,42,0,520,1300,0.22,"cylinder->cube 9, square_torus->elliptical_torus 6, solid_ellipsoid->pyramid 5, elliptical_torus->torus 4, elliptical_torus->square_torus 4"
+5000,homology,curves,rf,100.0,0,0,520,1300,0.22,
+5000,shape,curves,extra,93.5,34,0,520,1300,0.22,"cylinder->cube 11, solid_ellipsoid->pyramid 5, elliptical_torus->square_torus 4, elliptical_torus->torus 3, square_torus->elliptical_torus 3"
+5000,homology,curves,extra,100.0,0,0,520,1300,0.22,
+5000,shape,curves,svm,87.1,67,0,520,1300,0.22,"cylinder->cube 12, cylinder_surface->cube_surface 7, elliptical_torus->square_torus 7, cylinder->solid_ellipsoid 5, ellipsoid->cylinder_surface 4"
+5000,homology,curves,svm,99.6,2,0,520,1300,0.22,"[1 2 0]->[1 2 1] 1, [1 2 1]->[1 2 0] 1"
+5000,shape,curves,knn,80.0,104,0,520,1300,0.22,"cylinder->cube 12, punctured_torus->torus 9, cylinder_surface->ellipsoid 8, cylinder_surface->cube_surface 7, square_torus->elliptical_torus 7"
+5000,homology,curves,knn,97.1,15,0,520,1300,0.22,"[1 2 0]->[1 2 1] 10, [1 2 1]->[1 2 0] 2, [1 2 0]->[1 1 0] 1, [1 0 0]->[1 0 1] 1, [1 2 1]->[1 1 0] 1"
+5000,shape,images,rf,95.4,24,0,520,1300,0.23,"cylinder->cube 6, solid_ellipsoid->cylinder 6, ellipsoid->cylinder_surface 2, annulus->disk_two_holes 2, elliptical_torus->square_torus 2"
+5000,homology,images,rf,99.6,2,0,520,1300,0.23,[1 1 0]->[1 2 0] 2
+5000,shape,images,extra,96.7,17,0,520,1300,0.23,"cylinder->cube 7, solid_ellipsoid->cylinder 3, cylinder->solid_ellipsoid 2, annulus->disk_two_holes 1, cylinder_surface->ellipsoid 1"
+5000,homology,images,extra,99.8,1,0,520,1300,0.23,[1 1 0]->[1 2 0] 1
+5000,shape,images,svm,91.2,46,0,520,1300,0.23,"cylinder->cube 16, cylinder_surface->ellipsoid 5, ellipsoid->cylinder_surface 4, cylinder_surface->cube_surface 3, cylinder->solid_ellipsoid 3"
+5000,homology,images,svm,99.4,3,0,520,1300,0.23,"[1 0 1]->[1 0 0] 2, [1 2 1]->[1 0 0] 1"
+5000,shape,images,knn,84.8,79,0,520,1300,0.23,"cylinder->cube 14, cylinder_surface->ellipsoid 9, annulus->mobius_strip 7, elliptical_torus->torus 7, ellipsoid->cylinder_surface 5"
+5000,homology,images,knn,100.0,0,0,520,1300,0.23,
+5000,shape,curves + ball,rf,99.6,2,0,520,1300,1.451,elliptical_torus->torus 2
+5000,homology,curves + ball,rf,100.0,0,0,520,1300,1.451,
+5000,shape,curves + ball,extra,99.6,2,0,520,1300,1.451,elliptical_torus->torus 2
+5000,homology,curves + ball,extra,100.0,0,0,520,1300,1.451,
+5000,shape,curves + ball,svm,98.3,9,0,520,1300,1.451,"elliptical_torus->torus 3, elliptical_torus->punctured_torus 1, punctured_torus->elliptical_torus 1, punctured_torus->pyramid 1, square_torus->pyramid 1"
+5000,homology,curves + ball,svm,99.2,4,0,520,1300,1.451,"[1 2 1]->[1 0 0] 2, [1 2 0]->[1 0 0] 1, [1 2 0]->[1 2 1] 1"
+5000,shape,curves + ball,knn,94.6,28,0,520,1300,1.451,"elliptical_torus->torus 12, punctured_torus->mobius_strip 4, torus->elliptical_torus 2, annulus->disk 1, elliptical_torus->punctured_torus 1"
+5000,homology,curves + ball,knn,97.5,13,0,520,1300,1.451,"[1 2 0]->[1 1 0] 4, [1 2 1]->[1 2 0] 4, [1 1 0]->[1 0 0] 1, [1 0 0]->[1 2 1] 1, [1 1 0]->[1 2 0] 1"
+5000,shape,images + ball,rf,99.6,2,0,520,1300,1.143,"annulus->disk 1, disk_two_holes->disk 1"
+5000,homology,images + ball,rf,100.0,0,0,520,1300,1.143,
+5000,shape,images + ball,extra,99.6,2,0,520,1300,1.143,"annulus->disk_two_holes 1, disk_two_holes->disk 1"
+5000,homology,images + ball,extra,99.8,1,0,520,1300,1.143,[1 1 0]->[1 2 0] 1
+5000,shape,images + ball,svm,96.9,16,0,520,1300,1.143,"cylinder_surface->pyramid 3, punctured_sphere->pyramid 3, disk_two_holes->pyramid 2, cylinder->pyramid 2, punctured_torus->pyramid 2"
+5000,homology,images + ball,svm,98.3,9,0,520,1300,1.143,"[1 0 1]->[1 0 0] 5, [1 2 0]->[1 0 0] 3, [1 1 0]->[1 0 0] 1"
+5000,shape,images + ball,knn,96.9,16,0,520,1300,1.143,"annulus->disk 2, cylinder_surface->cube_surface 2, punctured_torus->annulus 2, elliptical_torus->torus 2, cylinder->solid_torus 1"
+5000,homology,images + ball,knn,98.7,7,0,520,1300,1.143,"[1 1 0]->[1 0 0] 2, [1 2 0]->[1 1 0] 2, [1 0 1]->[1 1 0] 1, [1 0 0]->[1 1 0] 1, [1 2 0]->[1 0 0] 1"

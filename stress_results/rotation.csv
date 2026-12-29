@@ -1,0 +1,37 @@
+features,classifier,test clouds,"wrong, normal","wrong, rotated and moved",answers that changed
+d2,rf,520,10,10,0
+d2,extra,520,6,6,0
+d2,svm,520,11,11,0
+d2,knn,520,42,42,0
+stats,rf,520,55,55,0
+stats,extra,520,50,50,0
+stats,svm,520,59,59,0
+stats,knn,520,86,86,0
+curves,rf,520,48,48,0
+curves,extra,520,37,37,0
+curves,svm,520,77,77,0
+curves,knn,520,120,120,0
+silh,rf,520,60,60,0
+silh,extra,520,54,54,0
+silh,svm,520,76,76,0
+silh,knn,520,109,109,0
+images,rf,520,29,29,0
+images,extra,520,26,26,0
+images,svm,520,61,61,0
+images,knn,520,85,85,0
+stats + ball,rf,520,3,3,0
+stats + ball,extra,520,5,5,0
+stats + ball,svm,520,6,6,0
+stats + ball,knn,520,19,19,0
+curves + ball,rf,520,12,12,0
+curves + ball,extra,520,7,7,0
+curves + ball,svm,520,9,9,0
+curves + ball,knn,520,40,40,0
+silh + ball,rf,520,13,13,0
+silh + ball,extra,520,11,11,0
+silh + ball,svm,520,24,24,0
+silh + ball,knn,520,28,28,0
+images + ball,rf,520,4,4,0
+images + ball,extra,520,4,4,0
+images + ball,svm,520,51,51,0
+images + ball,knn,520,35,35,0

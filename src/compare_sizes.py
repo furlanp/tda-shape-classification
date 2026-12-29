@@ -23,7 +23,7 @@ import numpy as np
 from threadpoolctl import threadpool_limits
 
 from classifiers import CLASSIFIERS, NO_TRAINING
-from features import FEATURES, RadialPersistence
+from features import FEATURES, RadialPersistence, remove_ball
 from helpers import Dataset, class_name, fit_predict, task_classes, task_labels, write_csv
 from make_datasets import make_split
 from persistence import COMPLEX_TYPES, DiagramCache
@@ -72,7 +72,7 @@ def precompute(names, clouds, diagrams, pool):
     needed = list(clouds) if methods - {"d2", "radial_hist", "story"} else []
     if "radial" in methods:
         radii = RadialPersistence(diagrams).radii
-        rest = [RadialPersistence.remove_ball(x, r) for x in clouds for r in radii if r > 0]
+        rest = [remove_ball(x, r) for x in clouds for r in radii if r > 0]
         needed += [x for x in rest if len(x) >= 2]
     for start in range(0, len(needed), 1000):
         before = set(diagrams._memory)

@@ -4,7 +4,7 @@ Three of the clouds are in R^4. We use the Rips rule from betti.py, because the 
 spread and the alpha rule needs that (see report). Z2 cannot tell a torus from a Klein bottle, Z3 can.
 
 Install: pip install h5py ripser
-Run:     python src/provided_dataset.py "path/to/examples 2.jld2"
+Run:     python src/provided_dataset.py examples.jld2
 Output:  stress_results/provided_dataset.csv
 """
 import csv
@@ -37,7 +37,7 @@ def betti_with(points, p):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        raise SystemExit('Give the path of the data file:  python src/provided_dataset.py "path/to/examples 2.jld2"')
+        raise SystemExit('Give the path of the data file:  python src/provided_dataset.py examples.jld2')
     OUT.mkdir(exist_ok=True)
     with h5py.File(sys.argv[1], "r") as data, open(OUT / "provided_dataset.csv", "w", newline="") as f:
         w = csv.writer(f)
