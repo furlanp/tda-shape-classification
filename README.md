@@ -16,6 +16,9 @@ Run everything from the main folder.
 | `python src/compare_methods.py --params params.json` | compares all methods and classifiers on the clouds in `datasets/`, with chosen settings, and draws a heatmap |
 | `python src/compare_sizes.py --sizes 500 1000 2500` | the same comparison for several numbers of points, plus the dictionary and the Betti rule |
 | `python src/test_rotation.py` | are rotated, moved and resized shapes still recognised? (step 4 of the brief) |
+| `python src/test_unseen_shapes.py` | homology of a shape that was left out of training, and a control for ball removal |
+| `python src/single_scale.py` | Betti numbers of the 5 provided clouds, read at one scale: all 5 are recognised |
+| `python src/report_figures.py` | figures of the report, saved in `shape_plots/report/` |
 | `python src/compare_filtrations.py` | Rips against alpha inside the classifiers, on small clouds |
 | `python src/run_pipeline.py --method stats --classifier rf` | one method with one classifier, with pictures of the mistakes (`--task shape` or `homology`) |
 | `python src/tune.py --method radial` | looks for the best settings |
@@ -24,7 +27,7 @@ Run everything from the main folder.
 | `python src/q5_analysis.py` | detailed analysis of the 5 provided clouds as a PDF: diagrams, curves, images, ball removal (about 8 minutes) |
 | `python src/compare_rips_alpha.py` | Rips against alpha on 199 shape versions |
 | `python src/stress_test.py` | where the Rips rule works and where it fails |
-| `python src/ball_plot.py`, `compare_plot.py`, `stress_plot.py`, `plot_shapes.py`, `visualize_curves_and_silh.py`, `visualize_persistance_images.py` | pictures |
+| `python src/ball_plot.py`, `compare_plot.py`, `stress_plot.py`, `plot_shapes.py`, `visualize_persistence_curves.py`, `visualize_persistence_images.py`, `visualize_ball_removal.py` | pictures |
 
 Tables are saved in `stress_results/`, pictures in `shape_plots/`.
 

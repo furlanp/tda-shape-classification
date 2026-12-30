@@ -1,0 +1,6 @@
+cloud,from r,to r,Betti Z2,Betti Z3,surface
+cloud1,0.278,1.0,"(1, 0, 1)","(1, 0, 1)",sphere
+cloud2,0.277,0.505,"(1, 1, 1)","(1, 0, 0)",projective plane
+cloud3,0.241,0.584,"(1, 2, 1)","(1, 2, 1)",torus
+cloud4,0.375,1.0,"(1, 2, 1)","(1, 2, 1)",torus
+cloud5,0.244,0.584,"(1, 2, 1)","(1, 1, 0)",Klein bottle
