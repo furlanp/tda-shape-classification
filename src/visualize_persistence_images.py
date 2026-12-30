@@ -1,6 +1,9 @@
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 
+import plot_style as ps
 from features import PersistenceImages
 from persistence import DiagramCache
 from sampler import sample_shape
@@ -29,30 +32,34 @@ def plot_pipeline(pi, points, dim=1, fine=300):
     image = pi.images(points)[dim]
     extent = [b_edges[0], b_edges[-1], p_edges[0], p_edges[-1]]
 
-    latex_width = 443.57848 / 72.27
+    ps.use_style()
+    fig, ax = plt.subplots(1, 4, figsize=ps.figsize(0.28), constrained_layout=True)
+    style = {"s": 7, "color": ps.COLORS[dim], "marker": ps.MARKERS[dim], "lw": 0}
 
-    plt.rcParams.update({"axes.titlesize": 9, "axes.labelsize": 8})
-
-    fig, ax = plt.subplots(1, 4, figsize=(latex_width, latex_width * 0.27), constrained_layout=True)
-
-    ax[0].scatter(dg[:, 0], dg[:, 1], s=5)
+    ax[0].scatter(dg[:, 0], dg[:, 1], **style)
     lo, hi = (dg.min(), dg.max()) if len(dg) else (0, 1)
-    ax[0].plot([lo, hi], [lo, hi], "k--", lw=0.8)
-    ax[0].set(title=f"$D_{dim}(X)$", xlabel="birth", ylabel="death")
+    ps.diagonal(ax[0], lo, hi)
+    ps.panel_title(ax[0], rf"$\mathbfit{{D}}_\mathbf{{{dim}}}\mathbf{{(}}\mathbfit{{X}}\mathbf{{)}}$")
+    ax[0].set(xlabel="birth", ylabel="death")
 
-    ax[1].scatter(b, p, s=5)
-    ax[1].set(title="Birth-lifetime", xlabel="birth", ylabel="lifetime")
+    ax[1].scatter(b, p, **style)
+    ps.panel_title(ax[1], "Birth-lifetime")
+    ax[1].set(xlabel="birth", ylabel="lifetime")
 
     ax[2].imshow(surface, origin="lower", extent=extent, aspect="auto")
-    ax[2].set(title="Persistence surface", xlabel="birth", ylabel="lifetime")
+    ps.panel_title(ax[2], "Persistence surface")
+    ax[2].set(xlabel="birth", ylabel="lifetime")
 
     ax[3].imshow(image, origin="lower", extent=extent, aspect="auto", interpolation="nearest")
-    ax[3].set(title="Persistence image", xlabel="birth", ylabel="lifetime")
+    ps.panel_title(ax[3], "Persistence image")
+    ax[3].set(xlabel="birth", ylabel="lifetime")
 
     for a in ax:
         a.set_box_aspect(1)
         a.set_xticks([])
         a.set_yticks([])
+    for a in ax[2:]:  # closed frame around the images
+        a.spines[["top", "right"]].set_visible(True)
     return fig
 
 
@@ -64,4 +71,5 @@ if __name__ == "__main__":
     pi = PersistenceImages(diagrams).fit([torus])
 
     fig = plot_pipeline(pi, torus, dim=1)
+    Path("shape_plots").mkdir(exist_ok=True)
     fig.savefig("shape_plots/persistence_images.pdf")
