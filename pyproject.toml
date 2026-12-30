@@ -21,3 +21,8 @@ dependencies = [
     "shapely>=2.2.0",
     "trimesh>=5.2.6",
 ]
+
+
+[tool.ruff.lint]
+extend-select = ["C408", "C418"]
+extend-safe-fixes = ["C408", "C418"]

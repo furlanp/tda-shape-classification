@@ -653,21 +653,7 @@ def sample_sphere_two_loops(n_points, shape_params, rng):
     if not (R > 0 and r1 > 0 and r2 > 0):
         raise ValueError("All radii must be positive.")
 
-    area = 4 * np.pi * R**2
-    length1 = 2 * np.pi * r1
-    length2 = 2 * np.pi * r2
-    length = length1 + length2
-
-    # Estimate a common characteristic spacing.
-    d = (length + np.sqrt(length**2 + 4 * n_points * area)) / (2 * n_points)
-
-    if n_points > 100:
-        min_loop_points = max(30, round(0.1 * n_points))
-    else:
-        min_loop_points = round(0.1 * n_points)
-
-    n1 = max(min_loop_points, round(length1 / d))
-    n2 = max(min_loop_points, round(length2 / d))
+    n1 = n2 = round(0.1 * n_points)
     n_sphere = n_points - n1 - n2
 
     # Sample the sphere uniformly.
