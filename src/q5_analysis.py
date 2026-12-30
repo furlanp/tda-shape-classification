@@ -117,7 +117,7 @@ def plot_images(fig, axes, points, results, d):
         # b_edges is None when all births coincide: a single column
         left, right = (0, 1) if b_edges is None else b_edges[[0, -1]]
         shown = ax.imshow(image, origin="lower", aspect="auto", vmin=0, vmax=vmax, extent=(left, right, p_edges[0], p_edges[-1]))
-        ax.set(title=f"Persistence image H{d}, Z/{field}", xlabel="Birth", ylabel="√ lifetime")
+        ax.set(title=f"Persistence image H{d}, Z/{field}", xlabel="Birth", ylabel="lifetime")
         fig.colorbar(shown, ax=ax)
 
 

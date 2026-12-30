@@ -1,0 +1,13 @@
+test,features,wrong,test clouds,right %,worst shapes
+shape,stats,86,1300,93.4,
+shape,stats_counts,17,1300,98.7,
+shape,stats + ball,5,1300,99.6,
+homology of an unseen shape,d2,611,1300,53.0,"line 50, disk 50, sphere 50, punctured_sphere 50, disk_two_holes 50, punctured_torus 50, sphere_two_loops 50, open_tube 46, pyramid_surface 45, square_torus 44, solid_torus 37, figure_eight 32, torus 15, mobius_strip 13, annulus 11, ellipsoid 7, elliptical_torus 6, cylinder_surface 5"
+homology of an unseen shape,stats,417,1300,67.9,"figure_eight 50, solid_torus 50, disk_two_holes 50, punctured_torus 50, sphere_two_loops 50, open_tube 45, punctured_sphere 34, ellipsoid 28, annulus 24, sphere 11, torus 9, mobius_strip 9, pyramid_surface 7"
+homology of an unseen shape,curves,187,1300,85.6,"punctured_torus 50, open_tube 39, solid_torus 30, sphere_two_loops 30, disk_two_holes 20, torus 6, annulus 6, punctured_sphere 3, elliptical_torus 2, disk 1"
+homology of an unseen shape,silh,264,1300,79.7,"figure_eight 50, disk_two_holes 50, punctured_torus 50, open_tube 30, annulus 28, solid_torus 27, mobius_strip 16, torus 4, elliptical_torus 4, sphere_two_loops 4, square_torus 1"
+homology of an unseen shape,images,381,1300,70.7,"figure_eight 50, disk_two_holes 50, punctured_torus 50, sphere_two_loops 50, sphere 49, solid_torus 33, punctured_sphere 32, circle 25, annulus 23, open_tube 14, torus 2, elliptical_torus 2, pyramid_surface 1"
+homology of an unseen shape,stats + ball,448,1300,65.5,"disk 50, sphere 50, solid_torus 50, disk_two_holes 50, punctured_torus 50, sphere_two_loops 50, open_tube 44, punctured_sphere 43, pyramid_surface 25, annulus 11, mobius_strip 11, torus 10, cylinder_surface 4"
+homology of an unseen shape,curves + ball,272,1300,79.1,"disk 50, punctured_torus 50, sphere_two_loops 49, solid_torus 40, open_tube 39, disk_two_holes 24, annulus 8, square_torus 5, mobius_strip 3, torus 2, elliptical_torus 2"
+homology of an unseen shape,silh + ball,376,1300,71.1,"disk 50, disk_two_holes 50, punctured_torus 50, sphere_two_loops 50, figure_eight 49, solid_torus 33, open_tube 30, annulus 21, mobius_strip 20, square_torus 18, torus 3, elliptical_torus 2"
+homology of an unseen shape,images + ball,399,1300,69.3,"disk 50, disk_two_holes 50, punctured_torus 50, sphere_two_loops 50, sphere 48, punctured_sphere 43, solid_torus 36, circle 27, annulus 19, open_tube 16, pyramid_surface 5, figure_eight 2, square_torus 2, elliptical_torus 1"
