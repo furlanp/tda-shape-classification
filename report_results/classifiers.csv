@@ -1,0 +1,49 @@
+features,classifier,mean,std
+d2,rf,97.52,0.52
+d2,extra,98.21,0.39
+d2,svm,96.54,0.53
+d2,knn,92.56,1.19
+counts,rf,81.44,1.29
+counts,extra,82.21,1.56
+counts,svm,78.42,1.4
+counts,knn,76.17,1.72
+stats,rf,89.46,1.56
+stats,extra,90.0,1.27
+stats,svm,88.31,0.95
+stats,knn,84.85,1.27
+curves,rf,89.83,1.09
+curves,extra,91.21,0.83
+curves,svm,86.71,1.07
+curves,knn,77.56,1.44
+silh,rf,90.12,1.06
+silh,extra,90.87,1.06
+silh,svm,75.87,1.47
+silh,knn,74.23,1.47
+images,rf,94.0,0.65
+images,extra,94.17,0.55
+images,svm,89.15,0.59
+images,knn,83.02,1.32
+betti,rf,18.88,0.32
+betti,extra,18.9,0.33
+betti,svm,18.88,0.32
+betti,knn,18.5,0.5
+stats + ball,rf,98.81,0.38
+stats + ball,extra,99.23,0.41
+stats + ball,svm,98.71,0.44
+stats + ball,knn,93.87,1.04
+curves + ball,rf,98.27,0.37
+curves + ball,extra,98.81,0.43
+curves + ball,svm,97.06,0.67
+curves + ball,knn,92.37,0.8
+silh + ball,rf,97.87,0.79
+silh + ball,extra,98.6,0.59
+silh + ball,svm,90.13,0.99
+silh + ball,knn,88.73,1.22
+images + ball,rf,99.46,0.41
+images + ball,extra,99.56,0.34
+images + ball,svm,88.06,1.24
+images + ball,knn,91.67,0.93
+betti + ball,rf,84.88,0.87
+betti + ball,extra,84.88,1.14
+betti + ball,svm,84.37,0.84
+betti + ball,knn,80.63,1.2

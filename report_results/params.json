@@ -1,0 +1,17 @@
+{
+ "d2": {
+  "n_bins": 32
+ },
+ "curves": {
+  "n_times": 128
+ },
+ "silh": {
+  "p": 0,
+  "n_times": 64
+ },
+ "images": {
+  "resolution": 20,
+  "sigma": 1.0
+ },
+ "n_radii": 20
+}
