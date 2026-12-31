@@ -12,7 +12,7 @@ from scipy.sparse import coo_matrix
 from scipy.spatial.distance import pdist, squareform
 
 # Bump this whenever compute_diagrams changes, so old cache entries are ignored.
-DIAGRAM_VERSION = 2
+DIAGRAM_VERSION = 3
 
 COMPLEX_TYPES = ["alpha", "rips"]
 
@@ -57,13 +57,14 @@ class DiagramCache:
     Use cache_dir=None to disable the disk cache.
     """
 
-    def __init__(self, cache_dir=None, complex_type="alpha", max_edge_length=None, field=2):
+    def __init__(self, cache_dir=None, complex_type="alpha", max_edge_length=None, field=2, compact=False):
         if complex_type not in COMPLEX_TYPES:
             raise ValueError(f"Unknown complex_type: {complex_type!r}")
 
         self.complex_type = complex_type
         self.max_edge_length = max_edge_length
         self.field = field
+        self.compact = compact
 
         if max_edge_length is not None and max_edge_length <= 0:
             raise ValueError("max_edge_length must be positive.")
@@ -73,22 +74,31 @@ class DiagramCache:
         self.hits = 0  # number of diagrams loaded from disk
         self.misses = 0  # number of diagrams computed from scratch
 
+    def _prepare(self, dgms):
+        if not self.compact:
+            return dgms
+
+        dgms = [d.astype(np.float32) for d in dgms]
+        return [d[d[:, 1] > d[:, 0]] for d in dgms]
+
     def __call__(self, points):
         key = self._key(points)
         dgms = self._lookup(key)
         if dgms is None:
-            dgms = compute_diagrams(points, self.complex_type, self.field, self.max_edge_length)
+            dgms = self.compute(points)
             self._store(key, dgms)
         return dgms
 
     def compute(self, points):
-        """Diagrams without storing them. For methods that need many diagrams per cloud but keep only a few numbers."""
-        return compute_diagrams(points, self.complex_type, self.field, self.max_edge_length)
+        dgms = compute_diagrams(points, self.complex_type, self.field, self.max_edge_length)
+        return self._prepare(dgms)
 
     def _key(self, points):
         """Calculate a unique key for the point cloud."""
         h = hashlib.sha256()
-        h.update(f"{DIAGRAM_VERSION}|{self.complex_type}|{self.field}|{self.max_edge_length}|{points.dtype}|{points.shape}".encode())
+        h.update(
+            f"{DIAGRAM_VERSION}|{self.complex_type}|{self.field}|{self.max_edge_length}|{self.compact}|{points.dtype}|{points.shape}".encode()
+        )
         h.update(np.ascontiguousarray(points).tobytes())
         return h.hexdigest()
 
@@ -132,4 +142,4 @@ class DiagramCache:
         func = partial(compute_diagrams, complex_type=self.complex_type, field=self.field, max_edge_length=self.max_edge_length)
         mapper = map if pool is None else pool.map
         for key, dgms in zip(todo, mapper(func, todo.values())):
-            self._store(key, dgms)
+            self._store(key, self._prepare(dgms))

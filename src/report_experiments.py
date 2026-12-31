@@ -22,11 +22,11 @@ from pathlib import Path
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-import betti_alpha
 import ball_dictionary
+import betti_alpha
 from ball_dictionary import look_up, make_story
 from classifiers import CLASSIFIERS, BettiRule
-from features import FEATURES, BettiNumbers, FeatureExtractor, RadialPersistence, radial_distances
+from features import FEATURES, BettiNumbers, FeatureExtractor, radial_distances
 from helpers import write_csv
 from make_datasets import CLASSES, HOMOLOGY_CLASSES, HOMOLOGY_LABELS, make_split
 from persistence import DiagramCache, compute_diagrams
@@ -36,9 +36,9 @@ ball_dictionary.CONTAINS[:] = [(story, name) for story, name in ball_dictionary.
 
 OUT = Path(__file__).resolve().parent.parent / "report_results"
 SIZES = (250, 500, 1000, 2000)
-N_TRAIN, N_VAL, N_TEST, N_SETS = 50, 50, 20, 10      # clouds per shape, number of test sets
+N_TRAIN, N_VAL, N_TEST, N_SETS = 50, 50, 20, 10  # clouds per shape, number of test sets
 NOISE = 0.02
-SEED_TRAIN, SEED_VAL, SEED_TEST = 1, 2, 11           # test sets use the seeds 11, 12, ..., 20
+SEED_TRAIN, SEED_VAL, SEED_TEST = 1, 2, 11  # test sets use the seeds 11, 12, ..., 20
 WORKERS = os.cpu_count()
 INNER = ("stats", "curves", "silh", "images", "betti")
 
@@ -88,33 +88,22 @@ def methods(params):
 
 
 # ---------------------------------------------------------------- computing features in parallel
-class SmallCache(DiagramCache):
-    """float32 to save memory; pairs on the diagonal (birth = death) are dropped, also those that rounding makes equal."""
 
-    def _store(self, key, dgms):
-        super()._store(key, small(dgms))
-
-
-CACHE = SmallCache()            # diagrams of the current clouds, only in memory
-EXTRACTORS, CLOUDS = {}, None   # read by the worker processes, which are copies of this process
-
-
-def small(dgms):
-    dgms = [d.astype(np.float32) for d in dgms]
-    return [d[d[:, 1] > d[:, 0]] for d in dgms]
+CACHE = DiagramCache(compact=True)  # diagrams of the current clouds, only in memory
+EXTRACTORS, CLOUDS = {}, None  # read by the worker processes, which are copies of this process
 
 
 def diagrams_after_removals(job):
     i, radii = job
     x, distance = CLOUDS[i], radial_distances(CLOUDS[i])
     rest = [x if r == 0 else x[distance >= r] for r in radii]
-    return [(CACHE._key(p), small(compute_diagrams(p, CACHE.complex_type))) for p in rest if len(p) >= 2]
+    return [(CACHE._key(p), CACHE.compute(p)) for p in rest if len(p) >= 2]
 
 
 def features_of(i):
     row = [np.asarray(e.extract(CLOUDS[i]), dtype=np.float32) for e in EXTRACTORS.values()]
     if len(CACHE._memory) < 100:
-        CACHE._memory.clear()   # test clouds: nothing is needed twice
+        CACHE._memory.clear()  # test clouds: nothing is needed twice
     return row
 
 
@@ -183,6 +172,14 @@ def params_found():
     return json.loads((OUT / "params.json").read_text())
 
 
+def load_cutoffs():
+    path = OUT / "best_cutoffs.json"
+    if not path.exists():
+        raise FileNotFoundError("Betti thresholds have not been selected. Run the cutoffs experiment first.")
+
+    betti_alpha.K1, betti_alpha.K2 = json.loads(path.read_text())
+
+
 # ---------------------------------------------------------------- experiments
 def tune(n_points=500):
     """Every feature extractor separately, with the same random forest, on the validation set."""
@@ -209,7 +206,7 @@ def tune(n_points=500):
     table = {f"{m} {json.dumps(g)}": (m, g) for m, grid in grids.items() for g in grid}
     scores, _ = score(table, [0])
     for m, grid in grids.items():
-        params[m] = max(grid, key=lambda g: scores[f"{m} {json.dumps(g)}"])     # first one wins if equal
+        params[m] = max(grid, key=lambda g: scores[f"{m} {json.dumps(g)}"])  # first one wins if equal
 
     totals = {}
     for n in (5, 10, 20):
@@ -262,8 +259,13 @@ def main_comparison(sizes=SIZES):
         a, b = transform(x_train, keep_diagrams=True), transform(x_test)
         a["stats + counts"], b["stats + counts"] = (np.hstack([f["stats"], f["counts"]]) for f in (a, b))
         a["betti + ball + counts"], b["betti + ball + counts"] = (np.hstack([f["betti + ball"], f["counts"]]) for f in (a, b))
-        np.savez_compressed(OUT / f"features_{n}.npz", y_train=y_train, y_test=y_test,
-                            **{f"train {k}": v for k, v in a.items()}, **{f"test {k}": v for k, v in b.items()})
+        np.savez_compressed(
+            OUT / f"features_{n}.npz",
+            y_train=y_train,
+            y_test=y_test,
+            **{f"train {k}": v for k, v in a.items()},
+            **{f"test {k}": v for k, v in b.items()},
+        )
         pred = {}
         for name in [m for m in a if m != "nearest"]:
             for task, labels in (("shape", y_train), ("homology", HOMOLOGY_LABELS[y_train])):
@@ -320,9 +322,19 @@ def rips(sizes=(100, 200, 300), time_only=(500,)):
     for n in (*sizes, *time_only):
         x, _ = split(n, 0, size=N_TEST if n < 400 else 5)
         for kind in ("alpha", "rips"):
-            t = np.array([one_time((c, kind)) for c in x])            # one cloud at a time, one core
-            rows.append({"points": n, "complex": kind, "what": "seconds", "mean": t.mean(), "std": t.std(ddof=1),
-                         "median": np.median(t), "max": t.max(), "clouds": len(t)})
+            t = np.array([one_time((c, kind)) for c in x])  # one cloud at a time, one core
+            rows.append(
+                {
+                    "points": n,
+                    "complex": kind,
+                    "what": "seconds",
+                    "mean": t.mean(),
+                    "std": t.std(ddof=1),
+                    "median": np.median(t),
+                    "max": t.max(),
+                    "clouds": len(t),
+                }
+            )
             print(*rows[-1].values(), flush=True)
         write_csv(OUT / "rips_time.csv", rows)
     rows = []
@@ -342,9 +354,11 @@ def rips(sizes=(100, 200, 300), time_only=(500,)):
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    if (OUT / "best_cutoffs.json").exists():
-        betti_alpha.K1, betti_alpha.K2 = json.loads((OUT / "best_cutoffs.json").read_text())
-    jobs = {"tune": tune, "cutoffs": cutoffs, "main": main_comparison, "rips": rips, "unseen": unseen, "classifiers": classifiers}
+    jobs = {"cutoffs": cutoffs, "tune": tune, "main": main_comparison, "rips": rips, "unseen": unseen, "classifiers": classifiers}
     for name in sys.argv[1:]:
         print("==", name, flush=True)
+
+        if name in ("tune", "main", "rips"):
+            load_cutoffs()
+
         jobs[name]()
