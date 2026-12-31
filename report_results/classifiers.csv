@@ -7,10 +7,10 @@ counts,rf,81.44,1.29
 counts,extra,82.21,1.56
 counts,svm,78.42,1.4
 counts,knn,76.17,1.72
-stats,rf,89.46,1.56
-stats,extra,90.0,1.27
-stats,svm,88.31,0.95
-stats,knn,84.85,1.27
+stats,rf,89.29,1.61
+stats,extra,89.9,1.21
+stats,svm,88.29,0.98
+stats,knn,84.83,1.13
 curves,rf,89.83,1.09
 curves,extra,91.21,0.83
 curves,svm,86.71,1.07
@@ -29,7 +29,7 @@ betti,svm,18.88,0.32
 betti,knn,18.5,0.5
 stats + ball,rf,98.81,0.38
 stats + ball,extra,99.23,0.41
-stats + ball,svm,98.71,0.44
+stats + ball,svm,98.67,0.45
 stats + ball,knn,93.87,1.04
 curves + ball,rf,98.27,0.37
 curves + ball,extra,98.81,0.43

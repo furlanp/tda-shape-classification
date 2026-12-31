@@ -1,0 +1,125 @@
+== main
+250 shape d2                     95.71 +- 0.71
+250 homology d2                  97.60 +- 0.58
+250 shape counts                 73.52 +- 1.37
+250 homology counts              82.52 +- 1.73
+250 shape stats                  87.27 +- 1.52
+250 homology stats               97.33 +- 0.37
+250 shape curves                 86.63 +- 1.22
+250 homology curves              98.48 +- 0.47
+250 shape silh                   85.33 +- 1.13
+250 homology silh                97.46 +- 0.39
+250 shape images                 91.85 +- 0.84
+250 homology images              98.54 +- 0.46
+250 shape betti                  15.85 +- 0.45
+250 homology betti               76.35 +- 0.70
+250 shape stats + ball           98.58 +- 0.36
+250 homology stats + ball        99.08 +- 0.31
+250 shape curves + ball          96.52 +- 0.75
+250 homology curves + ball       98.65 +- 0.43
+250 shape silh + ball            96.00 +- 0.63
+250 homology silh + ball         97.92 +- 0.49
+250 shape images + ball          98.48 +- 0.54
+250 homology images + ball       99.25 +- 0.31
+250 shape betti + ball           78.35 +- 0.93
+250 homology betti + ball        87.62 +- 1.22
+250 shape stats + counts         96.19 +- 0.68
+250 homology stats + counts      99.10 +- 0.22
+250 shape betti + ball + counts  88.77 +- 1.19
+250 homology betti + ball + counts 95.27 +- 0.69
+250 shape dictionary             44.37 +- 1.14
+250 homology estimate            75.90 +- 0.59
+250 done in 2.9 min
+500 shape d2                     97.52 +- 0.52
+500 homology d2                  98.19 +- 0.56
+500 shape counts                 81.44 +- 1.29
+500 homology counts              86.04 +- 0.93
+500 shape stats                  89.29 +- 1.61
+500 homology stats               98.02 +- 0.57
+500 shape curves                 89.83 +- 1.09
+500 homology curves              99.46 +- 0.25
+500 shape silh                   90.12 +- 1.06
+500 homology silh                99.23 +- 0.35
+500 shape images                 94.00 +- 0.65
+500 homology images              99.52 +- 0.24
+500 shape betti                  18.88 +- 0.32
+500 homology betti               89.40 +- 0.99
+500 shape stats + ball           98.81 +- 0.38
+500 homology stats + ball        99.44 +- 0.28
+500 shape curves + ball          98.27 +- 0.37
+500 homology curves + ball       99.58 +- 0.34
+500 shape silh + ball            97.87 +- 0.79
+500 homology silh + ball         99.38 +- 0.31
+500 shape images + ball          99.46 +- 0.41
+500 homology images + ball       99.85 +- 0.22
+500 shape betti + ball           84.88 +- 0.87
+500 homology betti + ball        94.46 +- 1.14
+500 shape stats + counts         96.63 +- 0.45
+500 homology stats + counts      99.37 +- 0.34
+500 shape betti + ball + counts  94.58 +- 1.18
+500 homology betti + ball + counts 98.10 +- 0.54
+500 shape dictionary             63.62 +- 1.07
+500 homology estimate            85.81 +- 0.94
+500 done in 5.6 min
+1000 shape d2                     98.79 +- 0.69
+1000 homology d2                  99.04 +- 0.35
+1000 shape counts                 86.27 +- 1.54
+1000 homology counts              89.54 +- 0.90
+1000 shape stats                  89.44 +- 1.11
+1000 homology stats               97.73 +- 0.82
+1000 shape curves                 91.31 +- 1.30
+1000 homology curves              99.90 +- 0.14
+1000 shape silh                   89.81 +- 1.34
+1000 homology silh                99.77 +- 0.15
+1000 shape images                 93.96 +- 0.78
+1000 homology images              99.69 +- 0.24
+1000 shape betti                  19.38 +- 0.18
+1000 homology betti               96.48 +- 0.47
+1000 shape stats + ball           99.37 +- 0.34
+1000 homology stats + ball        99.67 +- 0.22
+1000 shape curves + ball          99.27 +- 0.46
+1000 homology curves + ball       99.88 +- 0.19
+1000 shape silh + ball            98.87 +- 0.44
+1000 homology silh + ball         99.73 +- 0.16
+1000 shape images + ball          99.77 +- 0.27
+1000 homology images + ball       99.96 +- 0.12
+1000 shape betti + ball           86.75 +- 0.86
+1000 homology betti + ball        98.79 +- 0.44
+1000 shape stats + counts         98.44 +- 0.39
+1000 homology stats + counts      99.62 +- 0.33
+1000 shape betti + ball + counts  96.71 +- 0.73
+1000 homology betti + ball + counts 99.04 +- 0.37
+1000 shape dictionary             77.12 +- 0.88
+1000 homology estimate            95.75 +- 0.60
+1000 done in 11.5 min
+2000 shape d2                     99.50 +- 0.27
+2000 homology d2                  99.40 +- 0.28
+2000 shape counts                 87.98 +- 1.34
+2000 homology counts              89.56 +- 1.36
+2000 shape stats                  91.12 +- 0.74
+2000 homology stats               98.38 +- 0.76
+2000 shape curves                 92.06 +- 1.14
+2000 homology curves              99.98 +- 0.06
+2000 shape silh                   91.69 +- 0.92
+2000 homology silh                99.73 +- 0.26
+2000 shape images                 95.87 +- 0.61
+2000 homology images              99.88 +- 0.16
+2000 shape betti                  19.33 +- 0.21
+2000 homology betti               97.00 +- 0.57
+2000 shape stats + ball           99.54 +- 0.29
+2000 homology stats + ball        99.54 +- 0.24
+2000 shape curves + ball          99.50 +- 0.27
+2000 homology curves + ball       99.98 +- 0.06
+2000 shape silh + ball            99.35 +- 0.29
+2000 homology silh + ball         99.85 +- 0.15
+2000 shape images + ball          99.94 +- 0.13
+2000 homology images + ball       99.94 +- 0.13
+2000 shape betti + ball           87.58 +- 1.04
+2000 homology betti + ball        98.92 +- 0.29
+2000 shape stats + counts         98.94 +- 0.40
+2000 homology stats + counts      99.46 +- 0.30
+2000 shape betti + ball + counts  98.25 +- 0.34
+2000 homology betti + ball + counts 99.77 +- 0.08
+2000 shape dictionary             81.08 +- 0.71
+2000 homology estimate            96.50 +- 0.74
+2000 done in 29.9 min
