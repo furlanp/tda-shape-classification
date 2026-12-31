@@ -1,0 +1,1216 @@
+true,method_A,method_B,both_wrong,same_wrong_label,different_wrong_labels,same_pct_of_both_wrong
+ALL,Statistics,Betti curves,305,240,65,78.68852459016394
+ALL,Statistics,Silhouettes,318,251,67,78.93081761006289
+ALL,Statistics,Images,209,152,57,72.72727272727273
+ALL,Statistics,Statistics + ball,57,49,8,85.96491228070175
+ALL,Statistics,Betti curves + ball,33,24,9,72.72727272727273
+ALL,Statistics,Silhouettes + ball,38,31,7,81.57894736842105
+ALL,Statistics,Images + ball,20,17,3,85.0
+ALL,Statistics,D2,47,25,22,53.191489361702125
+ALL,Statistics,Radial fractions,133,33,100,24.81203007518797
+ALL,Betti curves,Silhouettes,364,330,34,90.65934065934066
+ALL,Betti curves,Images,214,168,46,78.50467289719626
+ALL,Betti curves,Statistics + ball,31,26,5,83.87096774193549
+ALL,Betti curves,Betti curves + ball,47,30,17,63.829787234042556
+ALL,Betti curves,Silhouettes + ball,35,21,14,60.0
+ALL,Betti curves,Images + ball,19,16,3,84.21052631578948
+ALL,Betti curves,D2,39,30,9,76.92307692307692
+ALL,Betti curves,Radial fractions,137,38,99,27.73722627737226
+ALL,Silhouettes,Images,234,190,44,81.19658119658119
+ALL,Silhouettes,Statistics + ball,36,28,8,77.77777777777777
+ALL,Silhouettes,Betti curves + ball,37,19,18,51.351351351351354
+ALL,Silhouettes,Silhouettes + ball,59,44,15,74.57627118644068
+ALL,Silhouettes,Images + ball,14,11,3,78.57142857142857
+ALL,Silhouettes,D2,34,23,11,67.6470588235294
+ALL,Silhouettes,Radial fractions,123,37,86,30.08130081300813
+ALL,Images,Statistics + ball,18,13,5,72.22222222222223
+ALL,Images,Betti curves + ball,11,8,3,72.72727272727273
+ALL,Images,Silhouettes + ball,20,12,8,60.0
+ALL,Images,Images + ball,16,12,4,75.0
+ALL,Images,D2,28,22,6,78.57142857142857
+ALL,Images,Radial fractions,67,26,41,38.80597014925373
+ALL,Statistics + ball,Betti curves + ball,25,23,2,92.0
+ALL,Statistics + ball,Silhouettes + ball,31,29,2,93.54838709677419
+ALL,Statistics + ball,Images + ball,17,16,1,94.11764705882354
+ALL,Statistics + ball,D2,13,11,2,84.61538461538461
+ALL,Statistics + ball,Radial fractions,35,22,13,62.857142857142854
+ALL,Betti curves + ball,Silhouettes + ball,53,48,5,90.56603773584905
+ALL,Betti curves + ball,Images + ball,14,13,1,92.85714285714286
+ALL,Betti curves + ball,D2,19,19,0,100.0
+ALL,Betti curves + ball,Radial fractions,68,34,34,50.0
+ALL,Silhouettes + ball,Images + ball,17,15,2,88.23529411764706
+ALL,Silhouettes + ball,D2,19,16,3,84.21052631578948
+ALL,Silhouettes + ball,Radial fractions,60,39,21,65.0
+ALL,Images + ball,D2,8,8,0,100.0
+ALL,Images + ball,Radial fractions,22,12,10,54.54545454545455
+ALL,D2,Radial fractions,74,39,35,52.7027027027027
+line,Statistics,Betti curves,0,0,0,
+line,Statistics,Silhouettes,0,0,0,
+line,Statistics,Images,0,0,0,
+line,Statistics,Statistics + ball,0,0,0,
+line,Statistics,Betti curves + ball,0,0,0,
+line,Statistics,Silhouettes + ball,0,0,0,
+line,Statistics,Images + ball,0,0,0,
+line,Statistics,D2,0,0,0,
+line,Statistics,Radial fractions,0,0,0,
+line,Betti curves,Silhouettes,0,0,0,
+line,Betti curves,Images,0,0,0,
+line,Betti curves,Statistics + ball,0,0,0,
+line,Betti curves,Betti curves + ball,0,0,0,
+line,Betti curves,Silhouettes + ball,0,0,0,
+line,Betti curves,Images + ball,0,0,0,
+line,Betti curves,D2,0,0,0,
+line,Betti curves,Radial fractions,0,0,0,
+line,Silhouettes,Images,0,0,0,
+line,Silhouettes,Statistics + ball,0,0,0,
+line,Silhouettes,Betti curves + ball,0,0,0,
+line,Silhouettes,Silhouettes + ball,0,0,0,
+line,Silhouettes,Images + ball,0,0,0,
+line,Silhouettes,D2,0,0,0,
+line,Silhouettes,Radial fractions,0,0,0,
+line,Images,Statistics + ball,0,0,0,
+line,Images,Betti curves + ball,0,0,0,
+line,Images,Silhouettes + ball,0,0,0,
+line,Images,Images + ball,0,0,0,
+line,Images,D2,0,0,0,
+line,Images,Radial fractions,0,0,0,
+line,Statistics + ball,Betti curves + ball,0,0,0,
+line,Statistics + ball,Silhouettes + ball,0,0,0,
+line,Statistics + ball,Images + ball,0,0,0,
+line,Statistics + ball,D2,0,0,0,
+line,Statistics + ball,Radial fractions,0,0,0,
+line,Betti curves + ball,Silhouettes + ball,0,0,0,
+line,Betti curves + ball,Images + ball,0,0,0,
+line,Betti curves + ball,D2,0,0,0,
+line,Betti curves + ball,Radial fractions,0,0,0,
+line,Silhouettes + ball,Images + ball,0,0,0,
+line,Silhouettes + ball,D2,0,0,0,
+line,Silhouettes + ball,Radial fractions,0,0,0,
+line,Images + ball,D2,0,0,0,
+line,Images + ball,Radial fractions,0,0,0,
+line,D2,Radial fractions,0,0,0,
+circle,Statistics,Betti curves,0,0,0,
+circle,Statistics,Silhouettes,0,0,0,
+circle,Statistics,Images,0,0,0,
+circle,Statistics,Statistics + ball,0,0,0,
+circle,Statistics,Betti curves + ball,0,0,0,
+circle,Statistics,Silhouettes + ball,0,0,0,
+circle,Statistics,Images + ball,0,0,0,
+circle,Statistics,D2,0,0,0,
+circle,Statistics,Radial fractions,0,0,0,
+circle,Betti curves,Silhouettes,0,0,0,
+circle,Betti curves,Images,0,0,0,
+circle,Betti curves,Statistics + ball,0,0,0,
+circle,Betti curves,Betti curves + ball,0,0,0,
+circle,Betti curves,Silhouettes + ball,0,0,0,
+circle,Betti curves,Images + ball,0,0,0,
+circle,Betti curves,D2,0,0,0,
+circle,Betti curves,Radial fractions,0,0,0,
+circle,Silhouettes,Images,0,0,0,
+circle,Silhouettes,Statistics + ball,0,0,0,
+circle,Silhouettes,Betti curves + ball,0,0,0,
+circle,Silhouettes,Silhouettes + ball,0,0,0,
+circle,Silhouettes,Images + ball,0,0,0,
+circle,Silhouettes,D2,0,0,0,
+circle,Silhouettes,Radial fractions,0,0,0,
+circle,Images,Statistics + ball,0,0,0,
+circle,Images,Betti curves + ball,0,0,0,
+circle,Images,Silhouettes + ball,0,0,0,
+circle,Images,Images + ball,0,0,0,
+circle,Images,D2,0,0,0,
+circle,Images,Radial fractions,0,0,0,
+circle,Statistics + ball,Betti curves + ball,0,0,0,
+circle,Statistics + ball,Silhouettes + ball,0,0,0,
+circle,Statistics + ball,Images + ball,0,0,0,
+circle,Statistics + ball,D2,0,0,0,
+circle,Statistics + ball,Radial fractions,0,0,0,
+circle,Betti curves + ball,Silhouettes + ball,0,0,0,
+circle,Betti curves + ball,Images + ball,0,0,0,
+circle,Betti curves + ball,D2,0,0,0,
+circle,Betti curves + ball,Radial fractions,0,0,0,
+circle,Silhouettes + ball,Images + ball,0,0,0,
+circle,Silhouettes + ball,D2,0,0,0,
+circle,Silhouettes + ball,Radial fractions,0,0,0,
+circle,Images + ball,D2,0,0,0,
+circle,Images + ball,Radial fractions,0,0,0,
+circle,D2,Radial fractions,0,0,0,
+disk,Statistics,Betti curves,0,0,0,
+disk,Statistics,Silhouettes,0,0,0,
+disk,Statistics,Images,0,0,0,
+disk,Statistics,Statistics + ball,0,0,0,
+disk,Statistics,Betti curves + ball,0,0,0,
+disk,Statistics,Silhouettes + ball,0,0,0,
+disk,Statistics,Images + ball,0,0,0,
+disk,Statistics,D2,0,0,0,
+disk,Statistics,Radial fractions,0,0,0,
+disk,Betti curves,Silhouettes,0,0,0,
+disk,Betti curves,Images,0,0,0,
+disk,Betti curves,Statistics + ball,0,0,0,
+disk,Betti curves,Betti curves + ball,0,0,0,
+disk,Betti curves,Silhouettes + ball,0,0,0,
+disk,Betti curves,Images + ball,0,0,0,
+disk,Betti curves,D2,0,0,0,
+disk,Betti curves,Radial fractions,0,0,0,
+disk,Silhouettes,Images,0,0,0,
+disk,Silhouettes,Statistics + ball,0,0,0,
+disk,Silhouettes,Betti curves + ball,0,0,0,
+disk,Silhouettes,Silhouettes + ball,0,0,0,
+disk,Silhouettes,Images + ball,0,0,0,
+disk,Silhouettes,D2,0,0,0,
+disk,Silhouettes,Radial fractions,0,0,0,
+disk,Images,Statistics + ball,0,0,0,
+disk,Images,Betti curves + ball,0,0,0,
+disk,Images,Silhouettes + ball,0,0,0,
+disk,Images,Images + ball,0,0,0,
+disk,Images,D2,0,0,0,
+disk,Images,Radial fractions,0,0,0,
+disk,Statistics + ball,Betti curves + ball,0,0,0,
+disk,Statistics + ball,Silhouettes + ball,0,0,0,
+disk,Statistics + ball,Images + ball,0,0,0,
+disk,Statistics + ball,D2,0,0,0,
+disk,Statistics + ball,Radial fractions,0,0,0,
+disk,Betti curves + ball,Silhouettes + ball,0,0,0,
+disk,Betti curves + ball,Images + ball,0,0,0,
+disk,Betti curves + ball,D2,0,0,0,
+disk,Betti curves + ball,Radial fractions,0,0,0,
+disk,Silhouettes + ball,Images + ball,0,0,0,
+disk,Silhouettes + ball,D2,0,0,0,
+disk,Silhouettes + ball,Radial fractions,0,0,0,
+disk,Images + ball,D2,0,0,0,
+disk,Images + ball,Radial fractions,0,0,0,
+disk,D2,Radial fractions,5,5,0,100.0
+ball,Statistics,Betti curves,16,14,2,87.5
+ball,Statistics,Silhouettes,17,15,2,88.23529411764706
+ball,Statistics,Images,5,2,3,40.0
+ball,Statistics,Statistics + ball,0,0,0,
+ball,Statistics,Betti curves + ball,0,0,0,
+ball,Statistics,Silhouettes + ball,0,0,0,
+ball,Statistics,Images + ball,0,0,0,
+ball,Statistics,D2,0,0,0,
+ball,Statistics,Radial fractions,0,0,0,
+ball,Betti curves,Silhouettes,14,13,1,92.85714285714286
+ball,Betti curves,Images,4,2,2,50.0
+ball,Betti curves,Statistics + ball,0,0,0,
+ball,Betti curves,Betti curves + ball,0,0,0,
+ball,Betti curves,Silhouettes + ball,0,0,0,
+ball,Betti curves,Images + ball,0,0,0,
+ball,Betti curves,D2,0,0,0,
+ball,Betti curves,Radial fractions,0,0,0,
+ball,Silhouettes,Images,5,3,2,60.0
+ball,Silhouettes,Statistics + ball,0,0,0,
+ball,Silhouettes,Betti curves + ball,0,0,0,
+ball,Silhouettes,Silhouettes + ball,0,0,0,
+ball,Silhouettes,Images + ball,0,0,0,
+ball,Silhouettes,D2,0,0,0,
+ball,Silhouettes,Radial fractions,0,0,0,
+ball,Images,Statistics + ball,0,0,0,
+ball,Images,Betti curves + ball,0,0,0,
+ball,Images,Silhouettes + ball,0,0,0,
+ball,Images,Images + ball,0,0,0,
+ball,Images,D2,0,0,0,
+ball,Images,Radial fractions,0,0,0,
+ball,Statistics + ball,Betti curves + ball,0,0,0,
+ball,Statistics + ball,Silhouettes + ball,0,0,0,
+ball,Statistics + ball,Images + ball,0,0,0,
+ball,Statistics + ball,D2,0,0,0,
+ball,Statistics + ball,Radial fractions,0,0,0,
+ball,Betti curves + ball,Silhouettes + ball,0,0,0,
+ball,Betti curves + ball,Images + ball,0,0,0,
+ball,Betti curves + ball,D2,0,0,0,
+ball,Betti curves + ball,Radial fractions,0,0,0,
+ball,Silhouettes + ball,Images + ball,0,0,0,
+ball,Silhouettes + ball,D2,0,0,0,
+ball,Silhouettes + ball,Radial fractions,0,0,0,
+ball,Images + ball,D2,0,0,0,
+ball,Images + ball,Radial fractions,0,0,0,
+ball,D2,Radial fractions,0,0,0,
+sphere,Statistics,Betti curves,0,0,0,
+sphere,Statistics,Silhouettes,0,0,0,
+sphere,Statistics,Images,0,0,0,
+sphere,Statistics,Statistics + ball,0,0,0,
+sphere,Statistics,Betti curves + ball,0,0,0,
+sphere,Statistics,Silhouettes + ball,0,0,0,
+sphere,Statistics,Images + ball,0,0,0,
+sphere,Statistics,D2,0,0,0,
+sphere,Statistics,Radial fractions,0,0,0,
+sphere,Betti curves,Silhouettes,0,0,0,
+sphere,Betti curves,Images,0,0,0,
+sphere,Betti curves,Statistics + ball,0,0,0,
+sphere,Betti curves,Betti curves + ball,0,0,0,
+sphere,Betti curves,Silhouettes + ball,0,0,0,
+sphere,Betti curves,Images + ball,0,0,0,
+sphere,Betti curves,D2,0,0,0,
+sphere,Betti curves,Radial fractions,0,0,0,
+sphere,Silhouettes,Images,0,0,0,
+sphere,Silhouettes,Statistics + ball,0,0,0,
+sphere,Silhouettes,Betti curves + ball,0,0,0,
+sphere,Silhouettes,Silhouettes + ball,0,0,0,
+sphere,Silhouettes,Images + ball,0,0,0,
+sphere,Silhouettes,D2,0,0,0,
+sphere,Silhouettes,Radial fractions,0,0,0,
+sphere,Images,Statistics + ball,0,0,0,
+sphere,Images,Betti curves + ball,0,0,0,
+sphere,Images,Silhouettes + ball,0,0,0,
+sphere,Images,Images + ball,0,0,0,
+sphere,Images,D2,0,0,0,
+sphere,Images,Radial fractions,0,0,0,
+sphere,Statistics + ball,Betti curves + ball,0,0,0,
+sphere,Statistics + ball,Silhouettes + ball,0,0,0,
+sphere,Statistics + ball,Images + ball,0,0,0,
+sphere,Statistics + ball,D2,0,0,0,
+sphere,Statistics + ball,Radial fractions,0,0,0,
+sphere,Betti curves + ball,Silhouettes + ball,0,0,0,
+sphere,Betti curves + ball,Images + ball,0,0,0,
+sphere,Betti curves + ball,D2,0,0,0,
+sphere,Betti curves + ball,Radial fractions,0,0,0,
+sphere,Silhouettes + ball,Images + ball,0,0,0,
+sphere,Silhouettes + ball,D2,0,0,0,
+sphere,Silhouettes + ball,Radial fractions,0,0,0,
+sphere,Images + ball,D2,0,0,0,
+sphere,Images + ball,Radial fractions,0,0,0,
+sphere,D2,Radial fractions,0,0,0,
+cube,Statistics,Betti curves,18,18,0,100.0
+cube,Statistics,Silhouettes,17,17,0,100.0
+cube,Statistics,Images,9,8,1,88.88888888888889
+cube,Statistics,Statistics + ball,1,1,0,100.0
+cube,Statistics,Betti curves + ball,1,1,0,100.0
+cube,Statistics,Silhouettes + ball,1,1,0,100.0
+cube,Statistics,Images + ball,3,3,0,100.0
+cube,Statistics,D2,2,1,1,50.0
+cube,Statistics,Radial fractions,10,9,1,90.0
+cube,Betti curves,Silhouettes,16,16,0,100.0
+cube,Betti curves,Images,10,9,1,90.0
+cube,Betti curves,Statistics + ball,1,1,0,100.0
+cube,Betti curves,Betti curves + ball,0,0,0,
+cube,Betti curves,Silhouettes + ball,1,1,0,100.0
+cube,Betti curves,Images + ball,2,2,0,100.0
+cube,Betti curves,D2,1,1,0,100.0
+cube,Betti curves,Radial fractions,5,4,1,80.0
+cube,Silhouettes,Images,12,11,1,91.66666666666667
+cube,Silhouettes,Statistics + ball,1,1,0,100.0
+cube,Silhouettes,Betti curves + ball,0,0,0,
+cube,Silhouettes,Silhouettes + ball,1,1,0,100.0
+cube,Silhouettes,Images + ball,2,2,0,100.0
+cube,Silhouettes,D2,2,1,1,50.0
+cube,Silhouettes,Radial fractions,7,7,0,100.0
+cube,Images,Statistics + ball,0,0,0,
+cube,Images,Betti curves + ball,0,0,0,
+cube,Images,Silhouettes + ball,0,0,0,
+cube,Images,Images + ball,1,1,0,100.0
+cube,Images,D2,2,1,1,50.0
+cube,Images,Radial fractions,6,6,0,100.0
+cube,Statistics + ball,Betti curves + ball,1,1,0,100.0
+cube,Statistics + ball,Silhouettes + ball,2,2,0,100.0
+cube,Statistics + ball,Images + ball,2,2,0,100.0
+cube,Statistics + ball,D2,0,0,0,
+cube,Statistics + ball,Radial fractions,2,2,0,100.0
+cube,Betti curves + ball,Silhouettes + ball,1,1,0,100.0
+cube,Betti curves + ball,Images + ball,1,1,0,100.0
+cube,Betti curves + ball,D2,0,0,0,
+cube,Betti curves + ball,Radial fractions,1,1,0,100.0
+cube,Silhouettes + ball,Images + ball,2,2,0,100.0
+cube,Silhouettes + ball,D2,0,0,0,
+cube,Silhouettes + ball,Radial fractions,2,2,0,100.0
+cube,Images + ball,D2,0,0,0,
+cube,Images + ball,Radial fractions,4,4,0,100.0
+cube,D2,Radial fractions,1,1,0,100.0
+solid_ellipsoid,Statistics,Betti curves,48,29,19,60.416666666666664
+solid_ellipsoid,Statistics,Silhouettes,48,31,17,64.58333333333333
+solid_ellipsoid,Statistics,Images,50,30,20,60.0
+solid_ellipsoid,Statistics,Statistics + ball,1,0,1,0.0
+solid_ellipsoid,Statistics,Betti curves + ball,0,0,0,
+solid_ellipsoid,Statistics,Silhouettes + ball,2,1,1,50.0
+solid_ellipsoid,Statistics,Images + ball,0,0,0,
+solid_ellipsoid,Statistics,D2,3,2,1,66.66666666666667
+solid_ellipsoid,Statistics,Radial fractions,21,5,16,23.80952380952381
+solid_ellipsoid,Betti curves,Silhouettes,68,65,3,95.58823529411765
+solid_ellipsoid,Betti curves,Images,60,46,14,76.66666666666667
+solid_ellipsoid,Betti curves,Statistics + ball,1,0,1,0.0
+solid_ellipsoid,Betti curves,Betti curves + ball,0,0,0,
+solid_ellipsoid,Betti curves,Silhouettes + ball,1,0,1,0.0
+solid_ellipsoid,Betti curves,Images + ball,0,0,0,
+solid_ellipsoid,Betti curves,D2,4,3,1,75.0
+solid_ellipsoid,Betti curves,Radial fractions,24,9,15,37.5
+solid_ellipsoid,Silhouettes,Images,65,47,18,72.3076923076923
+solid_ellipsoid,Silhouettes,Statistics + ball,1,0,1,0.0
+solid_ellipsoid,Silhouettes,Betti curves + ball,0,0,0,
+solid_ellipsoid,Silhouettes,Silhouettes + ball,2,1,1,50.0
+solid_ellipsoid,Silhouettes,Images + ball,0,0,0,
+solid_ellipsoid,Silhouettes,D2,4,3,1,75.0
+solid_ellipsoid,Silhouettes,Radial fractions,25,9,16,36.0
+solid_ellipsoid,Images,Statistics + ball,1,0,1,0.0
+solid_ellipsoid,Images,Betti curves + ball,0,0,0,
+solid_ellipsoid,Images,Silhouettes + ball,2,1,1,50.0
+solid_ellipsoid,Images,Images + ball,0,0,0,
+solid_ellipsoid,Images,D2,4,3,1,75.0
+solid_ellipsoid,Images,Radial fractions,24,10,14,41.666666666666664
+solid_ellipsoid,Statistics + ball,Betti curves + ball,0,0,0,
+solid_ellipsoid,Statistics + ball,Silhouettes + ball,1,1,0,100.0
+solid_ellipsoid,Statistics + ball,Images + ball,0,0,0,
+solid_ellipsoid,Statistics + ball,D2,0,0,0,
+solid_ellipsoid,Statistics + ball,Radial fractions,0,0,0,
+solid_ellipsoid,Betti curves + ball,Silhouettes + ball,0,0,0,
+solid_ellipsoid,Betti curves + ball,Images + ball,0,0,0,
+solid_ellipsoid,Betti curves + ball,D2,0,0,0,
+solid_ellipsoid,Betti curves + ball,Radial fractions,0,0,0,
+solid_ellipsoid,Silhouettes + ball,Images + ball,0,0,0,
+solid_ellipsoid,Silhouettes + ball,D2,0,0,0,
+solid_ellipsoid,Silhouettes + ball,Radial fractions,1,1,0,100.0
+solid_ellipsoid,Images + ball,D2,0,0,0,
+solid_ellipsoid,Images + ball,Radial fractions,0,0,0,
+solid_ellipsoid,D2,Radial fractions,4,3,1,75.0
+torus,Statistics,Betti curves,17,14,3,82.3529411764706
+torus,Statistics,Silhouettes,23,18,5,78.26086956521739
+torus,Statistics,Images,10,9,1,90.0
+torus,Statistics,Statistics + ball,28,28,0,100.0
+torus,Statistics,Betti curves + ball,15,14,1,93.33333333333333
+torus,Statistics,Silhouettes + ball,20,17,3,85.0
+torus,Statistics,Images + ball,7,7,0,100.0
+torus,Statistics,D2,2,2,0,100.0
+torus,Statistics,Radial fractions,13,8,5,61.53846153846154
+torus,Betti curves,Silhouettes,17,16,1,94.11764705882354
+torus,Betti curves,Images,8,6,2,75.0
+torus,Betti curves,Statistics + ball,15,13,2,86.66666666666667
+torus,Betti curves,Betti curves + ball,13,10,3,76.92307692307692
+torus,Betti curves,Silhouettes + ball,17,10,7,58.8235294117647
+torus,Betti curves,Images + ball,7,6,1,85.71428571428571
+torus,Betti curves,D2,2,2,0,100.0
+torus,Betti curves,Radial fractions,9,4,5,44.44444444444444
+torus,Silhouettes,Images,10,7,3,70.0
+torus,Silhouettes,Statistics + ball,21,18,3,85.71428571428571
+torus,Silhouettes,Betti curves + ball,14,11,3,78.57142857142857
+torus,Silhouettes,Silhouettes + ball,31,24,7,77.41935483870968
+torus,Silhouettes,Images + ball,6,5,1,83.33333333333333
+torus,Silhouettes,D2,3,2,1,66.66666666666667
+torus,Silhouettes,Radial fractions,13,7,6,53.84615384615385
+torus,Images,Statistics + ball,10,9,1,90.0
+torus,Images,Betti curves + ball,6,5,1,83.33333333333333
+torus,Images,Silhouettes + ball,10,7,3,70.0
+torus,Images,Images + ball,6,6,0,100.0
+torus,Images,D2,2,2,0,100.0
+torus,Images,Radial fractions,6,2,4,33.333333333333336
+torus,Statistics + ball,Betti curves + ball,13,12,1,92.3076923076923
+torus,Statistics + ball,Silhouettes + ball,18,16,2,88.88888888888889
+torus,Statistics + ball,Images + ball,7,7,0,100.0
+torus,Statistics + ball,D2,2,2,0,100.0
+torus,Statistics + ball,Radial fractions,13,8,5,61.53846153846154
+torus,Betti curves + ball,Silhouettes + ball,17,16,1,94.11764705882354
+torus,Betti curves + ball,Images + ball,6,5,1,83.33333333333333
+torus,Betti curves + ball,D2,2,2,0,100.0
+torus,Betti curves + ball,Radial fractions,14,7,7,50.0
+torus,Silhouettes + ball,Images + ball,6,5,1,83.33333333333333
+torus,Silhouettes + ball,D2,2,2,0,100.0
+torus,Silhouettes + ball,Radial fractions,15,9,6,60.0
+torus,Images + ball,D2,2,2,0,100.0
+torus,Images + ball,Radial fractions,6,2,4,33.333333333333336
+torus,D2,Radial fractions,2,1,1,50.0
+annulus,Statistics,Betti curves,0,0,0,
+annulus,Statistics,Silhouettes,1,1,0,100.0
+annulus,Statistics,Images,13,12,1,92.3076923076923
+annulus,Statistics,Statistics + ball,0,0,0,
+annulus,Statistics,Betti curves + ball,0,0,0,
+annulus,Statistics,Silhouettes + ball,2,2,0,100.0
+annulus,Statistics,Images + ball,2,1,1,50.0
+annulus,Statistics,D2,4,1,3,25.0
+annulus,Statistics,Radial fractions,9,0,9,0.0
+annulus,Betti curves,Silhouettes,0,0,0,
+annulus,Betti curves,Images,0,0,0,
+annulus,Betti curves,Statistics + ball,0,0,0,
+annulus,Betti curves,Betti curves + ball,0,0,0,
+annulus,Betti curves,Silhouettes + ball,0,0,0,
+annulus,Betti curves,Images + ball,0,0,0,
+annulus,Betti curves,D2,0,0,0,
+annulus,Betti curves,Radial fractions,0,0,0,
+annulus,Silhouettes,Images,1,1,0,100.0
+annulus,Silhouettes,Statistics + ball,0,0,0,
+annulus,Silhouettes,Betti curves + ball,0,0,0,
+annulus,Silhouettes,Silhouettes + ball,1,1,0,100.0
+annulus,Silhouettes,Images + ball,0,0,0,
+annulus,Silhouettes,D2,1,0,1,0.0
+annulus,Silhouettes,Radial fractions,0,0,0,
+annulus,Images,Statistics + ball,0,0,0,
+annulus,Images,Betti curves + ball,0,0,0,
+annulus,Images,Silhouettes + ball,2,2,0,100.0
+annulus,Images,Images + ball,3,0,3,0.0
+annulus,Images,D2,5,1,4,20.0
+annulus,Images,Radial fractions,1,0,1,0.0
+annulus,Statistics + ball,Betti curves + ball,0,0,0,
+annulus,Statistics + ball,Silhouettes + ball,0,0,0,
+annulus,Statistics + ball,Images + ball,0,0,0,
+annulus,Statistics + ball,D2,0,0,0,
+annulus,Statistics + ball,Radial fractions,0,0,0,
+annulus,Betti curves + ball,Silhouettes + ball,0,0,0,
+annulus,Betti curves + ball,Images + ball,0,0,0,
+annulus,Betti curves + ball,D2,0,0,0,
+annulus,Betti curves + ball,Radial fractions,1,0,1,0.0
+annulus,Silhouettes + ball,Images + ball,1,0,1,0.0
+annulus,Silhouettes + ball,D2,2,0,2,0.0
+annulus,Silhouettes + ball,Radial fractions,2,0,2,0.0
+annulus,Images + ball,D2,2,2,0,100.0
+annulus,Images + ball,Radial fractions,1,0,1,0.0
+annulus,D2,Radial fractions,1,0,1,0.0
+pyramid,Statistics,Betti curves,0,0,0,
+pyramid,Statistics,Silhouettes,0,0,0,
+pyramid,Statistics,Images,2,2,0,100.0
+pyramid,Statistics,Statistics + ball,0,0,0,
+pyramid,Statistics,Betti curves + ball,0,0,0,
+pyramid,Statistics,Silhouettes + ball,0,0,0,
+pyramid,Statistics,Images + ball,0,0,0,
+pyramid,Statistics,D2,0,0,0,
+pyramid,Statistics,Radial fractions,1,1,0,100.0
+pyramid,Betti curves,Silhouettes,5,5,0,100.0
+pyramid,Betti curves,Images,2,2,0,100.0
+pyramid,Betti curves,Statistics + ball,1,1,0,100.0
+pyramid,Betti curves,Betti curves + ball,0,0,0,
+pyramid,Betti curves,Silhouettes + ball,1,1,0,100.0
+pyramid,Betti curves,Images + ball,1,1,0,100.0
+pyramid,Betti curves,D2,1,1,0,100.0
+pyramid,Betti curves,Radial fractions,1,1,0,100.0
+pyramid,Silhouettes,Images,4,4,0,100.0
+pyramid,Silhouettes,Statistics + ball,1,1,0,100.0
+pyramid,Silhouettes,Betti curves + ball,0,0,0,
+pyramid,Silhouettes,Silhouettes + ball,1,1,0,100.0
+pyramid,Silhouettes,Images + ball,1,1,0,100.0
+pyramid,Silhouettes,D2,1,1,0,100.0
+pyramid,Silhouettes,Radial fractions,1,1,0,100.0
+pyramid,Images,Statistics + ball,0,0,0,
+pyramid,Images,Betti curves + ball,0,0,0,
+pyramid,Images,Silhouettes + ball,0,0,0,
+pyramid,Images,Images + ball,0,0,0,
+pyramid,Images,D2,1,1,0,100.0
+pyramid,Images,Radial fractions,1,1,0,100.0
+pyramid,Statistics + ball,Betti curves + ball,1,1,0,100.0
+pyramid,Statistics + ball,Silhouettes + ball,2,2,0,100.0
+pyramid,Statistics + ball,Images + ball,2,2,0,100.0
+pyramid,Statistics + ball,D2,0,0,0,
+pyramid,Statistics + ball,Radial fractions,2,2,0,100.0
+pyramid,Betti curves + ball,Silhouettes + ball,2,2,0,100.0
+pyramid,Betti curves + ball,Images + ball,1,1,0,100.0
+pyramid,Betti curves + ball,D2,0,0,0,
+pyramid,Betti curves + ball,Radial fractions,2,2,0,100.0
+pyramid,Silhouettes + ball,Images + ball,2,2,0,100.0
+pyramid,Silhouettes + ball,D2,0,0,0,
+pyramid,Silhouettes + ball,Radial fractions,4,4,0,100.0
+pyramid,Images + ball,D2,0,0,0,
+pyramid,Images + ball,Radial fractions,2,2,0,100.0
+pyramid,D2,Radial fractions,0,0,0,
+ellipsoid,Statistics,Betti curves,3,3,0,100.0
+ellipsoid,Statistics,Silhouettes,4,4,0,100.0
+ellipsoid,Statistics,Images,1,1,0,100.0
+ellipsoid,Statistics,Statistics + ball,0,0,0,
+ellipsoid,Statistics,Betti curves + ball,0,0,0,
+ellipsoid,Statistics,Silhouettes + ball,0,0,0,
+ellipsoid,Statistics,Images + ball,0,0,0,
+ellipsoid,Statistics,D2,0,0,0,
+ellipsoid,Statistics,Radial fractions,1,0,1,0.0
+ellipsoid,Betti curves,Silhouettes,5,5,0,100.0
+ellipsoid,Betti curves,Images,0,0,0,
+ellipsoid,Betti curves,Statistics + ball,0,0,0,
+ellipsoid,Betti curves,Betti curves + ball,1,1,0,100.0
+ellipsoid,Betti curves,Silhouettes + ball,1,1,0,100.0
+ellipsoid,Betti curves,Images + ball,1,1,0,100.0
+ellipsoid,Betti curves,D2,1,1,0,100.0
+ellipsoid,Betti curves,Radial fractions,4,0,4,0.0
+ellipsoid,Silhouettes,Images,2,2,0,100.0
+ellipsoid,Silhouettes,Statistics + ball,0,0,0,
+ellipsoid,Silhouettes,Betti curves + ball,0,0,0,
+ellipsoid,Silhouettes,Silhouettes + ball,0,0,0,
+ellipsoid,Silhouettes,Images + ball,0,0,0,
+ellipsoid,Silhouettes,D2,0,0,0,
+ellipsoid,Silhouettes,Radial fractions,3,0,3,0.0
+ellipsoid,Images,Statistics + ball,0,0,0,
+ellipsoid,Images,Betti curves + ball,0,0,0,
+ellipsoid,Images,Silhouettes + ball,0,0,0,
+ellipsoid,Images,Images + ball,0,0,0,
+ellipsoid,Images,D2,0,0,0,
+ellipsoid,Images,Radial fractions,1,0,1,0.0
+ellipsoid,Statistics + ball,Betti curves + ball,0,0,0,
+ellipsoid,Statistics + ball,Silhouettes + ball,0,0,0,
+ellipsoid,Statistics + ball,Images + ball,0,0,0,
+ellipsoid,Statistics + ball,D2,0,0,0,
+ellipsoid,Statistics + ball,Radial fractions,0,0,0,
+ellipsoid,Betti curves + ball,Silhouettes + ball,1,1,0,100.0
+ellipsoid,Betti curves + ball,Images + ball,1,1,0,100.0
+ellipsoid,Betti curves + ball,D2,0,0,0,
+ellipsoid,Betti curves + ball,Radial fractions,2,0,2,0.0
+ellipsoid,Silhouettes + ball,Images + ball,1,1,0,100.0
+ellipsoid,Silhouettes + ball,D2,0,0,0,
+ellipsoid,Silhouettes + ball,Radial fractions,1,0,1,0.0
+ellipsoid,Images + ball,D2,0,0,0,
+ellipsoid,Images + ball,Radial fractions,1,0,1,0.0
+ellipsoid,D2,Radial fractions,2,0,2,0.0
+mobius_strip,Statistics,Betti curves,10,10,0,100.0
+mobius_strip,Statistics,Silhouettes,7,7,0,100.0
+mobius_strip,Statistics,Images,7,7,0,100.0
+mobius_strip,Statistics,Statistics + ball,7,7,0,100.0
+mobius_strip,Statistics,Betti curves + ball,4,4,0,100.0
+mobius_strip,Statistics,Silhouettes + ball,1,1,0,100.0
+mobius_strip,Statistics,Images + ball,4,4,0,100.0
+mobius_strip,Statistics,D2,9,9,0,100.0
+mobius_strip,Statistics,Radial fractions,17,4,13,23.529411764705884
+mobius_strip,Betti curves,Silhouettes,8,8,0,100.0
+mobius_strip,Betti curves,Images,6,6,0,100.0
+mobius_strip,Betti curves,Statistics + ball,5,5,0,100.0
+mobius_strip,Betti curves,Betti curves + ball,3,3,0,100.0
+mobius_strip,Betti curves,Silhouettes + ball,0,0,0,
+mobius_strip,Betti curves,Images + ball,3,3,0,100.0
+mobius_strip,Betti curves,D2,6,6,0,100.0
+mobius_strip,Betti curves,Radial fractions,12,5,7,41.666666666666664
+mobius_strip,Silhouettes,Images,6,6,0,100.0
+mobius_strip,Silhouettes,Statistics + ball,3,3,0,100.0
+mobius_strip,Silhouettes,Betti curves + ball,2,2,0,100.0
+mobius_strip,Silhouettes,Silhouettes + ball,0,0,0,
+mobius_strip,Silhouettes,Images + ball,2,2,0,100.0
+mobius_strip,Silhouettes,D2,5,5,0,100.0
+mobius_strip,Silhouettes,Radial fractions,8,2,6,25.0
+mobius_strip,Images,Statistics + ball,3,3,0,100.0
+mobius_strip,Images,Betti curves + ball,2,2,0,100.0
+mobius_strip,Images,Silhouettes + ball,0,0,0,
+mobius_strip,Images,Images + ball,2,2,0,100.0
+mobius_strip,Images,D2,5,5,0,100.0
+mobius_strip,Images,Radial fractions,6,1,5,16.666666666666668
+mobius_strip,Statistics + ball,Betti curves + ball,3,3,0,100.0
+mobius_strip,Statistics + ball,Silhouettes + ball,1,1,0,100.0
+mobius_strip,Statistics + ball,Images + ball,3,3,0,100.0
+mobius_strip,Statistics + ball,D2,4,4,0,100.0
+mobius_strip,Statistics + ball,Radial fractions,7,2,5,28.571428571428573
+mobius_strip,Betti curves + ball,Silhouettes + ball,0,0,0,
+mobius_strip,Betti curves + ball,Images + ball,2,2,0,100.0
+mobius_strip,Betti curves + ball,D2,1,1,0,100.0
+mobius_strip,Betti curves + ball,Radial fractions,4,2,2,50.0
+mobius_strip,Silhouettes + ball,Images + ball,2,2,0,100.0
+mobius_strip,Silhouettes + ball,D2,0,0,0,
+mobius_strip,Silhouettes + ball,Radial fractions,2,0,2,0.0
+mobius_strip,Images + ball,D2,2,2,0,100.0
+mobius_strip,Images + ball,Radial fractions,4,0,4,0.0
+mobius_strip,D2,Radial fractions,8,1,7,12.5
+cylinder,Statistics,Betti curves,115,79,36,68.69565217391305
+cylinder,Statistics,Silhouettes,118,82,36,69.49152542372882
+cylinder,Statistics,Images,99,72,27,72.72727272727273
+cylinder,Statistics,Statistics + ball,1,0,1,0.0
+cylinder,Statistics,Betti curves + ball,1,0,1,0.0
+cylinder,Statistics,Silhouettes + ball,4,2,2,50.0
+cylinder,Statistics,Images + ball,2,1,1,50.0
+cylinder,Statistics,D2,9,6,3,66.66666666666667
+cylinder,Statistics,Radial fractions,9,4,5,44.44444444444444
+cylinder,Betti curves,Silhouettes,128,111,17,86.71875
+cylinder,Betti curves,Images,106,84,22,79.24528301886792
+cylinder,Betti curves,Statistics + ball,1,1,0,100.0
+cylinder,Betti curves,Betti curves + ball,1,1,0,100.0
+cylinder,Betti curves,Silhouettes + ball,5,1,4,20.0
+cylinder,Betti curves,Images + ball,2,1,1,50.0
+cylinder,Betti curves,D2,12,10,2,83.33333333333333
+cylinder,Betti curves,Radial fractions,10,6,4,60.0
+cylinder,Silhouettes,Images,109,91,18,83.4862385321101
+cylinder,Silhouettes,Statistics + ball,1,0,1,0.0
+cylinder,Silhouettes,Betti curves + ball,1,0,1,0.0
+cylinder,Silhouettes,Silhouettes + ball,5,0,5,0.0
+cylinder,Silhouettes,Images + ball,2,0,2,0.0
+cylinder,Silhouettes,D2,9,8,1,88.88888888888889
+cylinder,Silhouettes,Radial fractions,9,4,5,44.44444444444444
+cylinder,Images,Statistics + ball,1,0,1,0.0
+cylinder,Images,Betti curves + ball,1,0,1,0.0
+cylinder,Images,Silhouettes + ball,4,1,3,25.0
+cylinder,Images,Images + ball,2,1,1,50.0
+cylinder,Images,D2,8,8,0,100.0
+cylinder,Images,Radial fractions,12,4,8,33.333333333333336
+cylinder,Statistics + ball,Betti curves + ball,1,1,0,100.0
+cylinder,Statistics + ball,Silhouettes + ball,1,1,0,100.0
+cylinder,Statistics + ball,Images + ball,1,1,0,100.0
+cylinder,Statistics + ball,D2,0,0,0,
+cylinder,Statistics + ball,Radial fractions,1,1,0,100.0
+cylinder,Betti curves + ball,Silhouettes + ball,1,1,0,100.0
+cylinder,Betti curves + ball,Images + ball,1,1,0,100.0
+cylinder,Betti curves + ball,D2,0,0,0,
+cylinder,Betti curves + ball,Radial fractions,1,1,0,100.0
+cylinder,Silhouettes + ball,Images + ball,2,2,0,100.0
+cylinder,Silhouettes + ball,D2,1,1,0,100.0
+cylinder,Silhouettes + ball,Radial fractions,1,1,0,100.0
+cylinder,Images + ball,D2,1,1,0,100.0
+cylinder,Images + ball,Radial fractions,1,1,0,100.0
+cylinder,D2,Radial fractions,2,1,1,50.0
+figure_eight,Statistics,Betti curves,0,0,0,
+figure_eight,Statistics,Silhouettes,0,0,0,
+figure_eight,Statistics,Images,0,0,0,
+figure_eight,Statistics,Statistics + ball,0,0,0,
+figure_eight,Statistics,Betti curves + ball,0,0,0,
+figure_eight,Statistics,Silhouettes + ball,0,0,0,
+figure_eight,Statistics,Images + ball,0,0,0,
+figure_eight,Statistics,D2,0,0,0,
+figure_eight,Statistics,Radial fractions,0,0,0,
+figure_eight,Betti curves,Silhouettes,0,0,0,
+figure_eight,Betti curves,Images,0,0,0,
+figure_eight,Betti curves,Statistics + ball,0,0,0,
+figure_eight,Betti curves,Betti curves + ball,0,0,0,
+figure_eight,Betti curves,Silhouettes + ball,0,0,0,
+figure_eight,Betti curves,Images + ball,0,0,0,
+figure_eight,Betti curves,D2,0,0,0,
+figure_eight,Betti curves,Radial fractions,0,0,0,
+figure_eight,Silhouettes,Images,0,0,0,
+figure_eight,Silhouettes,Statistics + ball,0,0,0,
+figure_eight,Silhouettes,Betti curves + ball,0,0,0,
+figure_eight,Silhouettes,Silhouettes + ball,0,0,0,
+figure_eight,Silhouettes,Images + ball,0,0,0,
+figure_eight,Silhouettes,D2,0,0,0,
+figure_eight,Silhouettes,Radial fractions,0,0,0,
+figure_eight,Images,Statistics + ball,0,0,0,
+figure_eight,Images,Betti curves + ball,0,0,0,
+figure_eight,Images,Silhouettes + ball,0,0,0,
+figure_eight,Images,Images + ball,0,0,0,
+figure_eight,Images,D2,0,0,0,
+figure_eight,Images,Radial fractions,0,0,0,
+figure_eight,Statistics + ball,Betti curves + ball,0,0,0,
+figure_eight,Statistics + ball,Silhouettes + ball,0,0,0,
+figure_eight,Statistics + ball,Images + ball,0,0,0,
+figure_eight,Statistics + ball,D2,0,0,0,
+figure_eight,Statistics + ball,Radial fractions,0,0,0,
+figure_eight,Betti curves + ball,Silhouettes + ball,0,0,0,
+figure_eight,Betti curves + ball,Images + ball,0,0,0,
+figure_eight,Betti curves + ball,D2,0,0,0,
+figure_eight,Betti curves + ball,Radial fractions,0,0,0,
+figure_eight,Silhouettes + ball,Images + ball,0,0,0,
+figure_eight,Silhouettes + ball,D2,0,0,0,
+figure_eight,Silhouettes + ball,Radial fractions,0,0,0,
+figure_eight,Images + ball,D2,0,0,0,
+figure_eight,Images + ball,Radial fractions,0,0,0,
+figure_eight,D2,Radial fractions,0,0,0,
+punctured_sphere,Statistics,Betti curves,0,0,0,
+punctured_sphere,Statistics,Silhouettes,0,0,0,
+punctured_sphere,Statistics,Images,0,0,0,
+punctured_sphere,Statistics,Statistics + ball,7,3,4,42.857142857142854
+punctured_sphere,Statistics,Betti curves + ball,0,0,0,
+punctured_sphere,Statistics,Silhouettes + ball,0,0,0,
+punctured_sphere,Statistics,Images + ball,0,0,0,
+punctured_sphere,Statistics,D2,14,0,14,0.0
+punctured_sphere,Statistics,Radial fractions,16,0,16,0.0
+punctured_sphere,Betti curves,Silhouettes,0,0,0,
+punctured_sphere,Betti curves,Images,0,0,0,
+punctured_sphere,Betti curves,Statistics + ball,0,0,0,
+punctured_sphere,Betti curves,Betti curves + ball,0,0,0,
+punctured_sphere,Betti curves,Silhouettes + ball,0,0,0,
+punctured_sphere,Betti curves,Images + ball,0,0,0,
+punctured_sphere,Betti curves,D2,0,0,0,
+punctured_sphere,Betti curves,Radial fractions,0,0,0,
+punctured_sphere,Silhouettes,Images,0,0,0,
+punctured_sphere,Silhouettes,Statistics + ball,0,0,0,
+punctured_sphere,Silhouettes,Betti curves + ball,0,0,0,
+punctured_sphere,Silhouettes,Silhouettes + ball,0,0,0,
+punctured_sphere,Silhouettes,Images + ball,0,0,0,
+punctured_sphere,Silhouettes,D2,0,0,0,
+punctured_sphere,Silhouettes,Radial fractions,0,0,0,
+punctured_sphere,Images,Statistics + ball,0,0,0,
+punctured_sphere,Images,Betti curves + ball,0,0,0,
+punctured_sphere,Images,Silhouettes + ball,0,0,0,
+punctured_sphere,Images,Images + ball,0,0,0,
+punctured_sphere,Images,D2,0,0,0,
+punctured_sphere,Images,Radial fractions,0,0,0,
+punctured_sphere,Statistics + ball,Betti curves + ball,0,0,0,
+punctured_sphere,Statistics + ball,Silhouettes + ball,0,0,0,
+punctured_sphere,Statistics + ball,Images + ball,0,0,0,
+punctured_sphere,Statistics + ball,D2,4,2,2,50.0
+punctured_sphere,Statistics + ball,Radial fractions,5,3,2,60.0
+punctured_sphere,Betti curves + ball,Silhouettes + ball,0,0,0,
+punctured_sphere,Betti curves + ball,Images + ball,0,0,0,
+punctured_sphere,Betti curves + ball,D2,0,0,0,
+punctured_sphere,Betti curves + ball,Radial fractions,0,0,0,
+punctured_sphere,Silhouettes + ball,Images + ball,0,0,0,
+punctured_sphere,Silhouettes + ball,D2,0,0,0,
+punctured_sphere,Silhouettes + ball,Radial fractions,0,0,0,
+punctured_sphere,Images + ball,D2,0,0,0,
+punctured_sphere,Images + ball,Radial fractions,0,0,0,
+punctured_sphere,D2,Radial fractions,16,6,10,37.5
+cube_surface,Statistics,Betti curves,7,7,0,100.0
+cube_surface,Statistics,Silhouettes,9,8,1,88.88888888888889
+cube_surface,Statistics,Images,0,0,0,
+cube_surface,Statistics,Statistics + ball,0,0,0,
+cube_surface,Statistics,Betti curves + ball,0,0,0,
+cube_surface,Statistics,Silhouettes + ball,0,0,0,
+cube_surface,Statistics,Images + ball,0,0,0,
+cube_surface,Statistics,D2,0,0,0,
+cube_surface,Statistics,Radial fractions,1,0,1,0.0
+cube_surface,Betti curves,Silhouettes,4,3,1,75.0
+cube_surface,Betti curves,Images,0,0,0,
+cube_surface,Betti curves,Statistics + ball,0,0,0,
+cube_surface,Betti curves,Betti curves + ball,0,0,0,
+cube_surface,Betti curves,Silhouettes + ball,0,0,0,
+cube_surface,Betti curves,Images + ball,0,0,0,
+cube_surface,Betti curves,D2,0,0,0,
+cube_surface,Betti curves,Radial fractions,1,0,1,0.0
+cube_surface,Silhouettes,Images,0,0,0,
+cube_surface,Silhouettes,Statistics + ball,0,0,0,
+cube_surface,Silhouettes,Betti curves + ball,0,0,0,
+cube_surface,Silhouettes,Silhouettes + ball,0,0,0,
+cube_surface,Silhouettes,Images + ball,0,0,0,
+cube_surface,Silhouettes,D2,0,0,0,
+cube_surface,Silhouettes,Radial fractions,0,0,0,
+cube_surface,Images,Statistics + ball,0,0,0,
+cube_surface,Images,Betti curves + ball,0,0,0,
+cube_surface,Images,Silhouettes + ball,0,0,0,
+cube_surface,Images,Images + ball,0,0,0,
+cube_surface,Images,D2,0,0,0,
+cube_surface,Images,Radial fractions,0,0,0,
+cube_surface,Statistics + ball,Betti curves + ball,0,0,0,
+cube_surface,Statistics + ball,Silhouettes + ball,0,0,0,
+cube_surface,Statistics + ball,Images + ball,0,0,0,
+cube_surface,Statistics + ball,D2,0,0,0,
+cube_surface,Statistics + ball,Radial fractions,0,0,0,
+cube_surface,Betti curves + ball,Silhouettes + ball,0,0,0,
+cube_surface,Betti curves + ball,Images + ball,0,0,0,
+cube_surface,Betti curves + ball,D2,0,0,0,
+cube_surface,Betti curves + ball,Radial fractions,0,0,0,
+cube_surface,Silhouettes + ball,Images + ball,0,0,0,
+cube_surface,Silhouettes + ball,D2,0,0,0,
+cube_surface,Silhouettes + ball,Radial fractions,0,0,0,
+cube_surface,Images + ball,D2,0,0,0,
+cube_surface,Images + ball,Radial fractions,0,0,0,
+cube_surface,D2,Radial fractions,0,0,0,
+pyramid_surface,Statistics,Betti curves,0,0,0,
+pyramid_surface,Statistics,Silhouettes,0,0,0,
+pyramid_surface,Statistics,Images,0,0,0,
+pyramid_surface,Statistics,Statistics + ball,0,0,0,
+pyramid_surface,Statistics,Betti curves + ball,0,0,0,
+pyramid_surface,Statistics,Silhouettes + ball,0,0,0,
+pyramid_surface,Statistics,Images + ball,0,0,0,
+pyramid_surface,Statistics,D2,0,0,0,
+pyramid_surface,Statistics,Radial fractions,0,0,0,
+pyramid_surface,Betti curves,Silhouettes,0,0,0,
+pyramid_surface,Betti curves,Images,0,0,0,
+pyramid_surface,Betti curves,Statistics + ball,0,0,0,
+pyramid_surface,Betti curves,Betti curves + ball,0,0,0,
+pyramid_surface,Betti curves,Silhouettes + ball,0,0,0,
+pyramid_surface,Betti curves,Images + ball,0,0,0,
+pyramid_surface,Betti curves,D2,0,0,0,
+pyramid_surface,Betti curves,Radial fractions,0,0,0,
+pyramid_surface,Silhouettes,Images,0,0,0,
+pyramid_surface,Silhouettes,Statistics + ball,0,0,0,
+pyramid_surface,Silhouettes,Betti curves + ball,0,0,0,
+pyramid_surface,Silhouettes,Silhouettes + ball,0,0,0,
+pyramid_surface,Silhouettes,Images + ball,0,0,0,
+pyramid_surface,Silhouettes,D2,0,0,0,
+pyramid_surface,Silhouettes,Radial fractions,0,0,0,
+pyramid_surface,Images,Statistics + ball,0,0,0,
+pyramid_surface,Images,Betti curves + ball,0,0,0,
+pyramid_surface,Images,Silhouettes + ball,0,0,0,
+pyramid_surface,Images,Images + ball,0,0,0,
+pyramid_surface,Images,D2,0,0,0,
+pyramid_surface,Images,Radial fractions,0,0,0,
+pyramid_surface,Statistics + ball,Betti curves + ball,0,0,0,
+pyramid_surface,Statistics + ball,Silhouettes + ball,0,0,0,
+pyramid_surface,Statistics + ball,Images + ball,0,0,0,
+pyramid_surface,Statistics + ball,D2,0,0,0,
+pyramid_surface,Statistics + ball,Radial fractions,0,0,0,
+pyramid_surface,Betti curves + ball,Silhouettes + ball,0,0,0,
+pyramid_surface,Betti curves + ball,Images + ball,0,0,0,
+pyramid_surface,Betti curves + ball,D2,0,0,0,
+pyramid_surface,Betti curves + ball,Radial fractions,0,0,0,
+pyramid_surface,Silhouettes + ball,Images + ball,0,0,0,
+pyramid_surface,Silhouettes + ball,D2,0,0,0,
+pyramid_surface,Silhouettes + ball,Radial fractions,0,0,0,
+pyramid_surface,Images + ball,D2,0,0,0,
+pyramid_surface,Images + ball,Radial fractions,0,0,0,
+pyramid_surface,D2,Radial fractions,1,0,1,0.0
+cylinder_surface,Statistics,Betti curves,23,23,0,100.0
+cylinder_surface,Statistics,Silhouettes,26,26,0,100.0
+cylinder_surface,Statistics,Images,4,4,0,100.0
+cylinder_surface,Statistics,Statistics + ball,0,0,0,
+cylinder_surface,Statistics,Betti curves + ball,0,0,0,
+cylinder_surface,Statistics,Silhouettes + ball,0,0,0,
+cylinder_surface,Statistics,Images + ball,0,0,0,
+cylinder_surface,Statistics,D2,0,0,0,
+cylinder_surface,Statistics,Radial fractions,12,0,12,0.0
+cylinder_surface,Betti curves,Silhouettes,30,30,0,100.0
+cylinder_surface,Betti curves,Images,6,6,0,100.0
+cylinder_surface,Betti curves,Statistics + ball,0,0,0,
+cylinder_surface,Betti curves,Betti curves + ball,0,0,0,
+cylinder_surface,Betti curves,Silhouettes + ball,0,0,0,
+cylinder_surface,Betti curves,Images + ball,0,0,0,
+cylinder_surface,Betti curves,D2,0,0,0,
+cylinder_surface,Betti curves,Radial fractions,25,0,25,0.0
+cylinder_surface,Silhouettes,Images,8,8,0,100.0
+cylinder_surface,Silhouettes,Statistics + ball,0,0,0,
+cylinder_surface,Silhouettes,Betti curves + ball,0,0,0,
+cylinder_surface,Silhouettes,Silhouettes + ball,0,0,0,
+cylinder_surface,Silhouettes,Images + ball,0,0,0,
+cylinder_surface,Silhouettes,D2,0,0,0,
+cylinder_surface,Silhouettes,Radial fractions,18,0,18,0.0
+cylinder_surface,Images,Statistics + ball,0,0,0,
+cylinder_surface,Images,Betti curves + ball,0,0,0,
+cylinder_surface,Images,Silhouettes + ball,0,0,0,
+cylinder_surface,Images,Images + ball,0,0,0,
+cylinder_surface,Images,D2,0,0,0,
+cylinder_surface,Images,Radial fractions,3,0,3,0.0
+cylinder_surface,Statistics + ball,Betti curves + ball,0,0,0,
+cylinder_surface,Statistics + ball,Silhouettes + ball,0,0,0,
+cylinder_surface,Statistics + ball,Images + ball,0,0,0,
+cylinder_surface,Statistics + ball,D2,0,0,0,
+cylinder_surface,Statistics + ball,Radial fractions,0,0,0,
+cylinder_surface,Betti curves + ball,Silhouettes + ball,0,0,0,
+cylinder_surface,Betti curves + ball,Images + ball,0,0,0,
+cylinder_surface,Betti curves + ball,D2,0,0,0,
+cylinder_surface,Betti curves + ball,Radial fractions,0,0,0,
+cylinder_surface,Silhouettes + ball,Images + ball,0,0,0,
+cylinder_surface,Silhouettes + ball,D2,0,0,0,
+cylinder_surface,Silhouettes + ball,Radial fractions,1,0,1,0.0
+cylinder_surface,Images + ball,D2,0,0,0,
+cylinder_surface,Images + ball,Radial fractions,0,0,0,
+cylinder_surface,D2,Radial fractions,0,0,0,
+square_outline,Statistics,Betti curves,0,0,0,
+square_outline,Statistics,Silhouettes,0,0,0,
+square_outline,Statistics,Images,0,0,0,
+square_outline,Statistics,Statistics + ball,0,0,0,
+square_outline,Statistics,Betti curves + ball,0,0,0,
+square_outline,Statistics,Silhouettes + ball,0,0,0,
+square_outline,Statistics,Images + ball,0,0,0,
+square_outline,Statistics,D2,0,0,0,
+square_outline,Statistics,Radial fractions,0,0,0,
+square_outline,Betti curves,Silhouettes,0,0,0,
+square_outline,Betti curves,Images,0,0,0,
+square_outline,Betti curves,Statistics + ball,0,0,0,
+square_outline,Betti curves,Betti curves + ball,0,0,0,
+square_outline,Betti curves,Silhouettes + ball,0,0,0,
+square_outline,Betti curves,Images + ball,0,0,0,
+square_outline,Betti curves,D2,0,0,0,
+square_outline,Betti curves,Radial fractions,0,0,0,
+square_outline,Silhouettes,Images,0,0,0,
+square_outline,Silhouettes,Statistics + ball,0,0,0,
+square_outline,Silhouettes,Betti curves + ball,0,0,0,
+square_outline,Silhouettes,Silhouettes + ball,0,0,0,
+square_outline,Silhouettes,Images + ball,0,0,0,
+square_outline,Silhouettes,D2,0,0,0,
+square_outline,Silhouettes,Radial fractions,0,0,0,
+square_outline,Images,Statistics + ball,0,0,0,
+square_outline,Images,Betti curves + ball,0,0,0,
+square_outline,Images,Silhouettes + ball,0,0,0,
+square_outline,Images,Images + ball,0,0,0,
+square_outline,Images,D2,0,0,0,
+square_outline,Images,Radial fractions,0,0,0,
+square_outline,Statistics + ball,Betti curves + ball,0,0,0,
+square_outline,Statistics + ball,Silhouettes + ball,0,0,0,
+square_outline,Statistics + ball,Images + ball,0,0,0,
+square_outline,Statistics + ball,D2,0,0,0,
+square_outline,Statistics + ball,Radial fractions,0,0,0,
+square_outline,Betti curves + ball,Silhouettes + ball,0,0,0,
+square_outline,Betti curves + ball,Images + ball,0,0,0,
+square_outline,Betti curves + ball,D2,0,0,0,
+square_outline,Betti curves + ball,Radial fractions,0,0,0,
+square_outline,Silhouettes + ball,Images + ball,0,0,0,
+square_outline,Silhouettes + ball,D2,0,0,0,
+square_outline,Silhouettes + ball,Radial fractions,0,0,0,
+square_outline,Images + ball,D2,0,0,0,
+square_outline,Images + ball,Radial fractions,0,0,0,
+square_outline,D2,Radial fractions,0,0,0,
+open_tube,Statistics,Betti curves,0,0,0,
+open_tube,Statistics,Silhouettes,1,0,1,0.0
+open_tube,Statistics,Images,0,0,0,
+open_tube,Statistics,Statistics + ball,0,0,0,
+open_tube,Statistics,Betti curves + ball,0,0,0,
+open_tube,Statistics,Silhouettes + ball,0,0,0,
+open_tube,Statistics,Images + ball,0,0,0,
+open_tube,Statistics,D2,0,0,0,
+open_tube,Statistics,Radial fractions,1,0,1,0.0
+open_tube,Betti curves,Silhouettes,0,0,0,
+open_tube,Betti curves,Images,0,0,0,
+open_tube,Betti curves,Statistics + ball,0,0,0,
+open_tube,Betti curves,Betti curves + ball,0,0,0,
+open_tube,Betti curves,Silhouettes + ball,0,0,0,
+open_tube,Betti curves,Images + ball,0,0,0,
+open_tube,Betti curves,D2,0,0,0,
+open_tube,Betti curves,Radial fractions,0,0,0,
+open_tube,Silhouettes,Images,0,0,0,
+open_tube,Silhouettes,Statistics + ball,0,0,0,
+open_tube,Silhouettes,Betti curves + ball,0,0,0,
+open_tube,Silhouettes,Silhouettes + ball,0,0,0,
+open_tube,Silhouettes,Images + ball,0,0,0,
+open_tube,Silhouettes,D2,0,0,0,
+open_tube,Silhouettes,Radial fractions,0,0,0,
+open_tube,Images,Statistics + ball,0,0,0,
+open_tube,Images,Betti curves + ball,0,0,0,
+open_tube,Images,Silhouettes + ball,0,0,0,
+open_tube,Images,Images + ball,0,0,0,
+open_tube,Images,D2,0,0,0,
+open_tube,Images,Radial fractions,0,0,0,
+open_tube,Statistics + ball,Betti curves + ball,0,0,0,
+open_tube,Statistics + ball,Silhouettes + ball,0,0,0,
+open_tube,Statistics + ball,Images + ball,0,0,0,
+open_tube,Statistics + ball,D2,0,0,0,
+open_tube,Statistics + ball,Radial fractions,0,0,0,
+open_tube,Betti curves + ball,Silhouettes + ball,0,0,0,
+open_tube,Betti curves + ball,Images + ball,0,0,0,
+open_tube,Betti curves + ball,D2,0,0,0,
+open_tube,Betti curves + ball,Radial fractions,0,0,0,
+open_tube,Silhouettes + ball,Images + ball,0,0,0,
+open_tube,Silhouettes + ball,D2,0,0,0,
+open_tube,Silhouettes + ball,Radial fractions,0,0,0,
+open_tube,Images + ball,D2,0,0,0,
+open_tube,Images + ball,Radial fractions,0,0,0,
+open_tube,D2,Radial fractions,0,0,0,
+solid_torus,Statistics,Betti curves,0,0,0,
+solid_torus,Statistics,Silhouettes,0,0,0,
+solid_torus,Statistics,Images,0,0,0,
+solid_torus,Statistics,Statistics + ball,0,0,0,
+solid_torus,Statistics,Betti curves + ball,0,0,0,
+solid_torus,Statistics,Silhouettes + ball,0,0,0,
+solid_torus,Statistics,Images + ball,0,0,0,
+solid_torus,Statistics,D2,0,0,0,
+solid_torus,Statistics,Radial fractions,0,0,0,
+solid_torus,Betti curves,Silhouettes,0,0,0,
+solid_torus,Betti curves,Images,0,0,0,
+solid_torus,Betti curves,Statistics + ball,0,0,0,
+solid_torus,Betti curves,Betti curves + ball,0,0,0,
+solid_torus,Betti curves,Silhouettes + ball,0,0,0,
+solid_torus,Betti curves,Images + ball,0,0,0,
+solid_torus,Betti curves,D2,0,0,0,
+solid_torus,Betti curves,Radial fractions,1,0,1,0.0
+solid_torus,Silhouettes,Images,0,0,0,
+solid_torus,Silhouettes,Statistics + ball,0,0,0,
+solid_torus,Silhouettes,Betti curves + ball,0,0,0,
+solid_torus,Silhouettes,Silhouettes + ball,0,0,0,
+solid_torus,Silhouettes,Images + ball,0,0,0,
+solid_torus,Silhouettes,D2,0,0,0,
+solid_torus,Silhouettes,Radial fractions,0,0,0,
+solid_torus,Images,Statistics + ball,0,0,0,
+solid_torus,Images,Betti curves + ball,0,0,0,
+solid_torus,Images,Silhouettes + ball,0,0,0,
+solid_torus,Images,Images + ball,0,0,0,
+solid_torus,Images,D2,0,0,0,
+solid_torus,Images,Radial fractions,0,0,0,
+solid_torus,Statistics + ball,Betti curves + ball,0,0,0,
+solid_torus,Statistics + ball,Silhouettes + ball,0,0,0,
+solid_torus,Statistics + ball,Images + ball,0,0,0,
+solid_torus,Statistics + ball,D2,0,0,0,
+solid_torus,Statistics + ball,Radial fractions,0,0,0,
+solid_torus,Betti curves + ball,Silhouettes + ball,0,0,0,
+solid_torus,Betti curves + ball,Images + ball,0,0,0,
+solid_torus,Betti curves + ball,D2,0,0,0,
+solid_torus,Betti curves + ball,Radial fractions,0,0,0,
+solid_torus,Silhouettes + ball,Images + ball,0,0,0,
+solid_torus,Silhouettes + ball,D2,0,0,0,
+solid_torus,Silhouettes + ball,Radial fractions,0,0,0,
+solid_torus,Images + ball,D2,0,0,0,
+solid_torus,Images + ball,Radial fractions,0,0,0,
+solid_torus,D2,Radial fractions,0,0,0,
+disk_two_holes,Statistics,Betti curves,0,0,0,
+disk_two_holes,Statistics,Silhouettes,2,2,0,100.0
+disk_two_holes,Statistics,Images,1,1,0,100.0
+disk_two_holes,Statistics,Statistics + ball,2,2,0,100.0
+disk_two_holes,Statistics,Betti curves + ball,0,0,0,
+disk_two_holes,Statistics,Silhouettes + ball,2,2,0,100.0
+disk_two_holes,Statistics,Images + ball,0,0,0,
+disk_two_holes,Statistics,D2,0,0,0,
+disk_two_holes,Statistics,Radial fractions,1,0,1,0.0
+disk_two_holes,Betti curves,Silhouettes,0,0,0,
+disk_two_holes,Betti curves,Images,0,0,0,
+disk_two_holes,Betti curves,Statistics + ball,0,0,0,
+disk_two_holes,Betti curves,Betti curves + ball,0,0,0,
+disk_two_holes,Betti curves,Silhouettes + ball,0,0,0,
+disk_two_holes,Betti curves,Images + ball,0,0,0,
+disk_two_holes,Betti curves,D2,0,0,0,
+disk_two_holes,Betti curves,Radial fractions,0,0,0,
+disk_two_holes,Silhouettes,Images,1,1,0,100.0
+disk_two_holes,Silhouettes,Statistics + ball,2,2,0,100.0
+disk_two_holes,Silhouettes,Betti curves + ball,0,0,0,
+disk_two_holes,Silhouettes,Silhouettes + ball,6,6,0,100.0
+disk_two_holes,Silhouettes,Images + ball,0,0,0,
+disk_two_holes,Silhouettes,D2,0,0,0,
+disk_two_holes,Silhouettes,Radial fractions,2,2,0,100.0
+disk_two_holes,Images,Statistics + ball,1,1,0,100.0
+disk_two_holes,Images,Betti curves + ball,0,0,0,
+disk_two_holes,Images,Silhouettes + ball,1,1,0,100.0
+disk_two_holes,Images,Images + ball,0,0,0,
+disk_two_holes,Images,D2,0,0,0,
+disk_two_holes,Images,Radial fractions,0,0,0,
+disk_two_holes,Statistics + ball,Betti curves + ball,0,0,0,
+disk_two_holes,Statistics + ball,Silhouettes + ball,2,2,0,100.0
+disk_two_holes,Statistics + ball,Images + ball,0,0,0,
+disk_two_holes,Statistics + ball,D2,0,0,0,
+disk_two_holes,Statistics + ball,Radial fractions,0,0,0,
+disk_two_holes,Betti curves + ball,Silhouettes + ball,0,0,0,
+disk_two_holes,Betti curves + ball,Images + ball,0,0,0,
+disk_two_holes,Betti curves + ball,D2,0,0,0,
+disk_two_holes,Betti curves + ball,Radial fractions,0,0,0,
+disk_two_holes,Silhouettes + ball,Images + ball,0,0,0,
+disk_two_holes,Silhouettes + ball,D2,0,0,0,
+disk_two_holes,Silhouettes + ball,Radial fractions,2,2,0,100.0
+disk_two_holes,Images + ball,D2,0,0,0,
+disk_two_holes,Images + ball,Radial fractions,0,0,0,
+disk_two_holes,D2,Radial fractions,2,2,0,100.0
+punctured_torus,Statistics,Betti curves,1,0,1,0.0
+punctured_torus,Statistics,Silhouettes,2,1,1,50.0
+punctured_torus,Statistics,Images,0,0,0,
+punctured_torus,Statistics,Statistics + ball,2,1,1,50.0
+punctured_torus,Statistics,Betti curves + ball,1,1,0,100.0
+punctured_torus,Statistics,Silhouettes + ball,1,1,0,100.0
+punctured_torus,Statistics,Images + ball,0,0,0,
+punctured_torus,Statistics,D2,1,1,0,100.0
+punctured_torus,Statistics,Radial fractions,2,0,2,0.0
+punctured_torus,Betti curves,Silhouettes,5,2,3,40.0
+punctured_torus,Betti curves,Images,0,0,0,
+punctured_torus,Betti curves,Statistics + ball,0,0,0,
+punctured_torus,Betti curves,Betti curves + ball,4,2,2,50.0
+punctured_torus,Betti curves,Silhouettes + ball,3,2,1,66.66666666666667
+punctured_torus,Betti curves,Images + ball,0,0,0,
+punctured_torus,Betti curves,D2,3,0,3,0.0
+punctured_torus,Betti curves,Radial fractions,5,0,5,0.0
+punctured_torus,Silhouettes,Images,0,0,0,
+punctured_torus,Silhouettes,Statistics + ball,0,0,0,
+punctured_torus,Silhouettes,Betti curves + ball,3,1,2,33.333333333333336
+punctured_torus,Silhouettes,Silhouettes + ball,4,3,1,75.0
+punctured_torus,Silhouettes,Images + ball,0,0,0,
+punctured_torus,Silhouettes,D2,5,0,5,0.0
+punctured_torus,Silhouettes,Radial fractions,9,0,9,0.0
+punctured_torus,Images,Statistics + ball,0,0,0,
+punctured_torus,Images,Betti curves + ball,0,0,0,
+punctured_torus,Images,Silhouettes + ball,0,0,0,
+punctured_torus,Images,Images + ball,0,0,0,
+punctured_torus,Images,D2,0,0,0,
+punctured_torus,Images,Radial fractions,0,0,0,
+punctured_torus,Statistics + ball,Betti curves + ball,2,1,1,50.0
+punctured_torus,Statistics + ball,Silhouettes + ball,2,2,0,100.0
+punctured_torus,Statistics + ball,Images + ball,0,0,0,
+punctured_torus,Statistics + ball,D2,0,0,0,
+punctured_torus,Statistics + ball,Radial fractions,2,2,0,100.0
+punctured_torus,Betti curves + ball,Silhouettes + ball,21,17,4,80.95238095238095
+punctured_torus,Betti curves + ball,Images + ball,0,0,0,
+punctured_torus,Betti curves + ball,D2,10,10,0,100.0
+punctured_torus,Betti curves + ball,Radial fractions,19,12,7,63.1578947368421
+punctured_torus,Silhouettes + ball,Images + ball,0,0,0,
+punctured_torus,Silhouettes + ball,D2,11,10,1,90.9090909090909
+punctured_torus,Silhouettes + ball,Radial fractions,20,16,4,80.0
+punctured_torus,Images + ball,D2,0,0,0,
+punctured_torus,Images + ball,Radial fractions,0,0,0,
+punctured_torus,D2,Radial fractions,23,13,10,56.52173913043478
+elliptical_torus,Statistics,Betti curves,28,27,1,96.42857142857143
+elliptical_torus,Statistics,Silhouettes,25,23,2,92.0
+elliptical_torus,Statistics,Images,5,4,1,80.0
+elliptical_torus,Statistics,Statistics + ball,8,7,1,87.5
+elliptical_torus,Statistics,Betti curves + ball,11,4,7,36.36363636363637
+elliptical_torus,Statistics,Silhouettes + ball,5,4,1,80.0
+elliptical_torus,Statistics,Images + ball,2,1,1,50.0
+elliptical_torus,Statistics,D2,3,3,0,100.0
+elliptical_torus,Statistics,Radial fractions,17,2,15,11.764705882352942
+elliptical_torus,Betti curves,Silhouettes,42,36,6,85.71428571428571
+elliptical_torus,Betti curves,Images,8,6,2,75.0
+elliptical_torus,Betti curves,Statistics + ball,7,5,2,71.42857142857143
+elliptical_torus,Betti curves,Betti curves + ball,25,13,12,52.0
+elliptical_torus,Betti curves,Silhouettes + ball,6,5,1,83.33333333333333
+elliptical_torus,Betti curves,Images + ball,3,2,1,66.66666666666667
+elliptical_torus,Betti curves,D2,8,6,2,75.0
+elliptical_torus,Betti curves,Radial fractions,37,9,28,24.324324324324323
+elliptical_torus,Silhouettes,Images,7,7,0,100.0
+elliptical_torus,Silhouettes,Statistics + ball,6,3,3,50.0
+elliptical_torus,Silhouettes,Betti curves + ball,17,5,12,29.41176470588235
+elliptical_torus,Silhouettes,Silhouettes + ball,8,7,1,87.5
+elliptical_torus,Silhouettes,Images + ball,1,1,0,100.0
+elliptical_torus,Silhouettes,D2,4,3,1,75.0
+elliptical_torus,Silhouettes,Radial fractions,26,5,21,19.23076923076923
+elliptical_torus,Images,Statistics + ball,2,0,2,0.0
+elliptical_torus,Images,Betti curves + ball,2,1,1,50.0
+elliptical_torus,Images,Silhouettes + ball,1,0,1,0.0
+elliptical_torus,Images,Images + ball,2,2,0,100.0
+elliptical_torus,Images,D2,1,1,0,100.0
+elliptical_torus,Images,Radial fractions,5,2,3,40.0
+elliptical_torus,Statistics + ball,Betti curves + ball,4,4,0,100.0
+elliptical_torus,Statistics + ball,Silhouettes + ball,2,2,0,100.0
+elliptical_torus,Statistics + ball,Images + ball,2,1,1,50.0
+elliptical_torus,Statistics + ball,D2,3,3,0,100.0
+elliptical_torus,Statistics + ball,Radial fractions,3,2,1,66.66666666666667
+elliptical_torus,Betti curves + ball,Silhouettes + ball,10,10,0,100.0
+elliptical_torus,Betti curves + ball,Images + ball,2,2,0,100.0
+elliptical_torus,Betti curves + ball,D2,6,6,0,100.0
+elliptical_torus,Betti curves + ball,Radial fractions,24,9,15,37.5
+elliptical_torus,Silhouettes + ball,Images + ball,1,1,0,100.0
+elliptical_torus,Silhouettes + ball,D2,3,3,0,100.0
+elliptical_torus,Silhouettes + ball,Radial fractions,9,4,5,44.44444444444444
+elliptical_torus,Images + ball,D2,1,1,0,100.0
+elliptical_torus,Images + ball,Radial fractions,3,3,0,100.0
+elliptical_torus,D2,Radial fractions,5,5,0,100.0
+square_torus,Statistics,Betti curves,19,16,3,84.21052631578948
+square_torus,Statistics,Silhouettes,18,16,2,88.88888888888889
+square_torus,Statistics,Images,3,0,3,0.0
+square_torus,Statistics,Statistics + ball,0,0,0,
+square_torus,Statistics,Betti curves + ball,0,0,0,
+square_torus,Statistics,Silhouettes + ball,0,0,0,
+square_torus,Statistics,Images + ball,0,0,0,
+square_torus,Statistics,D2,0,0,0,
+square_torus,Statistics,Radial fractions,2,0,2,0.0
+square_torus,Betti curves,Silhouettes,22,20,2,90.9090909090909
+square_torus,Betti curves,Images,4,1,3,25.0
+square_torus,Betti curves,Statistics + ball,0,0,0,
+square_torus,Betti curves,Betti curves + ball,0,0,0,
+square_torus,Betti curves,Silhouettes + ball,0,0,0,
+square_torus,Betti curves,Images + ball,0,0,0,
+square_torus,Betti curves,D2,1,0,1,0.0
+square_torus,Betti curves,Radial fractions,3,0,3,0.0
+square_torus,Silhouettes,Images,4,2,2,50.0
+square_torus,Silhouettes,Statistics + ball,0,0,0,
+square_torus,Silhouettes,Betti curves + ball,0,0,0,
+square_torus,Silhouettes,Silhouettes + ball,0,0,0,
+square_torus,Silhouettes,Images + ball,0,0,0,
+square_torus,Silhouettes,D2,0,0,0,
+square_torus,Silhouettes,Radial fractions,2,0,2,0.0
+square_torus,Images,Statistics + ball,0,0,0,
+square_torus,Images,Betti curves + ball,0,0,0,
+square_torus,Images,Silhouettes + ball,0,0,0,
+square_torus,Images,Images + ball,0,0,0,
+square_torus,Images,D2,0,0,0,
+square_torus,Images,Radial fractions,2,0,2,0.0
+square_torus,Statistics + ball,Betti curves + ball,0,0,0,
+square_torus,Statistics + ball,Silhouettes + ball,0,0,0,
+square_torus,Statistics + ball,Images + ball,0,0,0,
+square_torus,Statistics + ball,D2,0,0,0,
+square_torus,Statistics + ball,Radial fractions,0,0,0,
+square_torus,Betti curves + ball,Silhouettes + ball,0,0,0,
+square_torus,Betti curves + ball,Images + ball,0,0,0,
+square_torus,Betti curves + ball,D2,0,0,0,
+square_torus,Betti curves + ball,Radial fractions,0,0,0,
+square_torus,Silhouettes + ball,Images + ball,0,0,0,
+square_torus,Silhouettes + ball,D2,0,0,0,
+square_torus,Silhouettes + ball,Radial fractions,0,0,0,
+square_torus,Images + ball,D2,0,0,0,
+square_torus,Images + ball,Radial fractions,0,0,0,
+square_torus,D2,Radial fractions,2,1,1,50.0
+sphere_two_loops,Statistics,Betti curves,0,0,0,
+sphere_two_loops,Statistics,Silhouettes,0,0,0,
+sphere_two_loops,Statistics,Images,0,0,0,
+sphere_two_loops,Statistics,Statistics + ball,0,0,0,
+sphere_two_loops,Statistics,Betti curves + ball,0,0,0,
+sphere_two_loops,Statistics,Silhouettes + ball,0,0,0,
+sphere_two_loops,Statistics,Images + ball,0,0,0,
+sphere_two_loops,Statistics,D2,0,0,0,
+sphere_two_loops,Statistics,Radial fractions,0,0,0,
+sphere_two_loops,Betti curves,Silhouettes,0,0,0,
+sphere_two_loops,Betti curves,Images,0,0,0,
+sphere_two_loops,Betti curves,Statistics + ball,0,0,0,
+sphere_two_loops,Betti curves,Betti curves + ball,0,0,0,
+sphere_two_loops,Betti curves,Silhouettes + ball,0,0,0,
+sphere_two_loops,Betti curves,Images + ball,0,0,0,
+sphere_two_loops,Betti curves,D2,0,0,0,
+sphere_two_loops,Betti curves,Radial fractions,0,0,0,
+sphere_two_loops,Silhouettes,Images,0,0,0,
+sphere_two_loops,Silhouettes,Statistics + ball,0,0,0,
+sphere_two_loops,Silhouettes,Betti curves + ball,0,0,0,
+sphere_two_loops,Silhouettes,Silhouettes + ball,0,0,0,
+sphere_two_loops,Silhouettes,Images + ball,0,0,0,
+sphere_two_loops,Silhouettes,D2,0,0,0,
+sphere_two_loops,Silhouettes,Radial fractions,0,0,0,
+sphere_two_loops,Images,Statistics + ball,0,0,0,
+sphere_two_loops,Images,Betti curves + ball,0,0,0,
+sphere_two_loops,Images,Silhouettes + ball,0,0,0,
+sphere_two_loops,Images,Images + ball,0,0,0,
+sphere_two_loops,Images,D2,0,0,0,
+sphere_two_loops,Images,Radial fractions,0,0,0,
+sphere_two_loops,Statistics + ball,Betti curves + ball,0,0,0,
+sphere_two_loops,Statistics + ball,Silhouettes + ball,0,0,0,
+sphere_two_loops,Statistics + ball,Images + ball,0,0,0,
+sphere_two_loops,Statistics + ball,D2,0,0,0,
+sphere_two_loops,Statistics + ball,Radial fractions,0,0,0,
+sphere_two_loops,Betti curves + ball,Silhouettes + ball,0,0,0,
+sphere_two_loops,Betti curves + ball,Images + ball,0,0,0,
+sphere_two_loops,Betti curves + ball,D2,0,0,0,
+sphere_two_loops,Betti curves + ball,Radial fractions,0,0,0,
+sphere_two_loops,Silhouettes + ball,Images + ball,0,0,0,
+sphere_two_loops,Silhouettes + ball,D2,0,0,0,
+sphere_two_loops,Silhouettes + ball,Radial fractions,0,0,0,
+sphere_two_loops,Images + ball,D2,0,0,0,
+sphere_two_loops,Images + ball,Radial fractions,0,0,0,
+sphere_two_loops,D2,Radial fractions,0,0,0,

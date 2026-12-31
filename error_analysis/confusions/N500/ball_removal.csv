@@ -1,0 +1,109 @@
+true,method,clouds,both_correct,corrected,new_errors,both_wrong
+ALL,Statistics,5200,4638,500,5,57
+ALL,Betti curves,5200,4628,482,43,47
+ALL,Silhouettes,5200,4634,455,52,59
+ALL,Images,5200,4876,296,12,16
+line,Statistics,200,200,0,0,0
+line,Betti curves,200,200,0,0,0
+line,Silhouettes,200,200,0,0,0
+line,Images,200,200,0,0,0
+circle,Statistics,200,200,0,0,0
+circle,Betti curves,200,200,0,0,0
+circle,Silhouettes,200,200,0,0,0
+circle,Images,200,200,0,0,0
+disk,Statistics,200,200,0,0,0
+disk,Betti curves,200,200,0,0,0
+disk,Silhouettes,200,200,0,0,0
+disk,Images,200,200,0,0,0
+ball,Statistics,200,166,34,0,0
+ball,Betti curves,200,180,20,0,0
+ball,Silhouettes,200,179,21,0,0
+ball,Images,200,195,5,0,0
+sphere,Statistics,200,200,0,0,0
+sphere,Betti curves,200,200,0,0,0
+sphere,Silhouettes,200,200,0,0,0
+sphere,Images,200,200,0,0,0
+cube,Statistics,200,149,49,1,1
+cube,Betti curves,200,172,27,1,0
+cube,Silhouettes,200,176,22,1,1
+cube,Images,200,180,16,3,1
+solid_ellipsoid,Statistics,200,142,57,0,1
+solid_ellipsoid,Betti curves,200,123,77,0,0
+solid_ellipsoid,Silhouettes,200,120,78,0,2
+solid_ellipsoid,Images,200,123,77,0,0
+torus,Statistics,200,167,5,0,28
+torus,Betti curves,200,163,15,9,13
+torus,Silhouettes,200,151,11,7,31
+torus,Images,200,188,5,1,6
+annulus,Statistics,200,155,45,0,0
+annulus,Betti curves,200,199,0,1,0
+annulus,Silhouettes,200,195,0,4,1
+annulus,Images,200,183,14,0,3
+pyramid,Statistics,200,194,4,2,0
+pyramid,Betti curves,200,192,5,3,0
+pyramid,Silhouettes,200,180,16,3,1
+pyramid,Images,200,187,11,2,0
+ellipsoid,Statistics,200,195,5,0,0
+ellipsoid,Betti curves,200,184,14,1,1
+ellipsoid,Silhouettes,200,182,17,1,0
+ellipsoid,Images,200,197,2,1,0
+mobius_strip,Statistics,200,177,16,0,7
+mobius_strip,Betti curves,200,187,9,1,3
+mobius_strip,Silhouettes,200,188,8,4,0
+mobius_strip,Images,200,190,5,3,2
+cylinder,Statistics,200,70,129,0,1
+cylinder,Betti curves,200,57,142,0,1
+cylinder,Silhouettes,200,62,133,0,5
+cylinder,Images,200,71,127,0,2
+figure_eight,Statistics,200,200,0,0,0
+figure_eight,Betti curves,200,200,0,0,0
+figure_eight,Silhouettes,200,200,0,0,0
+figure_eight,Images,200,200,0,0,0
+punctured_sphere,Statistics,200,175,18,0,7
+punctured_sphere,Betti curves,200,200,0,0,0
+punctured_sphere,Silhouettes,200,200,0,0,0
+punctured_sphere,Images,200,200,0,0,0
+cube_surface,Statistics,200,178,22,0,0
+cube_surface,Betti curves,200,190,10,0,0
+cube_surface,Silhouettes,200,187,13,0,0
+cube_surface,Images,200,199,1,0,0
+pyramid_surface,Statistics,200,200,0,0,0
+pyramid_surface,Betti curves,200,200,0,0,0
+pyramid_surface,Silhouettes,200,200,0,0,0
+pyramid_surface,Images,200,200,0,0,0
+cylinder_surface,Statistics,200,161,39,0,0
+cylinder_surface,Betti curves,200,129,71,0,0
+cylinder_surface,Silhouettes,200,154,45,1,0
+cylinder_surface,Images,200,186,14,0,0
+square_outline,Statistics,200,200,0,0,0
+square_outline,Betti curves,200,200,0,0,0
+square_outline,Silhouettes,200,200,0,0,0
+square_outline,Images,200,200,0,0,0
+open_tube,Statistics,200,198,2,0,0
+open_tube,Betti curves,200,200,0,0,0
+open_tube,Silhouettes,200,199,1,0,0
+open_tube,Images,200,200,0,0,0
+solid_torus,Statistics,200,200,0,0,0
+solid_torus,Betti curves,200,199,1,0,0
+solid_torus,Silhouettes,200,200,0,0,0
+solid_torus,Images,200,200,0,0,0
+disk_two_holes,Statistics,200,196,2,0,2
+disk_two_holes,Betti curves,200,200,0,0,0
+disk_two_holes,Silhouettes,200,194,0,0,6
+disk_two_holes,Images,200,195,5,0,0
+punctured_torus,Statistics,200,194,3,1,2
+punctured_torus,Betti curves,200,173,4,19,4
+punctured_torus,Silhouettes,200,160,12,24,4
+punctured_torus,Images,200,200,0,0,0
+elliptical_torus,Statistics,200,153,38,1,8
+elliptical_torus,Betti curves,200,112,55,8,25
+elliptical_torus,Silhouettes,200,137,48,7,8
+elliptical_torus,Images,200,188,8,2,2
+square_torus,Statistics,200,168,32,0,0
+square_torus,Betti curves,200,168,32,0,0
+square_torus,Silhouettes,200,170,30,0,0
+square_torus,Images,200,194,6,0,0
+sphere_two_loops,Statistics,200,200,0,0,0
+sphere_two_loops,Betti curves,200,200,0,0,0
+sphere_two_loops,Silhouettes,200,200,0,0,0
+sphere_two_loops,Images,200,200,0,0,0

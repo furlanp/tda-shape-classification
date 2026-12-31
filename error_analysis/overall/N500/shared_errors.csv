@@ -1,0 +1,46 @@
+method_A,method_B,errors_A,errors_B,observed,expected_within_classes,observed_minus_expected
+D2,Radial fractions,129,965,74,43.510000000000005,30.489999999999995
+D2,Statistics,129,557,47,20.385,26.615
+D2,Betti curves,129,529,39,19.33,19.67
+D2,Silhouettes,129,514,34,19.82,14.18
+D2,Images,129,312,28,12.350000000000001,15.649999999999999
+D2,Statistics + ball,129,62,13,3.16,9.84
+D2,Betti curves + ball,129,90,19,7.250000000000001,11.75
+D2,Silhouettes + ball,129,111,19,8.215,10.785
+D2,Images + ball,129,28,8,1.0250000000000001,6.975
+Radial fractions,Statistics,965,557,133,108.05000000000001,24.94999999999999
+Radial fractions,Betti curves,965,529,137,95.41999999999999,41.58000000000001
+Radial fractions,Silhouettes,965,514,123,87.415,35.584999999999994
+Radial fractions,Images,965,312,67,48.47,18.53
+Radial fractions,Statistics + ball,965,62,35,16.12,18.88
+Radial fractions,Betti curves + ball,965,90,68,31.505000000000003,36.495
+Radial fractions,Silhouettes + ball,965,111,60,35.315,24.685000000000002
+Radial fractions,Images + ball,965,28,22,6.745000000000001,15.254999999999999
+Statistics,Betti curves,557,529,305,170.57,134.43
+Statistics,Silhouettes,557,514,318,159.475,158.525
+Statistics,Images,557,312,209,124.195,84.805
+Statistics,Statistics + ball,557,62,57,9.965,47.035
+Statistics,Betti curves + ball,557,90,33,13.49,19.509999999999998
+Statistics,Silhouettes + ball,557,111,38,16.755000000000003,21.244999999999997
+Statistics,Images + ball,557,28,20,5.6899999999999995,14.31
+Betti curves,Silhouettes,529,514,364,187.2,176.8
+Betti curves,Images,529,312,214,137.04,76.96000000000001
+Betti curves,Statistics + ball,529,62,31,9.48,21.52
+Betti curves,Betti curves + ball,529,90,47,18.515,28.485
+Betti curves,Silhouettes + ball,529,111,35,17.825000000000003,17.174999999999997
+Betti curves,Images + ball,529,28,19,4.975,14.025
+Silhouettes,Images,514,312,234,133.13500000000002,100.86499999999998
+Silhouettes,Statistics + ball,514,62,36,10.47,25.53
+Silhouettes,Betti curves + ball,514,90,37,17.095,19.905
+Silhouettes,Silhouettes + ball,514,111,59,19.915,39.085
+Silhouettes,Images + ball,514,28,14,4.9,9.1
+Images,Statistics + ball,312,62,18,3.595,14.405
+Images,Betti curves + ball,312,90,11,4.0,7.0
+Images,Silhouettes + ball,312,111,20,8.02,11.98
+Images,Images + ball,312,28,16,2.7649999999999997,13.235
+Statistics + ball,Betti curves + ball,62,90,25,5.095000000000001,19.905
+Statistics + ball,Silhouettes + ball,62,111,31,6.71,24.29
+Statistics + ball,Images + ball,62,28,17,1.405,15.595
+Betti curves + ball,Silhouettes + ball,90,111,53,10.085,42.915
+Betti curves + ball,Images + ball,90,28,14,1.615,12.385
+Silhouettes + ball,Images + ball,111,28,17,1.9400000000000002,15.06

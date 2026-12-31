@@ -1,0 +1,565 @@
+method,true,predicted,clouds_in_class,count,pct_of_true_class,correct,same_betti_triple
+Statistics,line,line,200,200,100.0,True,True
+Statistics,circle,circle,200,200,100.0,True,True
+Statistics,disk,disk,200,200,100.0,True,True
+Statistics,ball,ball,200,166,83.0,True,True
+Statistics,ball,cube,200,28,14.0,False,True
+Statistics,ball,cylinder,200,6,3.0,False,True
+Statistics,sphere,sphere,200,200,100.0,True,True
+Statistics,cube,cube,200,150,75.0,True,True
+Statistics,cube,cylinder,200,40,20.0,False,True
+Statistics,cube,ball,200,10,5.0,False,True
+Statistics,solid_ellipsoid,solid_ellipsoid,200,142,71.0,True,True
+Statistics,solid_ellipsoid,cylinder,200,40,20.0,False,True
+Statistics,solid_ellipsoid,ball,200,7,3.5,False,True
+Statistics,solid_ellipsoid,pyramid,200,6,3.0,False,True
+Statistics,solid_ellipsoid,cube,200,5,2.5,False,True
+Statistics,torus,torus,200,167,83.5,True,True
+Statistics,torus,elliptical_torus,200,29,14.5,False,True
+Statistics,torus,punctured_torus,200,4,2.0,False,False
+Statistics,annulus,annulus,200,155,77.5,True,True
+Statistics,annulus,disk_two_holes,200,44,22.0,False,False
+Statistics,annulus,disk,200,1,0.5,False,False
+Statistics,pyramid,pyramid,200,196,98.0,True,True
+Statistics,pyramid,solid_ellipsoid,200,2,1.0,False,True
+Statistics,pyramid,cylinder,200,2,1.0,False,True
+Statistics,ellipsoid,ellipsoid,200,195,97.5,True,True
+Statistics,ellipsoid,cylinder_surface,200,5,2.5,False,True
+Statistics,mobius_strip,mobius_strip,200,177,88.5,True,True
+Statistics,mobius_strip,annulus,200,23,11.5,False,True
+Statistics,cylinder,cylinder,200,70,35.0,True,True
+Statistics,cylinder,cube,200,59,29.5,False,True
+Statistics,cylinder,solid_ellipsoid,200,42,21.0,False,True
+Statistics,cylinder,ball,200,17,8.5,False,True
+Statistics,cylinder,pyramid,200,12,6.0,False,True
+Statistics,figure_eight,figure_eight,200,200,100.0,True,True
+Statistics,punctured_sphere,punctured_sphere,200,175,87.5,True,True
+Statistics,punctured_sphere,ellipsoid,200,22,11.0,False,False
+Statistics,punctured_sphere,cylinder_surface,200,3,1.5,False,False
+Statistics,cube_surface,cube_surface,200,178,89.0,True,True
+Statistics,cube_surface,cylinder_surface,200,22,11.0,False,True
+Statistics,pyramid_surface,pyramid_surface,200,200,100.0,True,True
+Statistics,cylinder_surface,cylinder_surface,200,161,80.5,True,True
+Statistics,cylinder_surface,cube_surface,200,27,13.5,False,True
+Statistics,cylinder_surface,pyramid_surface,200,8,4.0,False,True
+Statistics,cylinder_surface,ellipsoid,200,4,2.0,False,True
+Statistics,square_outline,square_outline,200,200,100.0,True,True
+Statistics,open_tube,open_tube,200,198,99.0,True,True
+Statistics,open_tube,punctured_torus,200,2,1.0,False,False
+Statistics,solid_torus,solid_torus,200,200,100.0,True,True
+Statistics,disk_two_holes,disk_two_holes,200,196,98.0,True,True
+Statistics,disk_two_holes,disk,200,2,1.0,False,False
+Statistics,disk_two_holes,annulus,200,2,1.0,False,False
+Statistics,punctured_torus,punctured_torus,200,195,97.5,True,True
+Statistics,punctured_torus,torus,200,3,1.5,False,False
+Statistics,punctured_torus,open_tube,200,1,0.5,False,False
+Statistics,punctured_torus,elliptical_torus,200,1,0.5,False,False
+Statistics,elliptical_torus,elliptical_torus,200,154,77.0,True,True
+Statistics,elliptical_torus,square_torus,200,29,14.5,False,True
+Statistics,elliptical_torus,torus,200,15,7.5,False,True
+Statistics,elliptical_torus,punctured_torus,200,2,1.0,False,False
+Statistics,square_torus,square_torus,200,168,84.0,True,True
+Statistics,square_torus,elliptical_torus,200,32,16.0,False,True
+Statistics,sphere_two_loops,sphere_two_loops,200,200,100.0,True,True
+Betti curves,line,line,200,200,100.0,True,True
+Betti curves,circle,circle,200,200,100.0,True,True
+Betti curves,disk,disk,200,200,100.0,True,True
+Betti curves,ball,ball,200,180,90.0,True,True
+Betti curves,ball,cube,200,18,9.0,False,True
+Betti curves,ball,cylinder,200,2,1.0,False,True
+Betti curves,sphere,sphere,200,200,100.0,True,True
+Betti curves,cube,cube,200,173,86.5,True,True
+Betti curves,cube,cylinder,200,23,11.5,False,True
+Betti curves,cube,ball,200,4,2.0,False,True
+Betti curves,solid_ellipsoid,solid_ellipsoid,200,123,61.5,True,True
+Betti curves,solid_ellipsoid,cylinder,200,42,21.0,False,True
+Betti curves,solid_ellipsoid,pyramid,200,23,11.5,False,True
+Betti curves,solid_ellipsoid,cube,200,12,6.0,False,True
+Betti curves,torus,torus,200,172,86.0,True,True
+Betti curves,torus,elliptical_torus,200,21,10.5,False,True
+Betti curves,torus,square_torus,200,4,2.0,False,True
+Betti curves,torus,punctured_torus,200,3,1.5,False,False
+Betti curves,annulus,annulus,200,200,100.0,True,True
+Betti curves,pyramid,pyramid,200,195,97.5,True,True
+Betti curves,pyramid,solid_ellipsoid,200,5,2.5,False,True
+Betti curves,ellipsoid,ellipsoid,200,185,92.5,True,True
+Betti curves,ellipsoid,cylinder_surface,200,15,7.5,False,True
+Betti curves,mobius_strip,mobius_strip,200,188,94.0,True,True
+Betti curves,mobius_strip,annulus,200,12,6.0,False,True
+Betti curves,cylinder,cube,200,70,35.0,False,True
+Betti curves,cylinder,cylinder,200,57,28.5,True,True
+Betti curves,cylinder,solid_ellipsoid,200,36,18.0,False,True
+Betti curves,cylinder,pyramid,200,23,11.5,False,True
+Betti curves,cylinder,ball,200,14,7.0,False,True
+Betti curves,figure_eight,figure_eight,200,200,100.0,True,True
+Betti curves,punctured_sphere,punctured_sphere,200,200,100.0,True,True
+Betti curves,cube_surface,cube_surface,200,190,95.0,True,True
+Betti curves,cube_surface,cylinder_surface,200,10,5.0,False,True
+Betti curves,pyramid_surface,pyramid_surface,200,200,100.0,True,True
+Betti curves,cylinder_surface,cylinder_surface,200,129,64.5,True,True
+Betti curves,cylinder_surface,ellipsoid,200,45,22.5,False,True
+Betti curves,cylinder_surface,cube_surface,200,18,9.0,False,True
+Betti curves,cylinder_surface,pyramid_surface,200,8,4.0,False,True
+Betti curves,square_outline,square_outline,200,200,100.0,True,True
+Betti curves,open_tube,open_tube,200,200,100.0,True,True
+Betti curves,solid_torus,solid_torus,200,199,99.5,True,True
+Betti curves,solid_torus,pyramid,200,1,0.5,False,False
+Betti curves,disk_two_holes,disk_two_holes,200,200,100.0,True,True
+Betti curves,punctured_torus,punctured_torus,200,192,96.0,True,True
+Betti curves,punctured_torus,square_torus,200,4,2.0,False,False
+Betti curves,punctured_torus,mobius_strip,200,3,1.5,False,False
+Betti curves,punctured_torus,elliptical_torus,200,1,0.5,False,False
+Betti curves,elliptical_torus,elliptical_torus,200,120,60.0,True,True
+Betti curves,elliptical_torus,torus,200,34,17.0,False,True
+Betti curves,elliptical_torus,square_torus,200,25,12.5,False,True
+Betti curves,elliptical_torus,open_tube,200,15,7.5,False,False
+Betti curves,elliptical_torus,punctured_torus,200,6,3.0,False,False
+Betti curves,square_torus,square_torus,200,168,84.0,True,True
+Betti curves,square_torus,elliptical_torus,200,28,14.0,False,True
+Betti curves,square_torus,torus,200,2,1.0,False,True
+Betti curves,square_torus,punctured_torus,200,2,1.0,False,False
+Betti curves,sphere_two_loops,sphere_two_loops,200,200,100.0,True,True
+Silhouettes,line,line,200,200,100.0,True,True
+Silhouettes,circle,circle,200,200,100.0,True,True
+Silhouettes,disk,disk,200,200,100.0,True,True
+Silhouettes,ball,ball,200,179,89.5,True,True
+Silhouettes,ball,cube,200,15,7.5,False,True
+Silhouettes,ball,cylinder,200,6,3.0,False,True
+Silhouettes,sphere,sphere,200,200,100.0,True,True
+Silhouettes,cube,cube,200,177,88.5,True,True
+Silhouettes,cube,cylinder,200,22,11.0,False,True
+Silhouettes,cube,ball,200,1,0.5,False,True
+Silhouettes,solid_ellipsoid,solid_ellipsoid,200,120,60.0,True,True
+Silhouettes,solid_ellipsoid,cylinder,200,43,21.5,False,True
+Silhouettes,solid_ellipsoid,pyramid,200,27,13.5,False,True
+Silhouettes,solid_ellipsoid,cube,200,10,5.0,False,True
+Silhouettes,torus,torus,200,158,79.0,True,True
+Silhouettes,torus,elliptical_torus,200,28,14.0,False,True
+Silhouettes,torus,square_torus,200,7,3.5,False,True
+Silhouettes,torus,punctured_torus,200,6,3.0,False,False
+Silhouettes,torus,open_tube,200,1,0.5,False,False
+Silhouettes,annulus,annulus,200,199,99.5,True,True
+Silhouettes,annulus,disk_two_holes,200,1,0.5,False,False
+Silhouettes,pyramid,pyramid,200,183,91.5,True,True
+Silhouettes,pyramid,solid_ellipsoid,200,14,7.0,False,True
+Silhouettes,pyramid,cylinder,200,3,1.5,False,True
+Silhouettes,ellipsoid,ellipsoid,200,183,91.5,True,True
+Silhouettes,ellipsoid,cylinder_surface,200,17,8.5,False,True
+Silhouettes,mobius_strip,mobius_strip,200,192,96.0,True,True
+Silhouettes,mobius_strip,annulus,200,8,4.0,False,True
+Silhouettes,cylinder,cube,200,71,35.5,False,True
+Silhouettes,cylinder,cylinder,200,62,31.0,True,True
+Silhouettes,cylinder,solid_ellipsoid,200,30,15.0,False,True
+Silhouettes,cylinder,pyramid,200,27,13.5,False,True
+Silhouettes,cylinder,ball,200,10,5.0,False,True
+Silhouettes,figure_eight,figure_eight,200,200,100.0,True,True
+Silhouettes,punctured_sphere,punctured_sphere,200,200,100.0,True,True
+Silhouettes,cube_surface,cube_surface,200,187,93.5,True,True
+Silhouettes,cube_surface,cylinder_surface,200,12,6.0,False,True
+Silhouettes,cube_surface,sphere_two_loops,200,1,0.5,False,False
+Silhouettes,pyramid_surface,pyramid_surface,200,200,100.0,True,True
+Silhouettes,cylinder_surface,cylinder_surface,200,155,77.5,True,True
+Silhouettes,cylinder_surface,cube_surface,200,21,10.5,False,True
+Silhouettes,cylinder_surface,ellipsoid,200,16,8.0,False,True
+Silhouettes,cylinder_surface,pyramid_surface,200,8,4.0,False,True
+Silhouettes,square_outline,square_outline,200,200,100.0,True,True
+Silhouettes,open_tube,open_tube,200,199,99.5,True,True
+Silhouettes,open_tube,torus,200,1,0.5,False,False
+Silhouettes,solid_torus,solid_torus,200,200,100.0,True,True
+Silhouettes,disk_two_holes,disk_two_holes,200,194,97.0,True,True
+Silhouettes,disk_two_holes,disk,200,6,3.0,False,False
+Silhouettes,punctured_torus,punctured_torus,200,184,92.0,True,True
+Silhouettes,punctured_torus,elliptical_torus,200,8,4.0,False,False
+Silhouettes,punctured_torus,torus,200,2,1.0,False,False
+Silhouettes,punctured_torus,mobius_strip,200,2,1.0,False,False
+Silhouettes,punctured_torus,open_tube,200,2,1.0,False,False
+Silhouettes,punctured_torus,square_torus,200,2,1.0,False,False
+Silhouettes,elliptical_torus,elliptical_torus,200,144,72.0,True,True
+Silhouettes,elliptical_torus,square_torus,200,31,15.5,False,True
+Silhouettes,elliptical_torus,torus,200,20,10.0,False,True
+Silhouettes,elliptical_torus,punctured_torus,200,5,2.5,False,False
+Silhouettes,square_torus,square_torus,200,170,85.0,True,True
+Silhouettes,square_torus,elliptical_torus,200,28,14.0,False,True
+Silhouettes,square_torus,torus,200,1,0.5,False,True
+Silhouettes,square_torus,solid_torus,200,1,0.5,False,False
+Silhouettes,sphere_two_loops,sphere_two_loops,200,200,100.0,True,True
+Images,line,line,200,200,100.0,True,True
+Images,circle,circle,200,200,100.0,True,True
+Images,disk,disk,200,200,100.0,True,True
+Images,ball,ball,200,195,97.5,True,True
+Images,ball,cylinder,200,4,2.0,False,True
+Images,ball,cube,200,1,0.5,False,True
+Images,sphere,sphere,200,200,100.0,True,True
+Images,cube,cube,200,183,91.5,True,True
+Images,cube,cylinder,200,14,7.0,False,True
+Images,cube,ball,200,3,1.5,False,True
+Images,solid_ellipsoid,solid_ellipsoid,200,123,61.5,True,True
+Images,solid_ellipsoid,cylinder,200,55,27.5,False,True
+Images,solid_ellipsoid,cube,200,14,7.0,False,True
+Images,solid_ellipsoid,pyramid,200,8,4.0,False,True
+Images,torus,torus,200,189,94.5,True,True
+Images,torus,elliptical_torus,200,7,3.5,False,True
+Images,torus,punctured_torus,200,3,1.5,False,False
+Images,torus,square_torus,200,1,0.5,False,True
+Images,annulus,annulus,200,183,91.5,True,True
+Images,annulus,disk_two_holes,200,17,8.5,False,False
+Images,pyramid,pyramid,200,189,94.5,True,True
+Images,pyramid,cylinder,200,7,3.5,False,True
+Images,pyramid,solid_ellipsoid,200,4,2.0,False,True
+Images,ellipsoid,ellipsoid,200,198,99.0,True,True
+Images,ellipsoid,cylinder_surface,200,2,1.0,False,True
+Images,mobius_strip,mobius_strip,200,193,96.5,True,True
+Images,mobius_strip,annulus,200,7,3.5,False,True
+Images,cylinder,cube,200,75,37.5,False,True
+Images,cylinder,cylinder,200,71,35.5,True,True
+Images,cylinder,solid_ellipsoid,200,34,17.0,False,True
+Images,cylinder,pyramid,200,11,5.5,False,True
+Images,cylinder,ball,200,9,4.5,False,True
+Images,figure_eight,figure_eight,200,200,100.0,True,True
+Images,punctured_sphere,punctured_sphere,200,200,100.0,True,True
+Images,cube_surface,cube_surface,200,199,99.5,True,True
+Images,cube_surface,cylinder_surface,200,1,0.5,False,True
+Images,pyramid_surface,pyramid_surface,200,200,100.0,True,True
+Images,cylinder_surface,cylinder_surface,200,186,93.0,True,True
+Images,cylinder_surface,ellipsoid,200,9,4.5,False,True
+Images,cylinder_surface,cube_surface,200,5,2.5,False,True
+Images,square_outline,square_outline,200,200,100.0,True,True
+Images,open_tube,open_tube,200,200,100.0,True,True
+Images,solid_torus,solid_torus,200,200,100.0,True,True
+Images,disk_two_holes,disk_two_holes,200,195,97.5,True,True
+Images,disk_two_holes,annulus,200,4,2.0,False,False
+Images,disk_two_holes,disk,200,1,0.5,False,False
+Images,punctured_torus,punctured_torus,200,200,100.0,True,True
+Images,elliptical_torus,elliptical_torus,200,190,95.0,True,True
+Images,elliptical_torus,square_torus,200,5,2.5,False,True
+Images,elliptical_torus,punctured_torus,200,3,1.5,False,False
+Images,elliptical_torus,torus,200,1,0.5,False,True
+Images,elliptical_torus,solid_torus,200,1,0.5,False,False
+Images,square_torus,square_torus,200,194,97.0,True,True
+Images,square_torus,solid_torus,200,3,1.5,False,False
+Images,square_torus,elliptical_torus,200,3,1.5,False,True
+Images,sphere_two_loops,sphere_two_loops,200,200,100.0,True,True
+Statistics + ball,line,line,200,200,100.0,True,True
+Statistics + ball,circle,circle,200,200,100.0,True,True
+Statistics + ball,disk,disk,200,200,100.0,True,True
+Statistics + ball,ball,ball,200,200,100.0,True,True
+Statistics + ball,sphere,sphere,200,200,100.0,True,True
+Statistics + ball,cube,cube,200,198,99.0,True,True
+Statistics + ball,cube,cylinder,200,2,1.0,False,True
+Statistics + ball,solid_ellipsoid,solid_ellipsoid,200,199,99.5,True,True
+Statistics + ball,solid_ellipsoid,cylinder,200,1,0.5,False,True
+Statistics + ball,torus,torus,200,172,86.0,True,True
+Statistics + ball,torus,elliptical_torus,200,25,12.5,False,True
+Statistics + ball,torus,punctured_torus,200,3,1.5,False,False
+Statistics + ball,annulus,annulus,200,200,100.0,True,True
+Statistics + ball,pyramid,pyramid,200,198,99.0,True,True
+Statistics + ball,pyramid,solid_ellipsoid,200,2,1.0,False,True
+Statistics + ball,ellipsoid,ellipsoid,200,200,100.0,True,True
+Statistics + ball,mobius_strip,mobius_strip,200,193,96.5,True,True
+Statistics + ball,mobius_strip,annulus,200,7,3.5,False,True
+Statistics + ball,cylinder,cylinder,200,199,99.5,True,True
+Statistics + ball,cylinder,solid_ellipsoid,200,1,0.5,False,True
+Statistics + ball,figure_eight,figure_eight,200,200,100.0,True,True
+Statistics + ball,punctured_sphere,punctured_sphere,200,193,96.5,True,True
+Statistics + ball,punctured_sphere,cylinder_surface,200,4,2.0,False,False
+Statistics + ball,punctured_sphere,sphere,200,3,1.5,False,False
+Statistics + ball,cube_surface,cube_surface,200,200,100.0,True,True
+Statistics + ball,pyramid_surface,pyramid_surface,200,200,100.0,True,True
+Statistics + ball,cylinder_surface,cylinder_surface,200,200,100.0,True,True
+Statistics + ball,square_outline,square_outline,200,200,100.0,True,True
+Statistics + ball,open_tube,open_tube,200,200,100.0,True,True
+Statistics + ball,solid_torus,solid_torus,200,200,100.0,True,True
+Statistics + ball,disk_two_holes,disk_two_holes,200,198,99.0,True,True
+Statistics + ball,disk_two_holes,disk,200,2,1.0,False,False
+Statistics + ball,punctured_torus,punctured_torus,200,197,98.5,True,True
+Statistics + ball,punctured_torus,torus,200,2,1.0,False,False
+Statistics + ball,punctured_torus,square_torus,200,1,0.5,False,False
+Statistics + ball,elliptical_torus,elliptical_torus,200,191,95.5,True,True
+Statistics + ball,elliptical_torus,torus,200,8,4.0,False,True
+Statistics + ball,elliptical_torus,punctured_torus,200,1,0.5,False,False
+Statistics + ball,square_torus,square_torus,200,200,100.0,True,True
+Statistics + ball,sphere_two_loops,sphere_two_loops,200,200,100.0,True,True
+Betti curves + ball,line,line,200,200,100.0,True,True
+Betti curves + ball,circle,circle,200,200,100.0,True,True
+Betti curves + ball,disk,disk,200,200,100.0,True,True
+Betti curves + ball,ball,ball,200,200,100.0,True,True
+Betti curves + ball,sphere,sphere,200,200,100.0,True,True
+Betti curves + ball,cube,cube,200,199,99.5,True,True
+Betti curves + ball,cube,cylinder,200,1,0.5,False,True
+Betti curves + ball,solid_ellipsoid,solid_ellipsoid,200,200,100.0,True,True
+Betti curves + ball,torus,torus,200,178,89.0,True,True
+Betti curves + ball,torus,elliptical_torus,200,17,8.5,False,True
+Betti curves + ball,torus,punctured_torus,200,5,2.5,False,False
+Betti curves + ball,annulus,annulus,200,199,99.5,True,True
+Betti curves + ball,annulus,mobius_strip,200,1,0.5,False,True
+Betti curves + ball,pyramid,pyramid,200,197,98.5,True,True
+Betti curves + ball,pyramid,solid_ellipsoid,200,3,1.5,False,True
+Betti curves + ball,ellipsoid,ellipsoid,200,198,99.0,True,True
+Betti curves + ball,ellipsoid,cylinder_surface,200,2,1.0,False,True
+Betti curves + ball,mobius_strip,mobius_strip,200,196,98.0,True,True
+Betti curves + ball,mobius_strip,annulus,200,4,2.0,False,True
+Betti curves + ball,cylinder,cylinder,200,199,99.5,True,True
+Betti curves + ball,cylinder,solid_ellipsoid,200,1,0.5,False,True
+Betti curves + ball,figure_eight,figure_eight,200,200,100.0,True,True
+Betti curves + ball,punctured_sphere,punctured_sphere,200,200,100.0,True,True
+Betti curves + ball,cube_surface,cube_surface,200,200,100.0,True,True
+Betti curves + ball,pyramid_surface,pyramid_surface,200,200,100.0,True,True
+Betti curves + ball,cylinder_surface,cylinder_surface,200,200,100.0,True,True
+Betti curves + ball,square_outline,square_outline,200,200,100.0,True,True
+Betti curves + ball,open_tube,open_tube,200,200,100.0,True,True
+Betti curves + ball,solid_torus,solid_torus,200,200,100.0,True,True
+Betti curves + ball,disk_two_holes,disk_two_holes,200,200,100.0,True,True
+Betti curves + ball,punctured_torus,punctured_torus,200,177,88.5,True,True
+Betti curves + ball,punctured_torus,torus,200,17,8.5,False,False
+Betti curves + ball,punctured_torus,elliptical_torus,200,3,1.5,False,False
+Betti curves + ball,punctured_torus,mobius_strip,200,2,1.0,False,False
+Betti curves + ball,punctured_torus,open_tube,200,1,0.5,False,False
+Betti curves + ball,elliptical_torus,elliptical_torus,200,167,83.5,True,True
+Betti curves + ball,elliptical_torus,torus,200,27,13.5,False,True
+Betti curves + ball,elliptical_torus,punctured_torus,200,6,3.0,False,False
+Betti curves + ball,square_torus,square_torus,200,200,100.0,True,True
+Betti curves + ball,sphere_two_loops,sphere_two_loops,200,200,100.0,True,True
+Silhouettes + ball,line,line,200,200,100.0,True,True
+Silhouettes + ball,circle,circle,200,200,100.0,True,True
+Silhouettes + ball,disk,disk,200,200,100.0,True,True
+Silhouettes + ball,ball,ball,200,200,100.0,True,True
+Silhouettes + ball,sphere,sphere,200,200,100.0,True,True
+Silhouettes + ball,cube,cube,200,198,99.0,True,True
+Silhouettes + ball,cube,cylinder,200,2,1.0,False,True
+Silhouettes + ball,solid_ellipsoid,solid_ellipsoid,200,198,99.0,True,True
+Silhouettes + ball,solid_ellipsoid,cylinder,200,2,1.0,False,True
+Silhouettes + ball,torus,torus,200,162,81.0,True,True
+Silhouettes + ball,torus,elliptical_torus,200,31,15.5,False,True
+Silhouettes + ball,torus,punctured_torus,200,7,3.5,False,False
+Silhouettes + ball,annulus,annulus,200,195,97.5,True,True
+Silhouettes + ball,annulus,disk_two_holes,200,3,1.5,False,False
+Silhouettes + ball,annulus,mobius_strip,200,2,1.0,False,True
+Silhouettes + ball,pyramid,pyramid,200,196,98.0,True,True
+Silhouettes + ball,pyramid,solid_ellipsoid,200,4,2.0,False,True
+Silhouettes + ball,ellipsoid,ellipsoid,200,199,99.5,True,True
+Silhouettes + ball,ellipsoid,cylinder_surface,200,1,0.5,False,True
+Silhouettes + ball,mobius_strip,mobius_strip,200,196,98.0,True,True
+Silhouettes + ball,mobius_strip,annulus,200,4,2.0,False,True
+Silhouettes + ball,cylinder,cylinder,200,195,97.5,True,True
+Silhouettes + ball,cylinder,solid_ellipsoid,200,5,2.5,False,True
+Silhouettes + ball,figure_eight,figure_eight,200,200,100.0,True,True
+Silhouettes + ball,punctured_sphere,punctured_sphere,200,200,100.0,True,True
+Silhouettes + ball,cube_surface,cube_surface,200,200,100.0,True,True
+Silhouettes + ball,pyramid_surface,pyramid_surface,200,200,100.0,True,True
+Silhouettes + ball,cylinder_surface,cylinder_surface,200,199,99.5,True,True
+Silhouettes + ball,cylinder_surface,ellipsoid,200,1,0.5,False,True
+Silhouettes + ball,square_outline,square_outline,200,200,100.0,True,True
+Silhouettes + ball,open_tube,open_tube,200,200,100.0,True,True
+Silhouettes + ball,solid_torus,solid_torus,200,200,100.0,True,True
+Silhouettes + ball,disk_two_holes,disk_two_holes,200,194,97.0,True,True
+Silhouettes + ball,disk_two_holes,disk,200,6,3.0,False,False
+Silhouettes + ball,punctured_torus,punctured_torus,200,172,86.0,True,True
+Silhouettes + ball,punctured_torus,torus,200,21,10.5,False,False
+Silhouettes + ball,punctured_torus,elliptical_torus,200,4,2.0,False,False
+Silhouettes + ball,punctured_torus,mobius_strip,200,3,1.5,False,False
+Silhouettes + ball,elliptical_torus,elliptical_torus,200,185,92.5,True,True
+Silhouettes + ball,elliptical_torus,torus,200,11,5.5,False,True
+Silhouettes + ball,elliptical_torus,punctured_torus,200,4,2.0,False,False
+Silhouettes + ball,square_torus,square_torus,200,200,100.0,True,True
+Silhouettes + ball,sphere_two_loops,sphere_two_loops,200,200,100.0,True,True
+Images + ball,line,line,200,200,100.0,True,True
+Images + ball,circle,circle,200,200,100.0,True,True
+Images + ball,disk,disk,200,200,100.0,True,True
+Images + ball,ball,ball,200,200,100.0,True,True
+Images + ball,sphere,sphere,200,200,100.0,True,True
+Images + ball,cube,cube,200,196,98.0,True,True
+Images + ball,cube,cylinder,200,4,2.0,False,True
+Images + ball,solid_ellipsoid,solid_ellipsoid,200,200,100.0,True,True
+Images + ball,torus,torus,200,193,96.5,True,True
+Images + ball,torus,elliptical_torus,200,5,2.5,False,True
+Images + ball,torus,punctured_torus,200,2,1.0,False,False
+Images + ball,annulus,annulus,200,197,98.5,True,True
+Images + ball,annulus,disk,200,3,1.5,False,False
+Images + ball,pyramid,pyramid,200,198,99.0,True,True
+Images + ball,pyramid,solid_ellipsoid,200,2,1.0,False,True
+Images + ball,ellipsoid,ellipsoid,200,199,99.5,True,True
+Images + ball,ellipsoid,cylinder_surface,200,1,0.5,False,True
+Images + ball,mobius_strip,mobius_strip,200,195,97.5,True,True
+Images + ball,mobius_strip,annulus,200,5,2.5,False,True
+Images + ball,cylinder,cylinder,200,198,99.0,True,True
+Images + ball,cylinder,solid_ellipsoid,200,2,1.0,False,True
+Images + ball,figure_eight,figure_eight,200,200,100.0,True,True
+Images + ball,punctured_sphere,punctured_sphere,200,200,100.0,True,True
+Images + ball,cube_surface,cube_surface,200,200,100.0,True,True
+Images + ball,pyramid_surface,pyramid_surface,200,200,100.0,True,True
+Images + ball,cylinder_surface,cylinder_surface,200,200,100.0,True,True
+Images + ball,square_outline,square_outline,200,200,100.0,True,True
+Images + ball,open_tube,open_tube,200,200,100.0,True,True
+Images + ball,solid_torus,solid_torus,200,200,100.0,True,True
+Images + ball,disk_two_holes,disk_two_holes,200,200,100.0,True,True
+Images + ball,punctured_torus,punctured_torus,200,200,100.0,True,True
+Images + ball,elliptical_torus,elliptical_torus,200,196,98.0,True,True
+Images + ball,elliptical_torus,torus,200,2,1.0,False,True
+Images + ball,elliptical_torus,punctured_torus,200,2,1.0,False,False
+Images + ball,square_torus,square_torus,200,200,100.0,True,True
+Images + ball,sphere_two_loops,sphere_two_loops,200,200,100.0,True,True
+D2,line,line,200,200,100.0,True,True
+D2,circle,circle,200,200,100.0,True,True
+D2,disk,disk,200,195,97.5,True,True
+D2,disk,disk_two_holes,200,5,2.5,False,False
+D2,ball,ball,200,200,100.0,True,True
+D2,sphere,sphere,200,200,100.0,True,True
+D2,cube,cube,200,196,98.0,True,True
+D2,cube,cylinder,200,4,2.0,False,True
+D2,solid_ellipsoid,solid_ellipsoid,200,196,98.0,True,True
+D2,solid_ellipsoid,cube,200,2,1.0,False,True
+D2,solid_ellipsoid,cylinder,200,2,1.0,False,True
+D2,torus,torus,200,194,97.0,True,True
+D2,torus,elliptical_torus,200,6,3.0,False,True
+D2,annulus,annulus,200,195,97.5,True,True
+D2,annulus,disk,200,4,2.0,False,False
+D2,annulus,disk_two_holes,200,1,0.5,False,False
+D2,pyramid,pyramid,200,195,97.5,True,True
+D2,pyramid,solid_ellipsoid,200,5,2.5,False,True
+D2,ellipsoid,ellipsoid,200,198,99.0,True,True
+D2,ellipsoid,cylinder_surface,200,2,1.0,False,True
+D2,mobius_strip,mobius_strip,200,190,95.0,True,True
+D2,mobius_strip,annulus,200,10,5.0,False,True
+D2,cylinder,cylinder,200,187,93.5,True,True
+D2,cylinder,cube,200,11,5.5,False,True
+D2,cylinder,solid_ellipsoid,200,2,1.0,False,True
+D2,figure_eight,figure_eight,200,200,100.0,True,True
+D2,punctured_sphere,punctured_sphere,200,180,90.0,True,True
+D2,punctured_sphere,sphere,200,19,9.5,False,False
+D2,punctured_sphere,punctured_torus,200,1,0.5,False,False
+D2,cube_surface,cube_surface,200,200,100.0,True,True
+D2,pyramid_surface,pyramid_surface,200,199,99.5,True,True
+D2,pyramid_surface,punctured_torus,200,1,0.5,False,False
+D2,cylinder_surface,cylinder_surface,200,200,100.0,True,True
+D2,square_outline,square_outline,200,200,100.0,True,True
+D2,open_tube,open_tube,200,200,100.0,True,True
+D2,solid_torus,solid_torus,200,200,100.0,True,True
+D2,disk_two_holes,disk_two_holes,200,197,98.5,True,True
+D2,disk_two_holes,disk,200,2,1.0,False,False
+D2,disk_two_holes,annulus,200,1,0.5,False,False
+D2,punctured_torus,punctured_torus,200,162,81.0,True,True
+D2,punctured_torus,torus,200,27,13.5,False,False
+D2,punctured_torus,elliptical_torus,200,6,3.0,False,False
+D2,punctured_torus,cylinder_surface,200,4,2.0,False,False
+D2,punctured_torus,pyramid_surface,200,1,0.5,False,False
+D2,elliptical_torus,elliptical_torus,200,189,94.5,True,True
+D2,elliptical_torus,torus,200,10,5.0,False,True
+D2,elliptical_torus,punctured_torus,200,1,0.5,False,False
+D2,square_torus,square_torus,200,198,99.0,True,True
+D2,square_torus,cylinder_surface,200,1,0.5,False,False
+D2,square_torus,punctured_torus,200,1,0.5,False,False
+D2,sphere_two_loops,sphere_two_loops,200,200,100.0,True,True
+Radial fractions,line,line,200,200,100.0,True,True
+Radial fractions,circle,circle,200,98,49.0,True,True
+Radial fractions,circle,sphere,200,92,46.0,False,False
+Radial fractions,circle,punctured_sphere,200,10,5.0,False,False
+Radial fractions,disk,disk,200,191,95.5,True,True
+Radial fractions,disk,disk_two_holes,200,9,4.5,False,False
+Radial fractions,ball,ball,200,199,99.5,True,True
+Radial fractions,ball,torus,200,1,0.5,False,False
+Radial fractions,sphere,sphere,200,124,62.0,True,True
+Radial fractions,sphere,circle,200,75,37.5,False,False
+Radial fractions,sphere,open_tube,200,1,0.5,False,False
+Radial fractions,cube,cube,200,166,83.0,True,True
+Radial fractions,cube,cylinder,200,33,16.5,False,True
+Radial fractions,cube,solid_ellipsoid,200,1,0.5,False,True
+Radial fractions,solid_ellipsoid,solid_ellipsoid,200,170,85.0,True,True
+Radial fractions,solid_ellipsoid,cube,200,23,11.5,False,True
+Radial fractions,solid_ellipsoid,pyramid,200,5,2.5,False,True
+Radial fractions,solid_ellipsoid,cylinder,200,2,1.0,False,True
+Radial fractions,torus,torus,200,157,78.5,True,True
+Radial fractions,torus,elliptical_torus,200,32,16.0,False,True
+Radial fractions,torus,punctured_torus,200,6,3.0,False,False
+Radial fractions,torus,punctured_sphere,200,4,2.0,False,False
+Radial fractions,torus,annulus,200,1,0.5,False,False
+Radial fractions,annulus,annulus,200,98,49.0,True,True
+Radial fractions,annulus,punctured_sphere,200,58,29.0,False,False
+Radial fractions,annulus,solid_torus,200,34,17.0,False,True
+Radial fractions,annulus,punctured_torus,200,3,1.5,False,False
+Radial fractions,annulus,mobius_strip,200,2,1.0,False,True
+Radial fractions,annulus,cylinder_surface,200,2,1.0,False,False
+Radial fractions,annulus,elliptical_torus,200,2,1.0,False,False
+Radial fractions,annulus,square_torus,200,1,0.5,False,False
+Radial fractions,pyramid,pyramid,200,190,95.0,True,True
+Radial fractions,pyramid,solid_ellipsoid,200,10,5.0,False,True
+Radial fractions,ellipsoid,ellipsoid,200,169,84.5,True,True
+Radial fractions,ellipsoid,open_tube,200,28,14.0,False,False
+Radial fractions,ellipsoid,cube_surface,200,1,0.5,False,True
+Radial fractions,ellipsoid,pyramid_surface,200,1,0.5,False,True
+Radial fractions,ellipsoid,square_outline,200,1,0.5,False,False
+Radial fractions,mobius_strip,mobius_strip,200,151,75.5,True,True
+Radial fractions,mobius_strip,solid_torus,200,22,11.0,False,True
+Radial fractions,mobius_strip,annulus,200,6,3.0,False,True
+Radial fractions,mobius_strip,ellipsoid,200,5,2.5,False,False
+Radial fractions,mobius_strip,cylinder_surface,200,5,2.5,False,False
+Radial fractions,mobius_strip,open_tube,200,5,2.5,False,True
+Radial fractions,mobius_strip,cube_surface,200,3,1.5,False,False
+Radial fractions,mobius_strip,square_outline,200,2,1.0,False,True
+Radial fractions,mobius_strip,ball,200,1,0.5,False,False
+Radial fractions,cylinder,cylinder,200,181,90.5,True,True
+Radial fractions,cylinder,cube,200,6,3.0,False,True
+Radial fractions,cylinder,solid_ellipsoid,200,6,3.0,False,True
+Radial fractions,cylinder,punctured_torus,200,4,2.0,False,False
+Radial fractions,cylinder,mobius_strip,200,2,1.0,False,False
+Radial fractions,cylinder,square_torus,200,1,0.5,False,False
+Radial fractions,figure_eight,figure_eight,200,200,100.0,True,True
+Radial fractions,punctured_sphere,punctured_sphere,200,122,61.0,True,True
+Radial fractions,punctured_sphere,annulus,200,40,20.0,False,False
+Radial fractions,punctured_sphere,sphere,200,12,6.0,False,False
+Radial fractions,punctured_sphere,solid_torus,200,10,5.0,False,False
+Radial fractions,punctured_sphere,circle,200,8,4.0,False,False
+Radial fractions,punctured_sphere,open_tube,200,5,2.5,False,False
+Radial fractions,punctured_sphere,cylinder_surface,200,3,1.5,False,False
+Radial fractions,cube_surface,cube_surface,200,199,99.5,True,True
+Radial fractions,cube_surface,square_outline,200,1,0.5,False,False
+Radial fractions,pyramid_surface,pyramid_surface,200,195,97.5,True,True
+Radial fractions,pyramid_surface,ellipsoid,200,5,2.5,False,True
+Radial fractions,cylinder_surface,cylinder_surface,200,141,70.5,True,True
+Radial fractions,cylinder_surface,punctured_sphere,200,31,15.5,False,False
+Radial fractions,cylinder_surface,mobius_strip,200,8,4.0,False,False
+Radial fractions,cylinder_surface,square_outline,200,7,3.5,False,False
+Radial fractions,cylinder_surface,open_tube,200,6,3.0,False,False
+Radial fractions,cylinder_surface,annulus,200,4,2.0,False,False
+Radial fractions,cylinder_surface,solid_torus,200,2,1.0,False,False
+Radial fractions,cylinder_surface,elliptical_torus,200,1,0.5,False,False
+Radial fractions,square_outline,square_outline,200,191,95.5,True,True
+Radial fractions,square_outline,cube_surface,200,6,3.0,False,False
+Radial fractions,square_outline,open_tube,200,2,1.0,False,True
+Radial fractions,square_outline,cylinder_surface,200,1,0.5,False,False
+Radial fractions,open_tube,open_tube,200,153,76.5,True,True
+Radial fractions,open_tube,square_outline,200,25,12.5,False,True
+Radial fractions,open_tube,ellipsoid,200,16,8.0,False,False
+Radial fractions,open_tube,punctured_sphere,200,5,2.5,False,False
+Radial fractions,open_tube,sphere,200,1,0.5,False,False
+Radial fractions,solid_torus,solid_torus,200,147,73.5,True,True
+Radial fractions,solid_torus,annulus,200,24,12.0,False,True
+Radial fractions,solid_torus,mobius_strip,200,14,7.0,False,True
+Radial fractions,solid_torus,punctured_sphere,200,7,3.5,False,False
+Radial fractions,solid_torus,punctured_torus,200,5,2.5,False,False
+Radial fractions,solid_torus,cube_surface,200,3,1.5,False,False
+Radial fractions,disk_two_holes,disk_two_holes,200,183,91.5,True,True
+Radial fractions,disk_two_holes,disk,200,17,8.5,False,False
+Radial fractions,punctured_torus,punctured_torus,200,84,42.0,True,True
+Radial fractions,punctured_torus,torus,200,28,14.0,False,False
+Radial fractions,punctured_torus,square_torus,200,18,9.0,False,False
+Radial fractions,punctured_torus,cylinder,200,17,8.5,False,False
+Radial fractions,punctured_torus,mobius_strip,200,13,6.5,False,False
+Radial fractions,punctured_torus,disk_two_holes,200,11,5.5,False,True
+Radial fractions,punctured_torus,solid_torus,200,10,5.0,False,False
+Radial fractions,punctured_torus,ball,200,7,3.5,False,False
+Radial fractions,punctured_torus,elliptical_torus,200,7,3.5,False,False
+Radial fractions,punctured_torus,annulus,200,4,2.0,False,False
+Radial fractions,punctured_torus,punctured_sphere,200,1,0.5,False,False
+Radial fractions,elliptical_torus,elliptical_torus,200,132,66.0,True,True
+Radial fractions,elliptical_torus,torus,200,31,15.5,False,True
+Radial fractions,elliptical_torus,punctured_torus,200,10,5.0,False,False
+Radial fractions,elliptical_torus,disk_two_holes,200,8,4.0,False,False
+Radial fractions,elliptical_torus,punctured_sphere,200,7,3.5,False,False
+Radial fractions,elliptical_torus,ball,200,6,3.0,False,False
+Radial fractions,elliptical_torus,annulus,200,5,2.5,False,False
+Radial fractions,elliptical_torus,solid_torus,200,1,0.5,False,False
+Radial fractions,square_torus,square_torus,200,194,97.0,True,True
+Radial fractions,square_torus,punctured_torus,200,3,1.5,False,False
+Radial fractions,square_torus,mobius_strip,200,2,1.0,False,False
+Radial fractions,square_torus,cylinder,200,1,0.5,False,False
+Radial fractions,sphere_two_loops,sphere_two_loops,200,200,100.0,True,True

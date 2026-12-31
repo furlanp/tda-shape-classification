@@ -1,0 +1,55 @@
+true,stage,clouds,all_wrong,same_wrong_label
+ALL,Original,5200,168,97
+ALL,With removal,5200,10,9
+line,Original,200,0,0
+line,With removal,200,0,0
+circle,Original,200,0,0
+circle,With removal,200,0,0
+disk,Original,200,0,0
+disk,With removal,200,0,0
+ball,Original,200,4,2
+ball,With removal,200,0,0
+sphere,Original,200,0,0
+sphere,With removal,200,0,0
+cube,Original,200,8,7
+cube,With removal,200,1,1
+solid_ellipsoid,Original,200,43,20
+solid_ellipsoid,With removal,200,0,0
+torus,Original,200,7,5
+torus,With removal,200,6,5
+annulus,Original,200,0,0
+annulus,With removal,200,0,0
+pyramid,Original,200,0,0
+pyramid,With removal,200,1,1
+ellipsoid,Original,200,0,0
+ellipsoid,With removal,200,0,0
+mobius_strip,Original,200,6,6
+mobius_strip,With removal,200,0,0
+cylinder,Original,200,90,51
+cylinder,With removal,200,1,1
+figure_eight,Original,200,0,0
+figure_eight,With removal,200,0,0
+punctured_sphere,Original,200,0,0
+punctured_sphere,With removal,200,0,0
+cube_surface,Original,200,0,0
+cube_surface,With removal,200,0,0
+pyramid_surface,Original,200,0,0
+pyramid_surface,With removal,200,0,0
+cylinder_surface,Original,200,2,2
+cylinder_surface,With removal,200,0,0
+square_outline,Original,200,0,0
+square_outline,With removal,200,0,0
+open_tube,Original,200,0,0
+open_tube,With removal,200,0,0
+solid_torus,Original,200,0,0
+solid_torus,With removal,200,0,0
+disk_two_holes,Original,200,0,0
+disk_two_holes,With removal,200,0,0
+punctured_torus,Original,200,0,0
+punctured_torus,With removal,200,0,0
+elliptical_torus,Original,200,5,4
+elliptical_torus,With removal,200,1,1
+square_torus,Original,200,3,0
+square_torus,With removal,200,0,0
+sphere_two_loops,Original,200,0,0
+sphere_two_loops,With removal,200,0,0

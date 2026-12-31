@@ -1,0 +1,271 @@
+true,method,errors,same_betti_triple,different_betti_triple,same_pct_of_errors
+ALL,Statistics,557,470,87,84.38061041292639
+ALL,Betti curves,529,494,35,93.38374291115312
+ALL,Silhouettes,514,476,38,92.60700389105058
+ALL,Images,312,280,32,89.74358974358974
+ALL,Statistics + ball,62,46,16,74.19354838709677
+ALL,Betti curves + ball,90,56,34,62.22222222222222
+ALL,Silhouettes + ball,111,63,48,56.75675675675676
+ALL,Images + ball,28,21,7,75.0
+ALL,D2,129,54,75,41.86046511627907
+ALL,Radial fractions,965,303,662,31.39896373056995
+line,Statistics,0,0,0,
+line,Betti curves,0,0,0,
+line,Silhouettes,0,0,0,
+line,Images,0,0,0,
+line,Statistics + ball,0,0,0,
+line,Betti curves + ball,0,0,0,
+line,Silhouettes + ball,0,0,0,
+line,Images + ball,0,0,0,
+line,D2,0,0,0,
+line,Radial fractions,0,0,0,
+circle,Statistics,0,0,0,
+circle,Betti curves,0,0,0,
+circle,Silhouettes,0,0,0,
+circle,Images,0,0,0,
+circle,Statistics + ball,0,0,0,
+circle,Betti curves + ball,0,0,0,
+circle,Silhouettes + ball,0,0,0,
+circle,Images + ball,0,0,0,
+circle,D2,0,0,0,
+circle,Radial fractions,102,0,102,0.0
+disk,Statistics,0,0,0,
+disk,Betti curves,0,0,0,
+disk,Silhouettes,0,0,0,
+disk,Images,0,0,0,
+disk,Statistics + ball,0,0,0,
+disk,Betti curves + ball,0,0,0,
+disk,Silhouettes + ball,0,0,0,
+disk,Images + ball,0,0,0,
+disk,D2,5,0,5,0.0
+disk,Radial fractions,9,0,9,0.0
+ball,Statistics,34,34,0,100.0
+ball,Betti curves,20,20,0,100.0
+ball,Silhouettes,21,21,0,100.0
+ball,Images,5,5,0,100.0
+ball,Statistics + ball,0,0,0,
+ball,Betti curves + ball,0,0,0,
+ball,Silhouettes + ball,0,0,0,
+ball,Images + ball,0,0,0,
+ball,D2,0,0,0,
+ball,Radial fractions,1,0,1,0.0
+sphere,Statistics,0,0,0,
+sphere,Betti curves,0,0,0,
+sphere,Silhouettes,0,0,0,
+sphere,Images,0,0,0,
+sphere,Statistics + ball,0,0,0,
+sphere,Betti curves + ball,0,0,0,
+sphere,Silhouettes + ball,0,0,0,
+sphere,Images + ball,0,0,0,
+sphere,D2,0,0,0,
+sphere,Radial fractions,76,0,76,0.0
+cube,Statistics,50,50,0,100.0
+cube,Betti curves,27,27,0,100.0
+cube,Silhouettes,23,23,0,100.0
+cube,Images,17,17,0,100.0
+cube,Statistics + ball,2,2,0,100.0
+cube,Betti curves + ball,1,1,0,100.0
+cube,Silhouettes + ball,2,2,0,100.0
+cube,Images + ball,4,4,0,100.0
+cube,D2,4,4,0,100.0
+cube,Radial fractions,34,34,0,100.0
+solid_ellipsoid,Statistics,58,58,0,100.0
+solid_ellipsoid,Betti curves,77,77,0,100.0
+solid_ellipsoid,Silhouettes,80,80,0,100.0
+solid_ellipsoid,Images,77,77,0,100.0
+solid_ellipsoid,Statistics + ball,1,1,0,100.0
+solid_ellipsoid,Betti curves + ball,0,0,0,
+solid_ellipsoid,Silhouettes + ball,2,2,0,100.0
+solid_ellipsoid,Images + ball,0,0,0,
+solid_ellipsoid,D2,4,4,0,100.0
+solid_ellipsoid,Radial fractions,30,30,0,100.0
+torus,Statistics,33,29,4,87.87878787878788
+torus,Betti curves,28,25,3,89.28571428571429
+torus,Silhouettes,42,35,7,83.33333333333333
+torus,Images,11,8,3,72.72727272727273
+torus,Statistics + ball,28,25,3,89.28571428571429
+torus,Betti curves + ball,22,17,5,77.27272727272727
+torus,Silhouettes + ball,38,31,7,81.57894736842105
+torus,Images + ball,7,5,2,71.42857142857143
+torus,D2,6,6,0,100.0
+torus,Radial fractions,43,32,11,74.4186046511628
+annulus,Statistics,45,0,45,0.0
+annulus,Betti curves,0,0,0,
+annulus,Silhouettes,1,0,1,0.0
+annulus,Images,17,0,17,0.0
+annulus,Statistics + ball,0,0,0,
+annulus,Betti curves + ball,1,1,0,100.0
+annulus,Silhouettes + ball,5,2,3,40.0
+annulus,Images + ball,3,0,3,0.0
+annulus,D2,5,0,5,0.0
+annulus,Radial fractions,102,36,66,35.294117647058826
+pyramid,Statistics,4,4,0,100.0
+pyramid,Betti curves,5,5,0,100.0
+pyramid,Silhouettes,17,17,0,100.0
+pyramid,Images,11,11,0,100.0
+pyramid,Statistics + ball,2,2,0,100.0
+pyramid,Betti curves + ball,3,3,0,100.0
+pyramid,Silhouettes + ball,4,4,0,100.0
+pyramid,Images + ball,2,2,0,100.0
+pyramid,D2,5,5,0,100.0
+pyramid,Radial fractions,10,10,0,100.0
+ellipsoid,Statistics,5,5,0,100.0
+ellipsoid,Betti curves,15,15,0,100.0
+ellipsoid,Silhouettes,17,17,0,100.0
+ellipsoid,Images,2,2,0,100.0
+ellipsoid,Statistics + ball,0,0,0,
+ellipsoid,Betti curves + ball,2,2,0,100.0
+ellipsoid,Silhouettes + ball,1,1,0,100.0
+ellipsoid,Images + ball,1,1,0,100.0
+ellipsoid,D2,2,2,0,100.0
+ellipsoid,Radial fractions,31,2,29,6.451612903225806
+mobius_strip,Statistics,23,23,0,100.0
+mobius_strip,Betti curves,12,12,0,100.0
+mobius_strip,Silhouettes,8,8,0,100.0
+mobius_strip,Images,7,7,0,100.0
+mobius_strip,Statistics + ball,7,7,0,100.0
+mobius_strip,Betti curves + ball,4,4,0,100.0
+mobius_strip,Silhouettes + ball,4,4,0,100.0
+mobius_strip,Images + ball,5,5,0,100.0
+mobius_strip,D2,10,10,0,100.0
+mobius_strip,Radial fractions,49,35,14,71.42857142857143
+cylinder,Statistics,130,130,0,100.0
+cylinder,Betti curves,143,143,0,100.0
+cylinder,Silhouettes,138,138,0,100.0
+cylinder,Images,129,129,0,100.0
+cylinder,Statistics + ball,1,1,0,100.0
+cylinder,Betti curves + ball,1,1,0,100.0
+cylinder,Silhouettes + ball,5,5,0,100.0
+cylinder,Images + ball,2,2,0,100.0
+cylinder,D2,13,13,0,100.0
+cylinder,Radial fractions,19,12,7,63.1578947368421
+figure_eight,Statistics,0,0,0,
+figure_eight,Betti curves,0,0,0,
+figure_eight,Silhouettes,0,0,0,
+figure_eight,Images,0,0,0,
+figure_eight,Statistics + ball,0,0,0,
+figure_eight,Betti curves + ball,0,0,0,
+figure_eight,Silhouettes + ball,0,0,0,
+figure_eight,Images + ball,0,0,0,
+figure_eight,D2,0,0,0,
+figure_eight,Radial fractions,0,0,0,
+punctured_sphere,Statistics,25,0,25,0.0
+punctured_sphere,Betti curves,0,0,0,
+punctured_sphere,Silhouettes,0,0,0,
+punctured_sphere,Images,0,0,0,
+punctured_sphere,Statistics + ball,7,0,7,0.0
+punctured_sphere,Betti curves + ball,0,0,0,
+punctured_sphere,Silhouettes + ball,0,0,0,
+punctured_sphere,Images + ball,0,0,0,
+punctured_sphere,D2,20,0,20,0.0
+punctured_sphere,Radial fractions,78,0,78,0.0
+cube_surface,Statistics,22,22,0,100.0
+cube_surface,Betti curves,10,10,0,100.0
+cube_surface,Silhouettes,13,12,1,92.3076923076923
+cube_surface,Images,1,1,0,100.0
+cube_surface,Statistics + ball,0,0,0,
+cube_surface,Betti curves + ball,0,0,0,
+cube_surface,Silhouettes + ball,0,0,0,
+cube_surface,Images + ball,0,0,0,
+cube_surface,D2,0,0,0,
+cube_surface,Radial fractions,1,0,1,0.0
+pyramid_surface,Statistics,0,0,0,
+pyramid_surface,Betti curves,0,0,0,
+pyramid_surface,Silhouettes,0,0,0,
+pyramid_surface,Images,0,0,0,
+pyramid_surface,Statistics + ball,0,0,0,
+pyramid_surface,Betti curves + ball,0,0,0,
+pyramid_surface,Silhouettes + ball,0,0,0,
+pyramid_surface,Images + ball,0,0,0,
+pyramid_surface,D2,1,0,1,0.0
+pyramid_surface,Radial fractions,5,5,0,100.0
+cylinder_surface,Statistics,39,39,0,100.0
+cylinder_surface,Betti curves,71,71,0,100.0
+cylinder_surface,Silhouettes,45,45,0,100.0
+cylinder_surface,Images,14,14,0,100.0
+cylinder_surface,Statistics + ball,0,0,0,
+cylinder_surface,Betti curves + ball,0,0,0,
+cylinder_surface,Silhouettes + ball,1,1,0,100.0
+cylinder_surface,Images + ball,0,0,0,
+cylinder_surface,D2,0,0,0,
+cylinder_surface,Radial fractions,59,0,59,0.0
+square_outline,Statistics,0,0,0,
+square_outline,Betti curves,0,0,0,
+square_outline,Silhouettes,0,0,0,
+square_outline,Images,0,0,0,
+square_outline,Statistics + ball,0,0,0,
+square_outline,Betti curves + ball,0,0,0,
+square_outline,Silhouettes + ball,0,0,0,
+square_outline,Images + ball,0,0,0,
+square_outline,D2,0,0,0,
+square_outline,Radial fractions,9,2,7,22.22222222222222
+open_tube,Statistics,2,0,2,0.0
+open_tube,Betti curves,0,0,0,
+open_tube,Silhouettes,1,0,1,0.0
+open_tube,Images,0,0,0,
+open_tube,Statistics + ball,0,0,0,
+open_tube,Betti curves + ball,0,0,0,
+open_tube,Silhouettes + ball,0,0,0,
+open_tube,Images + ball,0,0,0,
+open_tube,D2,0,0,0,
+open_tube,Radial fractions,47,25,22,53.191489361702125
+solid_torus,Statistics,0,0,0,
+solid_torus,Betti curves,1,0,1,0.0
+solid_torus,Silhouettes,0,0,0,
+solid_torus,Images,0,0,0,
+solid_torus,Statistics + ball,0,0,0,
+solid_torus,Betti curves + ball,0,0,0,
+solid_torus,Silhouettes + ball,0,0,0,
+solid_torus,Images + ball,0,0,0,
+solid_torus,D2,0,0,0,
+solid_torus,Radial fractions,53,38,15,71.69811320754717
+disk_two_holes,Statistics,4,0,4,0.0
+disk_two_holes,Betti curves,0,0,0,
+disk_two_holes,Silhouettes,6,0,6,0.0
+disk_two_holes,Images,5,0,5,0.0
+disk_two_holes,Statistics + ball,2,0,2,0.0
+disk_two_holes,Betti curves + ball,0,0,0,
+disk_two_holes,Silhouettes + ball,6,0,6,0.0
+disk_two_holes,Images + ball,0,0,0,
+disk_two_holes,D2,3,0,3,0.0
+disk_two_holes,Radial fractions,17,0,17,0.0
+punctured_torus,Statistics,5,0,5,0.0
+punctured_torus,Betti curves,8,0,8,0.0
+punctured_torus,Silhouettes,16,0,16,0.0
+punctured_torus,Images,0,0,0,
+punctured_torus,Statistics + ball,3,0,3,0.0
+punctured_torus,Betti curves + ball,23,0,23,0.0
+punctured_torus,Silhouettes + ball,28,0,28,0.0
+punctured_torus,Images + ball,0,0,0,
+punctured_torus,D2,38,0,38,0.0
+punctured_torus,Radial fractions,116,11,105,9.482758620689655
+elliptical_torus,Statistics,46,44,2,95.65217391304348
+elliptical_torus,Betti curves,80,59,21,73.75
+elliptical_torus,Silhouettes,56,51,5,91.07142857142857
+elliptical_torus,Images,10,6,4,60.0
+elliptical_torus,Statistics + ball,9,8,1,88.88888888888889
+elliptical_torus,Betti curves + ball,33,27,6,81.81818181818181
+elliptical_torus,Silhouettes + ball,15,11,4,73.33333333333333
+elliptical_torus,Images + ball,4,2,2,50.0
+elliptical_torus,D2,11,10,1,90.9090909090909
+elliptical_torus,Radial fractions,68,31,37,45.588235294117645
+square_torus,Statistics,32,32,0,100.0
+square_torus,Betti curves,32,30,2,93.75
+square_torus,Silhouettes,30,29,1,96.66666666666667
+square_torus,Images,6,3,3,50.0
+square_torus,Statistics + ball,0,0,0,
+square_torus,Betti curves + ball,0,0,0,
+square_torus,Silhouettes + ball,0,0,0,
+square_torus,Images + ball,0,0,0,
+square_torus,D2,2,0,2,0.0
+square_torus,Radial fractions,6,0,6,0.0
+sphere_two_loops,Statistics,0,0,0,
+sphere_two_loops,Betti curves,0,0,0,
+sphere_two_loops,Silhouettes,0,0,0,
+sphere_two_loops,Images,0,0,0,
+sphere_two_loops,Statistics + ball,0,0,0,
+sphere_two_loops,Betti curves + ball,0,0,0,
+sphere_two_loops,Silhouettes + ball,0,0,0,
+sphere_two_loops,Images + ball,0,0,0,
+sphere_two_loops,D2,0,0,0,
+sphere_two_loops,Radial fractions,0,0,0,
