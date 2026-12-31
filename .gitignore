@@ -11,3 +11,5 @@ comparison
 q5_analysis
 
 **/__pycache__
+
+report_results/features_*.npz

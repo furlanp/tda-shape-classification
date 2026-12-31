@@ -1,0 +1,49 @@
+features,validation accuracy
+"d2 {""n_bins"": 32}",98.31
+"d2 {""n_bins"": 64}",98.23
+"d2 {""n_bins"": 128}",97.69
+"curves {""n_times"": 32}",90.15
+"curves {""n_times"": 64}",90.31
+"curves {""n_times"": 128}",90.38
+"silh {""p"": 0, ""n_times"": 32}",90.31
+"silh {""p"": 0.5, ""n_times"": 32}",90.08
+"silh {""p"": 1, ""n_times"": 32}",88.85
+"silh {""p"": 2, ""n_times"": 32}",88.23
+"silh {""p"": 0, ""n_times"": 64}",90.77
+"silh {""p"": 0.5, ""n_times"": 64}",90.69
+"silh {""p"": 1, ""n_times"": 64}",89.08
+"silh {""p"": 2, ""n_times"": 64}",87.92
+"silh {""p"": 0, ""n_times"": 128}",90.15
+"silh {""p"": 0.5, ""n_times"": 128}",90.77
+"silh {""p"": 1, ""n_times"": 128}",89.08
+"silh {""p"": 2, ""n_times"": 128}",88.08
+"images {""resolution"": 10, ""sigma"": 0.5}",93.31
+"images {""resolution"": 10, ""sigma"": 1.0}",93.38
+"images {""resolution"": 10, ""sigma"": 2.0}",91.85
+"images {""resolution"": 20, ""sigma"": 0.5}",93.23
+"images {""resolution"": 20, ""sigma"": 1.0}",93.92
+"images {""resolution"": 20, ""sigma"": 2.0}",93.23
+"stats + ball, R=5",98.15
+"curves + ball, R=5",98.54
+"silh + ball, R=5",97.54
+"images + ball, R=5",99.0
+"betti + ball, R=5",76.0
+"counts, R=5",73.46
+"nearest, R=5",24.31
+"dictionary, R=5",39.62
+"stats + ball, R=10",98.23
+"curves + ball, R=10",98.62
+"silh + ball, R=10",97.62
+"images + ball, R=10",99.31
+"betti + ball, R=10",80.0
+"counts, R=10",81.38
+"nearest, R=10",24.31
+"dictionary, R=10",58.08
+"stats + ball, R=20",98.08
+"curves + ball, R=20",98.46
+"silh + ball, R=20",98.23
+"images + ball, R=20",99.31
+"betti + ball, R=20",85.0
+"counts, R=20",82.08
+"nearest, R=20",24.31
+"dictionary, R=20",64.54
